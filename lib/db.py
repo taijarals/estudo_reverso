@@ -9,14 +9,31 @@ SCHEMA = "estudo_reverso"
 
 
 def _url() -> str:
+    """Aceita a conexão em qualquer um destes formatos nos secrets:
+    [database] url = "...",  DATABASE_URL = "...",  url = "...",  ou [connections.postgresql] url = "..."."""
     try:
-        return st.secrets["database"]["url"]
-    except (KeyError, FileNotFoundError):
-        st.error(
-            "Falta a conexão com o banco. Cadastre `[database] url = \"postgresql://...\"` "
-            "nos *secrets* do Streamlit (veja o README)."
-        )
-        st.stop()
+        s = st.secrets
+        chaves = list(s.keys())
+    except Exception:
+        s, chaves = {}, []
+    candidatos = []
+    for secao in ("database", "db", "supabase"):
+        if secao in chaves and hasattr(s[secao], "get"):
+            candidatos += [s[secao].get("url"), s[secao].get("URL")]
+    candidatos += [s.get(k) for k in ("DATABASE_URL", "database_url", "url", "URL", "SUPABASE_DB_URL")
+                   if k in chaves]
+    if "connections" in chaves and "postgresql" in s["connections"]:
+        candidatos.append(s["connections"]["postgresql"].get("url"))
+    for c in candidatos:
+        if isinstance(c, str) and c.strip().startswith("postgres"):
+            return c.strip()
+    st.error(
+        "Falta a conexão com o banco. Nos *secrets* do Streamlit, cole exatamente:\n\n"
+        "```toml\n[database]\nurl = \"postgresql://postgres.SEU_PROJETO:SUA_SENHA@aws-0-us-east-1.pooler.supabase.com:5432/postgres\"\n```"
+        + (f"\n\nEncontrei nos secrets apenas: `{', '.join(chaves)}`." if chaves else
+           "\n\nOs secrets deste app estão vazios.")
+    )
+    st.stop()
 
 
 @st.cache_resource(show_spinner=False)
