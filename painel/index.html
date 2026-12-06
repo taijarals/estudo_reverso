@@ -1,0 +1,379 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo Reverso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: painel de estudo, sóbrio e denso
+   IDEA quadro de horários suíço: o edital como uma grade de linhas, rodadas como colunas
+   PICTURE colunas por rodada empilhando certo/erro/branco, com o líquido pendurado no topo
+   COLOUR branco, preto, vermelho sinal #e4002b para erro e alerta, um cinza
+   TYPE Archivo largo 800 para números e títulos + Archivo texto
+   LAYOUT laptop: título e números à esquerda, gráfico das rodadas abaixo em largura total; celular empilha */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#191919);--red:light-dark(#e4002b,#ff3b55);--gray:light-dark(#c9c9c9,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 8px}
+h1{font-variation-settings:"wdth" 112;font-weight:800;font-size:clamp(30px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:20ch}
+h2{font-variation-settings:"wdth" 112;font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.lede{font-size:17px;max-width:66ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:26px}
+.kpi{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-variation-settings:"wdth" 118;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi em{font-style:normal;font-size:14px;white-space:nowrap}
+.neg{color:var(--red)}
+.chart{display:flex;gap:clamp(4px,1vw,12px);align-items:flex-end;height:280px;margin-top:18px;border-bottom:2px solid var(--ink);overflow-x:auto;padding-top:6px}
+.col{flex:1 0 34px;display:flex;flex-direction:column;align-items:stretch;height:100%;justify-content:flex-end;max-width:110px}
+.col .net{text-align:center;font-weight:800;font-variation-settings:"wdth" 112;font-size:18px;white-space:nowrap}
+.col .stk{display:flex;flex-direction:column-reverse;height:190px}
+.seg{display:block}.sC{background:var(--ink)}.sE{background:var(--red)}.sB{background:var(--gray)}
+.col .lab{text-align:center;font-size:13px;color:var(--mute);padding:6px 0 4px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.prov{border-top:2px solid var(--ink);padding-top:10px}
+.prov .row{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prov .row b{font-weight:800;font-size:20px}
+.meter{height:10px;background:var(--soft);position:relative}.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.focus h3{font-size:16px;margin:0 0 6px;border-top:2px solid var(--ink);padding-top:10px}
+.focus ul{list-style:none;margin:0;padding:0}
+.focus li{padding:7px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:15px;align-items:baseline}
+.focus li button{all:unset;cursor:pointer;text-align:left}.focus li button:hover{text-decoration:underline}
+.focus li button:focus-visible{outline:2px solid var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.seg-btn{display:inline-flex;border:2px solid var(--ink)}
+.seg-btn button{font:inherit;font-size:15px;background:var(--bg);color:var(--ink);border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg-btn button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 10px}
+input[type=search]{flex:1 1 200px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:left;padding:8px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.disc td{background:var(--soft);font-weight:700;border-bottom:1px solid var(--ink)}
+tr.sub{cursor:pointer}tr.sub:hover td{background:var(--soft)}
+tr.sub:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.lq{display:grid;grid-template-columns:3.4em 70px;gap:8px;align-items:center}
+.lq .meter{height:8px}.lq .meter.n i{background:var(--red)}
+.strip{display:flex;gap:3px}
+.strip s{display:block;width:14px;height:14px;background:var(--soft);border:1px solid var(--line);text-decoration:none}
+.strip s.g{background:var(--ink);border-color:var(--ink)}.strip s.m{background:var(--gray);border-color:var(--gray)}.strip s.r{background:var(--red);border-color:var(--red)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1.5px solid currentColor;white-space:nowrap}
+.t-bom{color:var(--ink)}.t-at{color:var(--ink);border-style:dashed}.t-cr{color:var(--bg);background:var(--red);border-color:var(--red)}.t-nt{color:var(--mute)}
+.few{font-size:12px;color:var(--mute);display:block}
+.tr-up{white-space:nowrap}.tr-dn{color:var(--red);white-space:nowrap}.tr-eq,.tr-na{color:var(--mute);white-space:nowrap}
+dialog{border:0;padding:0;max-width:min(760px,94vw);width:100%;background:var(--bg);color:var(--ink);border-top:10px solid var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:22px clamp(16px,3vw,28px) 26px;max-height:82vh;overflow:auto}
+.dlg .x{float:right;font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q p{margin:4px 0 0}
+.q .meta{font-size:13px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+.q .res-Certo{color:var(--ink);font-weight:700}.q .res-Errado{color:var(--red);font-weight:700}.q .res-Em{color:var(--mute);font-weight:700}
+.upd{background:var(--soft)}
+.upd .inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.file{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.ghost{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#msg{font-size:15px}
+.prio{border-top:2px solid var(--ink)}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));column-gap:32px}
+.plist li{border-bottom:1px solid var(--line)}
+.pi{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 0;cursor:pointer;min-height:44px}
+.pi:hover .pt{text-decoration:underline}.pi:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pn{font-variation-settings:"wdth" 118;font-weight:800;font-size:24px;line-height:1;color:var(--mute)}
+.pb{display:grid;gap:3px}.pt{font-weight:600;line-height:1.3}.pb .meter{height:6px;margin-top:3px}
+.pv{text-align:right;white-space:nowrap}.pv b{display:block;font-variation-settings:"wdth" 112;font-weight:800;font-size:20px;line-height:1}
+.pmore{margin-top:14px}
+.solo{max-width:760px}
+.warn{margin-top:14px;border-left:4px solid var(--red);padding:8px 14px;background:var(--bg);font-size:15px}
+.warn ul{margin:6px 0 0;padding-left:18px}
+code{font-size:14px;overflow-wrap:anywhere}
+details{margin-top:14px;font-size:15px;color:var(--mute);max-width:80ch}
+summary{cursor:pointer;color:var(--ink);min-height:32px}
+@media(max-width:700px){.hide-s{display:none}}
+.cst{white-space:nowrap}
+@media(max-width:600px){#tab thead{display:none}#tab tr.sub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a a a" "l t s" "r r r";gap:6px 12px;padding:12px 2px;border-bottom:1px solid var(--line)}#tab tr.sub td{border:0;padding:0}#tab tr.sub td:nth-child(1){grid-area:a;font-weight:600}#tab tr.sub td:nth-child(4){grid-area:l}#tab tr.sub td:nth-child(5){grid-area:r}#tab tr.sub td:nth-child(6){grid-area:t}#tab tr.sub td:nth-child(7){grid-area:s;text-align:right}#tab tr.disc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-bottom:1px solid var(--ink)}#tab tr.disc td{border:0;padding:10px 4px}#tab tr.disc .meter{display:none}.tr-up .few,.tr-dn .few,.tr-eq .few{display:inline;margin-left:6px}.bar{display:grid;grid-template-columns:1fr 1fr}.bar .seg-btn,.bar input{grid-column:1/-1}.seg-btn{display:flex}.seg-btn button{flex:1}.bar select{width:100%}.pn{font-size:18px}.lq .meter{display:block !important;width:60px}.lq{display:flex !important;gap:8px;align-items:center}
+.hide-xs{display:none}.lq{display:block}.lq .meter{display:none}.tag{font-size:12px;padding:1px 5px;white-space:normal}.focus li{grid-template-columns:minmax(0,1fr)}.focus li .num{text-align:left}table{font-size:14px}th,td{padding:7px 4px}.lq{grid-template-columns:3em 40px}.chart{height:240px}.col .stk{height:150px}}
+@media(prefers-reduced-motion:no-preference){.seg{transition:flex-grow .4s ease}}
+.tog{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-4px 4px -4px -6px;cursor:pointer;color:var(--mute);vertical-align:middle}
+.tog::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.tog[aria-expanded=true]::before{transform:rotate(90deg)}.tog:hover{color:var(--ink)}.tog:focus-visible{outline:3px solid var(--red)}
+.tog0{display:inline-block;width:30px;margin:0 4px 0 -6px}
+.cov{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.covb{display:flex;width:84px;height:7px;background:var(--soft);outline:1px solid var(--line)}
+.covb i{display:block;height:100%}.covb .cd{background:var(--ink)}.covb .cr{background:var(--red)}
+tr.si td{font-size:14px;background:var(--bg);border-bottom:1px dashed var(--line)}
+tr.si td:first-child{padding-left:40px}
+.sin{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+.t-dom{color:var(--ink)}.t-rev{color:var(--bg);background:var(--red);border-color:var(--red)}
+.ult{font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){#tab tr.si{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a a a" "l t s";gap:6px 12px;padding:10px 2px 10px 18px;border-bottom:1px dashed var(--line);background:var(--soft)}#tab tr.si td{border:0;padding:0;background:transparent}#tab tr.si td:nth-child(1){grid-area:a;padding-left:0}#tab tr.si td:nth-child(4){grid-area:l}#tab tr.si td:nth-child(6){grid-area:t}#tab tr.si td:nth-child(7){grid-area:s;text-align:right}#tab tr.si td:nth-child(2),#tab tr.si td:nth-child(3),#tab tr.si td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <p class="kicker">CGU 2026 · AFFC Ciência de Dados · controle de simulados · <a href="https://github.com/taijarals/cgu_questoes" style="color:inherit">repositório</a></p>
+  <h1 id="titulo">Seu andamento no edital</h1>
+  <p class="lede" id="lede"></p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="band prio" id="prioridades">
+  <h2>O que estudar antes da próxima rodada</h2>
+  <p class="sub">Ordenado pelos pontos que cada assunto ainda deixa na mesa na prova real, já considerando o peso da prova e quantas questões você fez dele.</p>
+  <ol class="plist" id="plist"></ol>
+  <div class="pmore"><button type="button" class="ghost" id="pmais">Ver os 20 seguintes</button></div>
+</section>
+
+<section class="band" id="rodadas">
+  <h2>Rodada a rodada</h2>
+  <p class="sub">Altura de cada barra = 100% das questões da rodada. O número no topo é o aproveitamento líquido (certas − erradas) ÷ total, como no Cebraspe.</p>
+  <div class="chart" id="chart" role="img" aria-label="Desempenho por rodada"></div>
+  <div class="legend"><span><i class="sC"></i>Certas</span><span><i class="sE"></i>Erradas</span><span><i class="sB"></i>Em branco</span></div>
+</section>
+
+<section class="band">
+  <div class="solo">
+    <div class="prov" id="provas"><h2>Por prova</h2><p class="small">Cobertura do edital e líquido acumulado. P3 vale peso 2.</p></div>
+  </div>
+</section>
+
+<section class="band" id="edital">
+  <h2>Todos os assuntos do edital</h2>
+  <p class="sub">Clique em um assunto para ver as questões que você já fez dele; a setinha abre os subitens do edital. Os quadradinhos são as rodadas em ordem: preto = líquido ≥ 60%, cinza = entre 25% e 60%, vermelho = abaixo de 25%, vazio = não caiu. A barrinha sob cada assunto conta os subitens: preto = dominado (acertou a última questão do subitem), vermelho = a revisar (errou ou deixou em branco a última), vazio = falta ver (nunca caiu).</p>
+  <p class="sub" id="covtot"></p>
+  <div class="bar">
+    <div class="seg-btn" id="fProva" role="group" aria-label="Filtrar por prova">
+      <button type="button" data-v="" aria-pressed="true">Todas</button><button type="button" data-v="P1" aria-pressed="false">P1</button><button type="button" data-v="P2" aria-pressed="false">P2</button><button type="button" data-v="P3" aria-pressed="false">P3</button>
+    </div>
+    <select id="fStatus" aria-label="Filtrar por situação">
+      <option value="">Todas as situações</option><option value="cr">Crítico</option><option value="at">Atenção</option><option value="bom">Bom</option><option value="nt">Não treinado</option><option value="dn">Piorando</option><option value="up">Evoluindo</option><option value="srev">Com subitens a revisar</option><option value="sfal">Com subitens que faltam ver</option>
+    </select>
+    <select id="fOrd" aria-label="Ordenar">
+      <option value="ed">Ordem do edital</option><option value="prio">Prioridade de estudo</option><option value="pior">Pior líquido primeiro</option><option value="vol">Mais questões primeiro</option>
+    </select>
+    <input type="search" id="fBusca" placeholder="Buscar assunto ou disciplina" aria-label="Buscar">
+  </div>
+  <div class="scroll"><table id="tab"><thead><tr><th>Assunto</th><th class="num hide-xs">Q</th><th class="num hide-s">C · E · B</th><th>Líquido</th><th class="cst">Rodadas</th><th>Tendência</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band upd" id="atualizar">
+  <h2>De onde vêm os dados</h2>
+  <p class="sub">Os dados ficam no banco do Estudo Reverso, <span id="dadosde"></span>. Ao abrir, o painel busca no GitHub as rodadas salvas desde a última vez (no máximo uma vez por hora). Para buscar agora, use o botão.</p>
+  <div class="inner">
+    <button type="button" class="file" id="recarregar">Recarregar dados</button>
+    <span id="msg"></span>
+  </div>
+  <div id="avisos"></div>
+  <details>
+    <summary>Como os números são calculados</summary>
+    <p>Resultado de cada questão: resposta B = em branco; resposta igual ao gabarito = certa; diferente = errada. Líquido = (certas − erradas) ÷ questões feitas, contando as em branco. Situação: crítico abaixo de 25%, atenção de 25% a 60%, bom a partir de 60%; “poucas questões” avisa quando há menos de 3. Tendência compara a última rodada em que o assunto caiu com todas as anteriores somadas: diferença de 20 pontos ou mais vira evoluindo ou piorando. Projeção: aplica o líquido acumulado de cada prova ao número de itens do edital (P1 40 × 1, P2 40 × 1, P3 90 × 2, total 260) e compara com os mínimos (P1 8, P2 12, P3 54, total 78).</p>
+  </details>
+</section>
+
+<script src="ponte.js"></script>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>x==null?'—':Math.round(x*100)+'%';
+let D=null;
+const msg=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};
+function csv(t){
+  t=t.replace(/^\uFEFF/,'');const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(x=>x.trim()!==''))rows.push(row);
+  const h=rows.shift().map(x=>x.trim().toLowerCase());
+  return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??'').trim()])));
+}
+const norm=x=>String(x||'').trim().toUpperCase();
+function montar(as,hs,si=[]){
+  const subjects=as.map(a=>({p:a.prova,disc:a.disciplina,item:a.item,assunto:a.assunto,cod:a.codigo||''}));
+  const sitems={};for(const x of si)if(x.id&&x.codigo)(sitems[x.codigo]??=[]).push({id:x.id,num:x.subitem,txt:x.texto});
+  const ok=new Set(subjects.map(s=>s.disc+'\u0001'+s.assunto)),vistos=new Set(),avisos=[],hist=[],dates={};
+  hs.forEach((h,i)=>{
+    const lin=i+2,rod=norm(h.rodada).replace(/^R(\d)$/,'R0$1'),gab=norm(h.gabarito),resp=norm(h.resposta);
+    const id=rod+'#'+h.questao;
+    if(!/^R\d+$/.test(rod)){avisos.push(`Linha ${lin}: rodada “${h.rodada}” inválida (use R07, R08…).`);return}
+    if(!ok.has(h.disciplina+'\u0001'+h.assunto)){avisos.push(`Linha ${lin} (${rod} q${h.questao}): assunto “${h.assunto}” não bate com assuntos.csv.`);return}
+    if(!['C','E'].includes(gab)||!['C','E','B'].includes(resp)){avisos.push(`Linha ${lin} (${rod} q${h.questao}): gabarito deve ser C/E e resposta C/E/B.`);return}
+    if(vistos.has(id))avisos.push(`Linha ${lin}: ${rod} questão ${h.questao} aparece repetida.`);vistos.add(id);
+    if(h.data&&!dates[rod])dates[rod]=h.data;
+    hist.push({r:rod,n:h.questao,p:h.prova,disc:h.disciplina,assunto:h.assunto,tema:h.tema||'',sub:h.subitem||'',enun:h.enunciado,gab,resp,res:resp==='B'?'Em branco':resp===gab?'Certo':'Errado',obs:h.observacao||''});
+  });
+  const rounds=[...new Set(hist.map(h=>h.r))].sort().map(id=>({id,date:dates[id]||''}));
+  return {rounds,subjects,hist,avisos,sitems};
+}
+function aplicar(dados,args){
+  try{
+    D=montar(dados.as||[],dados.hs||[],dados.si||[]);render();
+    msg(`Dados carregados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}: ${D.hist.length} questões válidas.`+(args&&args.aviso?' '+args.aviso:''));
+    $('#avisos').innerHTML=D.avisos.length?`<div class="warn"><b>${D.avisos.length} linha(s) do histórico com problema (ficaram de fora):</b><ul>${D.avisos.slice(0,30).map(a=>'<li>'+esc(a)+'</li>').join('')}</ul></div>`:'';
+    const r=D.rounds,ult=r[r.length-1],dd=[...r].reverse().find(x=>x.date);
+    const f=$('#dadosde');if(f)f.textContent=r.length?`com os dados${dd?' de '+dd.date:''} (rodadas ${r[0].id} a ${ult.id})`:'ainda sem rodadas';
+  }catch(e){msg('Não consegui montar o painel: '+e.message)}
+}
+function carregar(){msg('Buscando rodadas novas…');ER.enviar({acao:'atualizar'})}
+const st={prova:'',status:'',ord:'ed',busca:''};
+
+function modelo(d){
+  const ids=d.rounds.map(r=>r.id);const cnt={};
+  for(const h of d.hist){const k=h.disc+'\u0001'+h.assunto;(cnt[k]??={});const t=(cnt[k][h.r]??=[0,0,0]);t[h.res==='Certo'?0:h.res==='Errado'?1:2]++}
+  const subs=d.subjects.map(s=>{const per=ids.map(id=>cnt[s.disc+'\u0001'+s.assunto]?.[id]||null);const qs=d.hist.filter(h=>h.disc===s.disc&&h.assunto===s.assunto);return {...s,per,qs,...calc(per),...subitens(d.sitems?.[s.cod]||[],qs,ids)}});
+  return {rounds:d.rounds,subs};
+}
+const ordQ=(a,b)=>a.r.localeCompare(b.r)||(+a.n)-(+b.n);
+function subitens(lista,qs,ids){
+  const sis=lista.map(x=>{
+    const q=qs.filter(h=>h.sub===x.id).sort(ordQ),per=ids.map(id=>{const r=q.filter(h=>h.r===id);return r.length?[r.filter(h=>h.res==='Certo').length,r.filter(h=>h.res==='Errado').length,r.filter(h=>h.res==='Em branco').length]:null});
+    const t=soma(per),u=q[q.length-1];
+    return {...x,per,t,n:q.length,net:liq(t),ult:u||null,est:!u?'falta':u.res==='Certo'?'dom':'rev'};
+  });
+  const cov={dom:sis.filter(x=>x.est==='dom').length,rev:sis.filter(x=>x.est==='rev').length,falta:sis.filter(x=>x.est==='falta').length,total:sis.length};
+  return {sis,cov};
+}
+function soma(list){const t=[0,0,0];for(const x of list)if(x){t[0]+=x[0];t[1]+=x[1];t[2]+=x[2]}return t}
+function liq(t){const n=t[0]+t[1]+t[2];return n?(t[0]-t[1])/n:null}
+function calc(per){
+  const t=soma(per),n=t[0]+t[1]+t[2],net=liq(t);
+  const ap=per.map((x,i)=>x?i:-1).filter(i=>i>=0);
+  let trend='na',from=null,to=null;
+  if(ap.length>=2){const last=ap[ap.length-1];from=liq(soma(per.filter((x,i)=>x&&i<last)));to=liq(per[last]);const dd=to-from;trend=dd>=.2?'up':dd<=-.2?'dn':'eq'}
+  else if(ap.length===1)trend='one';
+  const status=n===0?'nt':net<.25?'cr':net<.6?'at':'bom';
+  return {t,n,net,trend,from,to,status};
+}
+const SLAB={nt:'Não treinado',cr:'Crítico',at:'Atenção',bom:'Bom'};
+const SCLS={nt:'t-nt',cr:'t-cr',at:'t-at',bom:'t-bom'};
+function trendHtml(s){
+  if(s.trend==='na')return '<span class="tr-na">—</span>';
+  if(s.trend==='one')return '<span class="tr-na">1 rodada só</span>';
+  const ar={up:'↑ Evoluindo',dn:'↓ Piorando',eq:'→ Estável'}[s.trend];
+  return `<span class="tr-${s.trend}" title="De ${pct(s.from)} para ${pct(s.to)}">${ar}<span class="few">${pct(s.from)} → ${pct(s.to)}</span></span>`;
+}
+function stripHtml(per){return '<span class="strip">'+per.map(x=>{if(!x)return '<s></s>';const v=liq(x);return `<s class="${v>=.6?'g':v>=.25?'m':'r'}"></s>`}).join('')+'</span>'}
+function lqHtml(v){if(v==null)return '<span class="small">—</span>';const w=Math.max(0,Math.min(1,Math.abs(v)))*100;return `<span class="lq"><span class="num${v<0?' neg':''}">${pct(v)}</span><span class="meter${v<.25?' n':''}"><i style="width:${w}%"></i></span></span>`}
+
+let M;
+function render(){
+  M=modelo(D);const {rounds,subs}=M;
+  const N=subs.length,tr=subs.filter(s=>s.n>0).length;
+  const T=soma(subs.map(s=>s.t)),n=T[0]+T[1]+T[2],net=liq(T);
+  const perR=rounds.map((r,i)=>soma(subs.map(s=>s.per[i])));
+  const last=perR.length-1,lastNet=last>=0?liq(perR[last]):null;
+  const prevNet=last>0?liq(soma(perR.slice(0,last))):null;
+  const best=perR.reduce((b,x,i)=>b<0||liq(x)>liq(perR[b])?i:b,-1);
+  $('#titulo').textContent=`${tr} de ${N} assuntos treinados, com ${pct(net)} de aproveitamento líquido`;
+  let lede=`São ${n} questões em ${rounds.length} rodadas.`;
+  if(last>0){const d=lastNet-prevNet;lede+=` A ${rounds[last].id} fechou em ${pct(lastNet)} líquido, ${Math.abs(d)<.05?'no mesmo nível da':d>0?Math.round(d*100)+' pontos acima da':Math.round(-d*100)+' pontos abaixo da'} média das anteriores (${pct(prevNet)}).`}
+  if(best>=0)lede+=` Melhor rodada até aqui: ${rounds[best].id} (${pct(liq(perR[best]))}).`;
+  $('#lede').textContent=lede;
+  const dl=last>0?lastNet-prevNet:null;
+  $('#kpis').innerHTML=[
+    [n,'questões respondidas',''],
+    [`${tr}/${N}`,'assuntos do edital já treinados',`${N-tr} nunca caíram`],
+    [pct(net),'líquido acumulado',`${pct(T[0]/n)} certas · ${pct(T[1]/n)} erradas`],
+    [pct(lastNet),`líquido na ${last>=0?rounds[last].id:'—'}`,dl==null?'':`<em class="${dl<0?'neg':''}">${dl>=0?'+':'−'}${Math.abs(Math.round(dl*100))} pts vs anteriores</em>`],
+    [pct(T[2]/n),'deixadas em branco',`${T[2]} questões`]
+  ].map(([b,s,e])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span>${e?'<br>'+(e.startsWith('<em')?e:'<span>'+esc(e)+'</span>'):''}</div>`).join('');
+  $('#chart').innerHTML=rounds.map((r,i)=>{const x=perR[i],q=x[0]+x[1]+x[2],v=liq(x);
+    return `<div class="col" title="${esc(r.id)}${r.date?' · '+esc(r.date):''}: ${x[0]} certas, ${x[1]} erradas, ${x[2]} em branco"><span class="net${v<.25?' neg':''}">${pct(v)}</span><span class="stk">${['C','E','B'].map((k,j)=>`<span class="seg s${k}" style="flex:${x[j]} 0 0"></span>`).join('')}</span><span class="lab">${esc(r.id)}<br>${q}q</span></div>`}).join('');
+  const ED={P1:{itens:40,peso:1,min:8},P2:{itens:40,peso:1,min:12},P3:{itens:90,peso:2,min:54}};
+  const pv=['P1','P2','P3'].map(p=>{const ss=subs.filter(s=>s.p===p),t=soma(ss.map(s=>s.t)),c=ss.filter(s=>s.n).length,e=ED[p],l=liq(t),proj=l==null?null:l*e.itens*e.peso;return {p,ss,t,c,e,l,proj}});
+  const tot=pv.reduce((a,o)=>a+(o.proj??0),0),falta=pv.some(o=>o.proj==null);
+  const f1=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
+  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span> (mín. ${o.e.min})</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
+  `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva, com pesos (P3 vale 2)${falta?' — falta dado de alguma prova':''}</span><span class="num${tot<78?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / 260</span></span></div>`;
+  prioridade(subs,pv);
+  const C=subs.reduce((a,s)=>(a.dom+=s.cov.dom,a.rev+=s.cov.rev,a.falta+=s.cov.falta,a.total+=s.cov.total,a),{dom:0,rev:0,falta:0,total:0});
+  $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
+  tabela();
+}
+const PTS={P1:40/24,P2:40/25,P3:90/22*2};
+let pLim=10;
+function prioridade(subs,pv){
+  const media=Object.fromEntries(pv.map(o=>[o.p,o.l??0]));
+  for(const s of subs){
+    const m=media[s.p]??0,K=3;
+    s.adj=s.n?(s.n*s.net+K*m)/(s.n+K):Math.max(-1,m-.15);
+    s.risco=(1-s.adj)*(PTS[s.p]||1);
+    s.acao=s.n===0?'Estudar':'Revisar';
+    const br=s.t[2];
+    s.motivo=s.n===0?'nunca caiu em rodada':
+      `${pct(s.net)} líquido em ${s.n} ${s.n>1?'questões':'questão'}`+(s.t[1]?` · ${s.t[1]} ${s.t[1]>1?'erros':'erro'}`:'')+(br?` · ${br} em branco`:'')+(s.trend==='dn'?` · piorando`:'');
+  }
+  M.prio=[...subs].sort((a,b)=>b.risco-a.risco);
+  desenhaPrio();
+}
+function desenhaPrio(){
+  const ls=M.prio.slice(0,pLim),mx=M.prio[0]?.risco||1,f1=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
+  $('#plist').innerHTML=ls.map((s,i)=>`<li><button type="button" class="pi" data-i="${M.subs.indexOf(s)}"><span class="pn">${i+1}</span><span class="pb"><span class="pt"><span class="tag ${s.acao==='Estudar'?'t-nt':'t-at'}">${s.acao}</span> ${esc(s.assunto)}</span><span class="small">${esc(s.p)} · ${esc(s.motivo)}</span><span class="meter"><i style="width:${s.risco/mx*100}%"></i></span></span><span class="pv"><b>${f1(s.risco)}</b><span class="small">pts</span></span></button></li>`).join('');
+  $('#pmais').hidden=pLim>=M.prio.length;
+  $('#pmais').textContent=pLim<30?'Ver os 20 seguintes':'Ver todos';
+}
+const abertos=new Set();
+const SILAB={dom:'Dominado',rev:'A revisar',falta:'Falta ver'},SICLS={dom:'t-dom',rev:'t-rev',falta:'t-nt'};
+function covHtml(c){if(!c.total)return '';const w=x=>x/c.total*100;return `<span class="cov"><span class="covb" aria-hidden="true"><i class="cd" style="width:${w(c.dom)}%"></i><i class="cr" style="width:${w(c.rev)}%"></i></span><span>${c.dom} ${c.dom===1?'dominado':'dominados'} · ${c.rev} a revisar · ${c.falta} ${c.falta===1?'falta':'faltam'} ver</span></span>`}
+function curto(t){t=String(t||'');const i=t.search(/[;.]/);t=i>0?t.slice(0,i):t;return t.length>80?t.slice(0,78).replace(/\s+\S*$/,'')+'…':t}
+function siRow(x){return `<tr class="si"><td title="${esc(x.txt)}"><span class="sin">${esc(x.num)}</span>${esc(curto(x.txt))}</td><td class="num hide-xs">${x.n||''}</td><td class="num hide-s">${x.n?x.t.join(' · '):''}</td><td>${lqHtml(x.net)}</td><td class="cst">${stripHtml(x.per)}</td><td>${x.ult?`<span class="ult">última: ${esc(x.ult.res.toLowerCase())} (${esc(x.ult.r)})</span>`:'<span class="ult">nunca caiu</span>'}</td><td><span class="tag ${SICLS[x.est]}">${SILAB[x.est]}</span></td></tr>`}
+function tabela(){
+  const {subs}=M,b=st.busca.trim().toLowerCase();
+  const fs=st.status==='srev'?s=>s.cov.rev>0:st.status==='sfal'?s=>s.cov.falta>0:s=>!st.status||s.status===st.status||s.trend===st.status;
+  let ls=subs.filter(s=>(!st.prova||s.p===st.prova)&&fs(s)&&(!b||(s.assunto+' '+s.disc).toLowerCase().includes(b)));
+  const row=s=>`<tr class="sub" tabindex="0" data-i="${subs.indexOf(s)}"><td>${s.sis.length>1?`<button type="button" class="tog" data-c="${esc(s.cod)}" aria-expanded="${abertos.has(s.cod)}" aria-label="${abertos.has(s.cod)?'Fechar':'Abrir'} subitens de ${esc(s.assunto)}"></button>`:'<span class="tog0"></span>'}${esc(s.assunto)}${st.ord!=='ed'?`<span class="few">${esc(s.p)} · ${esc(s.disc)}</span>`:''}${s.n>0&&s.n<3?'<span class="few">poucas questões</span>':''}${covHtml(s.cov)}</td><td class="num hide-xs">${s.n||''}</td><td class="num hide-s">${s.n?s.t.join(' · '):''}</td><td>${lqHtml(s.net)}</td><td class="cst">${stripHtml(s.per)}</td><td>${trendHtml(s)}</td><td><span class="tag ${SCLS[s.status]}">${SLAB[s.status]}</span></td></tr>`+(abertos.has(s.cod)&&s.sis.length>1?s.sis.map(siRow).join(''):'');
+  let html='';
+  if(st.ord==='ed'){
+    const g=[];for(const s of ls){const k=s.p+' · '+s.disc;let x=g.find(y=>y.k===k);if(!x)g.push(x={k,l:[]});x.l.push(s)}
+    html=g.map(x=>{const t=soma(x.l.map(s=>s.t)),c=x.l.filter(s=>s.n).length;return `<tr class="disc"><td colspan="3" class="dc">${esc(x.k)}<span class="few">${c} de ${x.l.length} assuntos treinados</span></td><td colspan="4">${lqHtml(liq(t))}</td></tr>`+x.l.map(row).join('')}).join('');
+  }else{
+    ls=[...ls].sort(st.ord==='prio'?(a,b)=>b.risco-a.risco:st.ord==='pior'?(a,b)=>(a.net??9)-(b.net??9)||b.n-a.n:(a,b)=>b.n-a.n);
+    html=ls.map(row).join('');
+  }
+  $('#tab tbody').innerHTML=html||'<tr><td colspan="7" class="small">Nenhum assunto com esses filtros.</td></tr>';
+}
+function abrir(i){
+  const s=M.subs[i];
+  const qs=[...s.qs].sort((a,b)=>a.r.localeCompare(b.r)||(+a.n)-(+b.n));
+  $('#dlgc').innerHTML=`<button type="button" class="x" id="fechar">Fechar</button><p class="kicker">${esc(s.p)} · ${esc(s.disc)}</p><h2>${esc(s.assunto)}</h2>
+  <p class="small">${s.n?`${s.n} questões · ${s.t[0]} certas, ${s.t[1]} erradas, ${s.t[2]} em branco · líquido ${pct(s.net)}`:'Ainda não caiu em nenhuma rodada.'}</p><p class="small">Prioridade: ${M.prio.indexOf(s)+1}º de ${M.prio.length} · ${s.risco.toLocaleString('pt-BR',{maximumFractionDigits:1})} pts em jogo na prova real</p>`+
+  qs.map(q=>`<div class="q"><div class="meta"><span>${esc(q.r)} · questão ${esc(q.n)}</span><span>Gabarito ${esc(q.gab)} · você ${esc(q.resp)}</span><span class="res-${esc(String(q.res).split(' ')[0])}">${esc(q.res)}</span>${q.tema?`<span>${esc(q.tema)}</span>`:''}${q.sub?`<span>subitem ${esc(q.sub)}</span>`:''}</div><p>${esc(q.enun)}</p>${q.obs?`<p class="small">${esc(q.obs)}</p>`:''}</div>`).join('');
+  $('#fechar').onclick=()=>$('#dlg').close();
+  $('#dlg').showModal();
+}
+document.addEventListener('click',e=>{const g=e.target.closest('.tog');if(g){e.stopPropagation();const c=g.dataset.c;abertos.has(c)?abertos.delete(c):abertos.add(c);tabela();document.querySelector(`.tog[data-c="${CSS.escape(c)}"]`)?.focus();return}},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t&&(t.closest('#tab')||t.closest('#plist')))abrir(+t.dataset.i)});
+$('#tab').addEventListener('keydown',e=>{if(e.target.closest('.tog'))return;const t=e.target.closest('tr.sub');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(+t.dataset.i)}});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+$('#fProva').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.prova=b.dataset.v;for(const x of $('#fProva').children)x.setAttribute('aria-pressed',x===b);tabela()});
+$('#fStatus').onchange=e=>{st.status=e.target.value;tabela()};
+$('#fOrd').onchange=e=>{st.ord=e.target.value;tabela()};
+$('#fBusca').oninput=e=>{st.busca=e.target.value;tabela()};
+$('#recarregar').onclick=carregar;
+$('#pmais').onclick=()=>{pLim=pLim<30?pLim+20:M.prio.length;desenhaPrio()};
+msg('Carregando…');ER.aoReceberDados(aplicar);
+}
+</script>
+<script src="revisao.js"></script>
+</body>
+</html>
+
+</body></html>

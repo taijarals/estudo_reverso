@@ -58,46 +58,51 @@ def escrever(sql: str, params: tuple | None = None):
     return cur.fetchone() if cur.description else None
 
 
-# ---------- consultas do app ----------
+# ---------- consultas do painel ----------
 
-def concursos() -> pd.DataFrame:
-    return consulta("select id, slug, nome, cargo, banca, data_prova, pontos_total, minimo_total "
-                    "from concursos where ativo order by data_prova nulls last, nome")
-
-
-def provas(concurso_id: int) -> pd.DataFrame:
-    return consulta("select id, codigo, nome, itens, peso, minimo from provas "
-                    "where concurso_id = %s order by ordem", (concurso_id,))
+def concurso(slug: str) -> dict | None:
+    df = consulta("select id, slug, nome from concursos where slug = %s", (slug,))
+    return None if df.empty else df.iloc[0].to_dict()
 
 
-def questoes(concurso_id: int) -> pd.DataFrame:
-    return consulta("select * from v_questoes where concurso_id = %s and resultado is not null "
-                    "order by rodada, numero", (concurso_id,))
-
-
-def prioridades(concurso_id: int) -> pd.DataFrame:
-    return consulta("select * from v_prioridades where concurso_id = %s "
-                    "order by pontos_em_jogo desc, codigo", (concurso_id,))
-
-
-def subitens(concurso_id: int) -> pd.DataFrame:
-    return consulta("select * from v_subitens where concurso_id = %s order by subitem", (concurso_id,))
-
-
-def frases(concurso_id: int) -> pd.DataFrame:
-    return consulta(
-        "select f.id, f.numero, f.texto, va.codigo, va.assunto, va.disciplina, va.prova "
-        "from frases f join v_assuntos va on va.assunto_id = f.assunto_id "
-        "where va.concurso_id = %s order by va.prova, va.disciplina_codigo, va.ordem, f.numero",
+def dados_painel(concurso_id: int) -> dict:
+    """Os três conjuntos que o painel lia dos CSVs, agora vindos do banco."""
+    assuntos = consulta(
+        "select codigo, prova, disciplina, ordem::text as item, assunto from v_assuntos "
+        "where concurso_id = %s order by prova, disciplina_codigo, ordem", (concurso_id,))
+    historico = consulta(
+        "select rodada, coalesce(to_char(data, 'DD/MM/YYYY'), '') as data, numero::text as questao, "
+        "codigo, coalesce(subitem, '') as subitem, prova, disciplina, assunto, coalesce(tema, '') as tema, "
+        "enunciado, gabarito, resposta, coalesce(observacao, '') as observacao "
+        "from v_questoes where concurso_id = %s and resposta is not null order by rodada, numero",
         (concurso_id,))
+    subitens = consulta(
+        "select s.codigo as id, a.codigo, split_part(s.codigo, '.', 3) || '.' || split_part(s.codigo, '.', 4) "
+        "as subitem, s.texto from subitens s join v_assuntos a on a.assunto_id = s.assunto_id "
+        "where a.concurso_id = %s order by s.codigo", (concurso_id,))
+    return {
+        "as": assuntos.to_dict("records"),
+        "hs": historico.to_dict("records"),
+        "si": subitens.to_dict("records"),
+    }
 
 
-def marcar_revisada(questao_id: int, revisada: bool) -> None:
+def marcas(concurso_id: int) -> dict:
+    """Questões marcadas como revisadas, na chave que o painel usa (R01-11)."""
+    df = consulta(
+        "select rodada || '-' || numero as k, assunto as a, disciplina as d from v_questoes "
+        "where concurso_id = %s and revisada", (concurso_id,))
+    return {r.k: {"a": r.a, "d": r.d} for r in df.itertuples()}
+
+
+def marcar_revisada(concurso_id: int, rodada: str, numero: int, revisada: bool) -> None:
+    alvo = ("select q.id from questoes q join rodadas r on r.id = q.rodada_id "
+            "where r.concurso_id = %s and r.codigo = %s and q.numero = %s")
     if revisada:
-        escrever("insert into revisoes (questao_id) values (%s) on conflict (questao_id) do nothing",
-                 (questao_id,))
+        escrever(f"insert into revisoes (questao_id) {alvo} on conflict (questao_id) do nothing",
+                 (concurso_id, rodada, numero))
     else:
-        escrever("delete from revisoes where questao_id = %s", (questao_id,))
+        escrever(f"delete from revisoes where questao_id in ({alvo})", (concurso_id, rodada, numero))
 
 
 def importar_cgu_questoes() -> str:

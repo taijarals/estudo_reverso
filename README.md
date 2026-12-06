@@ -5,15 +5,16 @@ para descobrir o que estudar. Acerto = domino; erro = recalibrar; em branco = la
 
 Feito em **Streamlit**, com os dados no **Supabase** (Postgres), no schema `estudo_reverso`.
 
-## Telas
+## Como funciona
 
-| Tela | O que mostra |
-|---|---|
-| 📊 Painel | Aproveitamento líquido, precisão, projeção na objetiva, situação de cada prova frente ao mínimo, evolução por rodada e prioridade por assunto. Tocar num assunto abre a revisão dele. |
-| 📝 Revisão | Por assunto: erradas e em branco (e, se quiser, as certas), com a caixinha **Revisada**, os subitens do edital e as frases de fixação. |
-| 🧭 Subitens | Subitens nunca cobrados e subitens com erros ou brancos. |
-| 🎧 Frases | Todas as frases de fixação, com busca. |
-| 🔄 Dados | Rodadas carregadas e o botão **Atualizar do GitHub**. |
+O app mostra **o mesmo painel de sempre** (`painel/index.html` e `painel/revisao.js`), sem mudar nada do visual.
+O que mudou é a origem dos dados:
+
+- O Streamlit (`app.py`) lê o banco e entrega ao painel os assuntos, o histórico, os subitens e as marcações de revisão.
+- A caixinha **revisada** grava direto no banco (tabela `revisoes`), então vale em qualquer aparelho.
+- A ponte entre o painel e o Streamlit está em `painel/ponte.js`.
+- Ao abrir, o app busca no GitHub as rodadas novas do `cgu_questoes` (no máximo uma vez por hora). O botão
+  **Recarregar dados** do painel força essa busca na hora.
 
 ## Banco de dados
 
@@ -54,7 +55,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # e preencha
 streamlit run app.py
 ```
 
-## Próximos passos
+## Próximos passos (o banco já está pronto para eles)
 
 - Fazer as rodadas dentro do app (as tabelas já estão prontas).
 - Cadastrar outros concursos (SEFAZ etc.): é só inserir o concurso e o edital.
