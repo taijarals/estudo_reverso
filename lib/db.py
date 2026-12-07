@@ -39,9 +39,35 @@ def _url() -> str:
 @st.cache_resource(show_spinner=False)
 def _conectar() -> psycopg.Connection:
     # prepare_threshold=None: compatível com o pooler do Supabase (modo transaction ou session)
-    conn = psycopg.connect(_url(), autocommit=True, prepare_threshold=None)
+    url = _url()
+    try:
+        conn = psycopg.connect(url, autocommit=True, prepare_threshold=None, connect_timeout=15)
+    except psycopg.OperationalError as e:
+        _erro_conexao(url, e)
     conn.execute(f"set search_path to {SCHEMA}, public")
     return conn
+
+
+def _erro_conexao(url: str, e: Exception):
+    """Mostra o motivo real da falha (sem a senha) e uma dica de correção."""
+    import re
+    sem_senha = re.sub(r"(://[^:/@]+:)[^@]*@", r"\1•••@", url)
+    texto = re.sub(r"password=\S+", "password=•••", str(e)).strip()
+    host = re.search(r"@([^:/]+)", url)
+    host = host.group(1) if host else ""
+    dica = ""
+    t = texto.lower()
+    if "tenant" in t or "could not translate host" in t or "not known" in t:
+        troca = host.replace("aws-0", "aws-1") if "aws-0" in host else host.replace("aws-1", "aws-0")
+        dica = f"O endereço do pooler não é o do seu projeto. Troque `{host}` por `{troca}` nos secrets."
+    elif "password authentication failed" in t:
+        dica = "A senha não confere. Confira a senha nos secrets (sem colchetes)."
+    elif "network is unreachable" in t or "db." in host:
+        dica = ("A conexão direta (`db.<projeto>.supabase.co`) não funciona no Streamlit Cloud. "
+                "Use a do *Session pooler*.")
+    st.error(f"Não consegui conectar ao banco.\n\n**Motivo:** `{texto}`\n\n**Conexão usada:** `{sem_senha}`"
+             + (f"\n\n**Como resolver:** {dica}" if dica else ""))
+    st.stop()
 
 
 def conexao() -> psycopg.Connection:
