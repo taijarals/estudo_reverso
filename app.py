@@ -20,8 +20,7 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 .stMainBlockContainer, .block-container {padding: 0 !important; max-width: 100% !important;}
 [data-testid="stAppViewContainer"] > .main, section.main {padding: 0 !important;}
 [data-testid="stVerticalBlock"] {gap: 0 !important;}
-.stApp {overflow: hidden;}
-iframe {display: block; width: 100% !important; height: 100vh !important; height: 100dvh !important; border: 0;}
+iframe {display: block; width: 100% !important; border: 0;}
 </style>
 """, unsafe_allow_html=True)
 
