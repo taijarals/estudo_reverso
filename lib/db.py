@@ -142,12 +142,43 @@ def atualizar_usuario(usuario_id: int, nome: str | None, ativo: bool, admin: boo
 # ---------- consultas do painel (sempre filtradas pelo usuário) ----------
 
 def concurso(slug: str) -> dict | None:
-    df = consulta("select id, slug, nome from concursos where slug = %s", (slug,))
+    df = consulta("select id, slug, nome, coalesce(rotulo, nome) as rotulo, cargo, banca, data_prova, "
+                  "pontos_total, minimo_total from concursos where slug = %s and ativo", (slug,))
     return None if df.empty else df.iloc[0].to_dict()
 
 
-def dados_painel(concurso_id: int, usuario_id: int) -> dict:
-    """Os três conjuntos que o painel lia dos CSVs, agora vindos do banco."""
+def concursos_do_usuario(usuario_id: int) -> pd.DataFrame:
+    """Concursos ativos, com um resumo do desempenho da pessoa em cada um."""
+    return consulta(
+        "select c.slug, coalesce(c.rotulo, c.nome) as rotulo, c.nome, c.cargo, c.data_prova, "
+        "(select count(*) from v_assuntos a where a.concurso_id = c.id) as assuntos, "
+        "(select count(distinct r.id) from rodadas r where r.concurso_id = c.id and r.usuario_id = %s) as rodadas, "
+        "(select count(*) from v_questoes q where q.concurso_id = c.id and q.usuario_id = %s "
+        "  and q.resultado is not null) as questoes, "
+        "(select avg(case q.resultado when 'Certo' then 1 when 'Errado' then -1 else 0 end) "
+        "   from v_questoes q where q.concurso_id = c.id and q.usuario_id = %s and q.resultado is not null) as liquido "
+        "from concursos c where c.ativo order by c.ordem, c.nome", (usuario_id, usuario_id, usuario_id))
+
+
+def config_concurso(c: dict) -> dict:
+    """Estrutura da prova que o painel usa nas contas (itens, pesos e mínimos de cada prova)."""
+    provas = consulta("select codigo, nome, itens, peso::float as peso, minimo::float as minimo "
+                      "from provas where concurso_id = %s order by ordem, codigo", (int(c["id"]),))
+    num = lambda v: None if v is None or v != v else float(v)
+    return {
+        "rotulo": c.get("rotulo") or c.get("nome"),
+        "nome": c.get("nome"),
+        "cargo": c.get("cargo"),
+        "pontos_total": num(c.get("pontos_total")),
+        "minimo_total": num(c.get("minimo_total")),
+        "provas": [{k: (None if (isinstance(v, float) and v != v) else v) for k, v in r.items()}
+                   for r in provas.to_dict("records")],
+    }
+
+
+def dados_painel(c: dict, usuario_id: int) -> dict:
+    """Os três conjuntos que o painel lia dos CSVs, agora vindos do banco, e a estrutura da prova."""
+    concurso_id = int(c["id"])
     assuntos = consulta(
         "select codigo, prova, disciplina, ordem::text as item, assunto from v_assuntos "
         "where concurso_id = %s order by prova, disciplina_codigo, ordem", (concurso_id,))
@@ -162,6 +193,7 @@ def dados_painel(concurso_id: int, usuario_id: int) -> dict:
         "as subitem, s.texto from subitens s join v_assuntos a on a.assunto_id = s.assunto_id "
         "where a.concurso_id = %s order by s.codigo", (concurso_id,))
     return {
+        "cfg": config_concurso(c),
         "as": assuntos.to_dict("records"),
         "hs": historico.to_dict("records"),
         "si": subitens.to_dict("records"),

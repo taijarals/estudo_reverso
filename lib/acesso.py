@@ -82,8 +82,15 @@ def exigir_usuario() -> dict:
             st.stop()
         email = str(dev).lower()
     else:
-        valor = st.session_state.get("login") or {}
-        token = valor.get("token")
+        # O valor do componente some quando se troca de página; guardamos o último token recebido.
+        valor = st.session_state.get("login")
+        if isinstance(valor, dict):
+            if valor.get("token"):
+                st.session_state["token"] = valor["token"]
+            elif valor.get("seq") != st.session_state.get("token_seq_visto"):
+                st.session_state.pop("token", None)  # o navegador avisou que saiu
+            st.session_state["token_seq_visto"] = valor.get("seq")
+        token = st.session_state.get("token")
         if st.session_state.get("saindo"):
             if token:  # o navegador ainda não confirmou a saída
                 _componente(cfg, "login")
@@ -124,15 +131,21 @@ def exigir_usuario() -> dict:
     return u
 
 
-def barra(u: dict, pagina_usuarios=None, pagina_painel=None):
-    """Faixa fina no topo: quem está conectado, usuários (admin) e sair."""
+def barra(u: dict, atual: str, pg_concursos=None, pg_usuarios=None):
+    """Faixa fina no topo: concurso aberto, quem está conectado, usuários (admin) e sair."""
     with st.container(key="barra", horizontal=True, vertical_alignment="center", gap="medium"):
         quem = html.escape(f"{u.get('nome') or ''} · {u['email']}".strip(" ·"))
-        st.html(f"<span style='font-size:13px;opacity:.65'>{quem}</span>")
-        st.space("stretch")
-        if pagina_painel is not None:
-            st.page_link(pagina_painel, label="Painel")
-        if u.get("admin") and pagina_usuarios is not None:
-            st.page_link(pagina_usuarios, label="Usuários")
+        if atual != "Concursos" and pg_concursos is not None:
+            st.page_link(pg_concursos, label="← Concursos")
+            rot = st.session_state.get("concurso_rotulo") if atual == "Painel" else None
+            if rot:
+                st.html(f"<span style='font-size:13px;font-weight:700'>{html.escape(rot)}</span>")
+            st.space("stretch")
+            st.html(f"<span class='er-quem' style='font-size:13px;opacity:.65'>{quem}</span>")
+        else:
+            st.html(f"<span class='er-quem' style='font-size:13px;opacity:.65'>{quem}</span>")
+            st.space("stretch")
+        if u.get("admin") and pg_usuarios is not None and atual != "Usuários":
+            st.page_link(pg_usuarios, label="Usuários")
         if _config_supabase() is not None:
             st.button("Sair", on_click=sair, key="sair", type="tertiary")

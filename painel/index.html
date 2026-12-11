@@ -127,7 +127,7 @@ tr.si td:first-child{padding-left:40px}
 </head>
 <body>
 <header class="band top">
-  <p class="kicker">CGU 2026 · AFFC Ciência de Dados · controle de simulados · <a href="https://github.com/taijarals/cgu_questoes" style="color:inherit">repositório</a></p>
+  <p class="kicker" id="kicker">controle de simulados</p>
   <h1 id="titulo">Seu andamento no edital</h1>
   <p class="lede" id="lede"></p>
   <div class="kpis" id="kpis"></div>
@@ -142,14 +142,14 @@ tr.si td:first-child{padding-left:40px}
 
 <section class="band" id="rodadas">
   <h2>Rodada a rodada</h2>
-  <p class="sub">Altura de cada barra = 100% das questões da rodada. O número no topo é o aproveitamento líquido (certas − erradas) ÷ total, como no Cebraspe.</p>
+  <p class="sub">Altura de cada barra = 100% das questões da rodada. O número no topo é o aproveitamento líquido (certas − erradas) ÷ total.</p>
   <div class="chart" id="chart" role="img" aria-label="Desempenho por rodada"></div>
   <div class="legend"><span><i class="sC"></i>Certas</span><span><i class="sE"></i>Erradas</span><span><i class="sB"></i>Em branco</span></div>
 </section>
 
 <section class="band">
   <div class="solo">
-    <div class="prov" id="provas"><h2>Por prova</h2><p class="small">Cobertura do edital e líquido acumulado. P3 vale peso 2.</p></div>
+    <div class="prov" id="provas"><h2>Por prova</h2><p class="small">Cobertura do edital e líquido acumulado.</p></div>
   </div>
 </section>
 
@@ -159,7 +159,7 @@ tr.si td:first-child{padding-left:40px}
   <p class="sub" id="covtot"></p>
   <div class="bar">
     <div class="seg-btn" id="fProva" role="group" aria-label="Filtrar por prova">
-      <button type="button" data-v="" aria-pressed="true">Todas</button><button type="button" data-v="P1" aria-pressed="false">P1</button><button type="button" data-v="P2" aria-pressed="false">P2</button><button type="button" data-v="P3" aria-pressed="false">P3</button>
+      <button type="button" data-v="" aria-pressed="true">Todas</button>
     </div>
     <select id="fStatus" aria-label="Filtrar por situação">
       <option value="">Todas as situações</option><option value="cr">Crítico</option><option value="at">Atenção</option><option value="bom">Bom</option><option value="nt">Não treinado</option><option value="dn">Piorando</option><option value="up">Evoluindo</option><option value="srev">Com subitens a revisar</option><option value="sfal">Com subitens que faltam ver</option>
@@ -182,7 +182,7 @@ tr.si td:first-child{padding-left:40px}
   <div id="avisos"></div>
   <details>
     <summary>Como os números são calculados</summary>
-    <p>Resultado de cada questão: resposta B = em branco; resposta igual ao gabarito = certa; diferente = errada. Líquido = (certas − erradas) ÷ questões feitas, contando as em branco. Situação: crítico abaixo de 25%, atenção de 25% a 60%, bom a partir de 60%; “poucas questões” avisa quando há menos de 3. Tendência compara a última rodada em que o assunto caiu com todas as anteriores somadas: diferença de 20 pontos ou mais vira evoluindo ou piorando. Projeção: aplica o líquido acumulado de cada prova ao número de itens do edital (P1 40 × 1, P2 40 × 1, P3 90 × 2, total 260) e compara com os mínimos (P1 8, P2 12, P3 54, total 78).</p>
+    <p>Resultado de cada questão: resposta B = em branco; resposta igual ao gabarito = certa; diferente = errada. Líquido = (certas − erradas) ÷ questões feitas, contando as em branco. Situação: crítico abaixo de 25%, atenção de 25% a 60%, bom a partir de 60%; “poucas questões” avisa quando há menos de 3. Tendência compara a última rodada em que o assunto caiu com todas as anteriores somadas: diferença de 20 pontos ou mais vira evoluindo ou piorando. Projeção: aplica o líquido acumulado de cada prova ao número de itens de cada prova no edital, com os pesos, e compara com os mínimos eliminatórios.</p>
   </details>
 </section>
 
@@ -223,6 +223,20 @@ function montar(as,hs,si=[]){
   const rounds=[...new Set(hist.map(h=>h.r))].sort().map(id=>({id,date:dates[id]||''}));
   return {rounds,subjects,hist,avisos,sitems};
 }
+let CFG={provas:[],pontos_total:0,minimo_total:null};
+function configurar(cfg,as){
+  CFG=Object.assign({provas:[],pontos_total:null,minimo_total:null},cfg);
+  if(!CFG.provas.length){const cods=[...new Set(as.map(a=>a.prova))];CFG.provas=cods.map(c=>({codigo:c,itens:0,peso:1,minimo:null}));}
+  if(CFG.pontos_total==null)CFG.pontos_total=CFG.provas.reduce((t,p)=>t+(+p.itens)*(+p.peso),0);
+  const pesos=CFG.provas.filter(p=>+p.peso!==1);
+  CFG.pesos_txt=pesos.map(p=>`${p.codigo} vale ${String(+p.peso).replace('.',',')}`).join(', ');
+  const nAss={};for(const a of as)nAss[a.prova]=(nAss[a.prova]||0)+1;
+  PTS=Object.fromEntries(CFG.provas.map(p=>[p.codigo,nAss[p.codigo]?(+p.itens)*(+p.peso)/nAss[p.codigo]:1]));
+  const k=$('#kicker');if(k)k.textContent=[CFG.rotulo,CFG.cargo,'controle de simulados'].filter(Boolean).join(' · ');
+  const f=$('#fProva');if(f){f.querySelectorAll('button[data-v]:not([data-v=""])').forEach(b=>b.remove());
+    for(const p of CFG.provas){const b=document.createElement('button');b.type='button';b.dataset.v=p.codigo;b.setAttribute('aria-pressed','false');b.textContent=p.codigo;f.appendChild(b);}}
+  document.title=(CFG.rotulo?CFG.rotulo+' · ':'')+'Estudo Reverso';
+}
 function aplicar(dados,args){
   try{
     const vazio=!(dados.hs||[]).length;
@@ -230,10 +244,12 @@ function aplicar(dados,args){
     let av=document.getElementById('vazio');
     if(vazio){
       if(!av){av=document.createElement('header');av.id='vazio';av.className='band top';document.body.insertBefore(av,document.querySelector('body > header.band'));}
-      av.innerHTML='<p class="kicker">CGU 2026 · Estudo Reverso</p><h1>Seu painel ainda está vazio</h1><p class="lede">Assim que a sua primeira rodada de questões for registrada, o desempenho, as prioridades e a revisão aparecem aqui.</p>';
+      const cfg=dados.cfg||{},semEdital=!(dados.as||[]).length;
+      av.innerHTML=`<p class="kicker">${esc(cfg.rotulo||'')} · Estudo Reverso</p><h1>${semEdital?'O edital ainda não foi cadastrado':'Seu painel ainda está vazio'}</h1><p class="lede">${semEdital?'Assim que o edital deste concurso for cadastrado e a primeira rodada de questões for registrada, o desempenho, as prioridades e a revisão aparecem aqui.':'Assim que a sua primeira rodada de questões for registrada, o desempenho, as prioridades e a revisão aparecem aqui.'}</p>`;
       av.hidden=false;const fd=$('#dadosde');if(fd)fd.textContent='ainda sem rodadas suas';msg('Nenhuma rodada registrada ainda.');return;
     }
     if(av)av.hidden=true;
+    configurar(dados.cfg||{},dados.as||[]);
     D=montar(dados.as||[],dados.hs||[],dados.si||[]);render();
     msg(`Dados carregados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}: ${D.hist.length} questões válidas.`+(args&&args.aviso?' '+args.aviso:''));
     $('#avisos').innerHTML=D.avisos.length?`<div class="warn"><b>${D.avisos.length} linha(s) do histórico com problema (ficaram de fora):</b><ul>${D.avisos.slice(0,30).map(a=>'<li>'+esc(a)+'</li>').join('')}</ul></div>`:'';
@@ -306,18 +322,18 @@ function render(){
   ].map(([b,s,e])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span>${e?'<br>'+(e.startsWith('<em')?e:'<span>'+esc(e)+'</span>'):''}</div>`).join('');
   $('#chart').innerHTML=rounds.map((r,i)=>{const x=perR[i],q=x[0]+x[1]+x[2],v=liq(x);
     return `<div class="col" title="${esc(r.id)}${r.date?' · '+esc(r.date):''}: ${x[0]} certas, ${x[1]} erradas, ${x[2]} em branco"><span class="net${v<.25?' neg':''}">${pct(v)}</span><span class="stk">${['C','E','B'].map((k,j)=>`<span class="seg s${k}" style="flex:${x[j]} 0 0"></span>`).join('')}</span><span class="lab">${esc(r.id)}<br>${q}q</span></div>`}).join('');
-  const ED={P1:{itens:40,peso:1,min:8},P2:{itens:40,peso:1,min:12},P3:{itens:90,peso:2,min:54}};
-  const pv=['P1','P2','P3'].map(p=>{const ss=subs.filter(s=>s.p===p),t=soma(ss.map(s=>s.t)),c=ss.filter(s=>s.n).length,e=ED[p],l=liq(t),proj=l==null?null:l*e.itens*e.peso;return {p,ss,t,c,e,l,proj}});
+  const ED=Object.fromEntries(CFG.provas.map(p=>[p.codigo,{itens:+p.itens,peso:+p.peso,min:p.minimo==null?null:+p.minimo}]));
+  const pv=CFG.provas.map(p=>p.codigo).map(p=>{const ss=subs.filter(s=>s.p===p),t=soma(ss.map(s=>s.t)),c=ss.filter(s=>s.n).length,e=ED[p],l=liq(t),proj=l==null?null:l*e.itens*e.peso;return {p,ss,t,c,e,l,proj}});
   const tot=pv.reduce((a,o)=>a+(o.proj??0),0),falta=pv.some(o=>o.proj==null);
   const f1=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
-  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span> (mín. ${o.e.min})</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
-  `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva, com pesos (P3 vale 2)${falta?' — falta dado de alguma prova':''}</span><span class="num${tot<78?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / 260</span></span></div>`;
+  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span> (mín. ${o.e.min})</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
+  `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
   prioridade(subs,pv);
   const C=subs.reduce((a,s)=>(a.dom+=s.cov.dom,a.rev+=s.cov.rev,a.falta+=s.cov.falta,a.total+=s.cov.total,a),{dom:0,rev:0,falta:0,total:0});
   $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
   tabela();
 }
-const PTS={P1:40/24,P2:40/25,P3:90/22*2};
+let PTS={};
 let pLim=10;
 function prioridade(subs,pv){
   const media=Object.fromEntries(pv.map(o=>[o.p,o.l??0]));
