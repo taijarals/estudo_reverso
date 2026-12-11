@@ -1,0 +1,2742 @@
+{
+ "concurso": "dpe-rn-2026",
+ "fonte": "Edital nº 1 – DPE/RN – Defensor, de 1º/12/2026 (Cebraspe), item 17.2",
+ "assuntos": [
+  {
+   "codigo": "G1.1.1",
+   "disciplina": "G1.1",
+   "ordem": 1,
+   "nome": "Constitucionalismo",
+   "texto": "Constitucionalismo. História das Constituições: origens, origens, documentos históricos constitucionais. Neoconstitucionalismos. Constitucionalismo latino-americano e de(s)colonização. Plurinacionalidade e pluralismo jurídico. Teorias da Justiça.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.2",
+   "disciplina": "G1.1",
+   "ordem": 2,
+   "nome": "Aportes teóricos do Direito Constitucional: conceito, origem, objeto, conteúdo, métodos…",
+   "texto": "Aportes teóricos do Direito Constitucional: conceito, origem, objeto, conteúdo, métodos, abordagens, fontes e constitucionalização do Direito. Direito Público, Teoria Geral do Estado e Teorias Constitucionais. Direito e Políticas Públicas. Direito Constitucional Transnacional. Supraconstitucionalidade. Constitucionalismo multinível. Sistemas de governo, formas de governo e formas de Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.3",
+   "disciplina": "G1.1",
+   "ordem": 3,
+   "nome": "Formação da Constituição e Poder Constituinte: natureza, espécies, atuação, limitações",
+   "texto": "Formação da Constituição e Poder Constituinte: natureza, espécies, atuação, limitações. Evolução histórica das constituições brasileiras. Constituição: conceito, sentidos sociológico, político e jurídico, concepções, fontes, classificações e elementos. Normatividade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.4",
+   "disciplina": "G1.1",
+   "ordem": 4,
+   "nome": "Normas constitucionais: conceito, conteúdo, finalidade, estrutura lógica, interpretação…",
+   "texto": "Normas constitucionais: conceito, conteúdo, finalidade, estrutura lógica, interpretação, integração, aplicação no tempo e espaço, eficácia e aplicabilidade. Interpretação constitucional: métodos, classificações, técnicas e conceitos aplicados à interpretação. Princípios de interpretação constitucional. Ativismo judicial e concretização da constituição. Bloco de constitucionalidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.5",
+   "disciplina": "G1.1",
+   "ordem": 5,
+   "nome": "Controle de constitucionalidade",
+   "texto": "Controle de constitucionalidade. Supremacia da Constituição Federal. Teoria da inconstitucionalidade. Teoria da recepção. O controle difuso, incidental ou concreto da constitucionalidade. O controle concentrado, geral ou abstrato da constitucionalidade (ADI, ADC, ADO, ADPF). Técnicas de decisões nos tribunais constitucionais. Parâmetros. Representação interventiva. Reclamação constitucional. Mandado de injunção. Controle de constitucionalidade do direito estadual e do direito municipal. Efeitos e estabilidade das decisões no controle de constitucionalidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.6",
+   "disciplina": "G1.1",
+   "ordem": 6,
+   "nome": "Modificação formal da Constituição: poder reformador e suas limitações",
+   "texto": "Modificação formal da Constituição: poder reformador e suas limitações. Modificação informal da Constituição: mutações constitucionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.7",
+   "disciplina": "G1.1",
+   "ordem": 7,
+   "nome": "Sistema e princípios constitucionais: conceitos, natureza jurídica e função",
+   "texto": "Sistema e princípios constitucionais: conceitos, natureza jurídica e função. Interpretação: razoabilidade e proporcionalidade. Princípios constitucionais fundamentais: preâmbulo da Constituição, soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa, pluralismo político, república, federação, estado democrático de direito e separação de poderes. Princípio da igualdade: igualdade formal, proibição de discriminação, direito à diferença, políticas de distribuição e reconhecimento, igualdade material, discriminação positiva e ações afirmativas, justiça, solidariedade e desenvolvimento sustentável. Objetivos e fundamentos do Estado Brasileiro. Princípios reitores das relações internacionais do País. Valores constitucionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.8",
+   "disciplina": "G1.1",
+   "ordem": 8,
+   "nome": "Direitos e garantias fundamentais: conceito, evolução, características, classificações…",
+   "texto": "Direitos e garantias fundamentais: conceito, evolução, características, classificações, titularidade e destinatários, eficácia, restrições, conflitos, colisões e interpretação. Teoria geral dos direitos fundamentais. Concepções, gerações, dimensões, características, funções, limitações. Restrições de direitos fundamentais em prol do interesse coletivo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.9",
+   "disciplina": "G1.1",
+   "ordem": 9,
+   "nome": "Direitos, deveres e garantias individuais e coletivos em espécie",
+   "texto": "Direitos, deveres e garantias individuais e coletivos em espécie. Liberdades fundamentais, direitos civis e políticos. Direitos dos Trabalhadores. Direitos Sociais. Teoria geral dos direitos sociais. Direitos Sociais em espécie. Justiciabilidade e efetividade. Políticas Públicas e Direito. Direito constitucional antidiscriminatório, feminista e inclusivo, igualdade formal e material. Proteção judicial dos direitos fundamentais: as ações constitucionais e processos constitucionais. Proteção não judicial dos direitos fundamentais: direito de resistência, desobediência civil, manifestações e direito de petição a quaisquer órgãos públicos. Direitos de nacionalidade. Condição jurídica do estrangeiro no Brasil. Extradição. Condição jurídica dos migrantes no Brasil.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.10",
+   "disciplina": "G1.1",
+   "ordem": 10,
+   "nome": "Direitos políticos e direitos de cidadania",
+   "texto": "Direitos políticos e direitos de cidadania. República e Democracia: teorias democráticas, democracia antiga e moderna, democracia direta, indireta ou representativa e democracia participativa. Participação social e democrática. Mecanismos constitucionais de participação popular: plebiscito, referendo e iniciativa popular e demais formas de participação popular nos demais Poderes. Experiências Brasileiras de participação e gestão democráticas: Conselhos de Direitos, Conselhos Gestores de Políticas Públicas, Conferências, Orçamento Participativo, Audiências Públicas e Consultas Públicas. Controladorias, Ouvidorias e Auditorias. Direito à voz e direito a ser ouvido. Participação no Poder Legislativo: comissões parlamentares de participação social. Sistemas eleitorais. Partidos políticos: concepções, financiamento, participação, mandato coletivo, gabinete compartilhado, coligações e federações. Participação política das mulheres. Lobby, grupo de pressão, controle social e accountability. Representação, representatividade, lugar de fala e direito ao discurso. Movimentos Sociais. Mídia.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.11",
+   "disciplina": "G1.1",
+   "ordem": 11,
+   "nome": "Direito Constitucional e Direito Internacional dos Direitos Humanos",
+   "texto": "Direito Constitucional e Direito Internacional dos Direitos Humanos. Convenções e tratados internacionais ratificados na forma do artigo 5º, § 3º, da Constituição Federal. Federalização dos crimes graves contra os direitos humanos. Incidente de deslocamento de competência (IDC). Supralegalidade e controle de convencionalidade. Efeitos de decisões e sentenças internacionais condenatórias em face do Brasil. Supremo Tribunal Federal e o uso de jurisprudência estrangeira e internacional. Execução de sentenças internacionais de direitos humanos. Papel do Conselho Nacional de Justiça.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.12",
+   "disciplina": "G1.1",
+   "ordem": 12,
+   "nome": "Organização política do Estado: formação, fundamentos, desenvolvimento, evolução, soberania…",
+   "texto": "Organização política do Estado: formação, fundamentos, desenvolvimento, evolução, soberania, globalização, comunidades internacionais, tipos, funções e diferenças. Federalismos e Estado Federal: conceito, surgimento, evolução, tipologia e características. Federações latino-americanas. Federação brasileira: componentes, repartição de competências e intervenção. União: natureza jurídica, competências e bens. Estados federados: natureza jurídica, competências, autonomia, capacidade de auto-organização e seus limites. Organização regional. Municípios: natureza jurídica, criação, competências, autonomia, capacidade de auto-organização e seus limites, lei orgânica e seus elementos, regiões metropolitanas, aglomerações urbanas e microrregiões. Distrito Federal e Territórios. Regiões.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.13",
+   "disciplina": "G1.1",
+   "ordem": 13,
+   "nome": "Organização administrativa do Estado",
+   "texto": "Organização administrativa do Estado. Administração Pública: noção, princípios, normas e organização. Servidores públicos civis e militares: regime jurídico constitucional. Responsabilidade civil. Teoria dos atos jurídicos de direito público.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.14",
+   "disciplina": "G1.1",
+   "ordem": 14,
+   "nome": "Organização funcional do Estado",
+   "texto": "Organização funcional do Estado. Princípio da separação dos poderes: essência, evolução, teorias, significado e atualidade. Controles interorgânicos e funções típicas e atípicas de cada poder.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.15",
+   "disciplina": "G1.1",
+   "ordem": 15,
+   "nome": "Poder Legislativo: funções, organização, estrutura, atribuições e funcionamento",
+   "texto": "Poder Legislativo: funções, organização, estrutura, atribuições e funcionamento. Atos parlamentares. Espécies normativas. Processo legislativo, fases e espécies normativas. Estatuto dos congressistas, imunidades e limites. Regimentos parlamentares. Tribunal de Contas: da União, dos Estados e dos Municípios. Reuniões e Comissões Parlamentares.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.16",
+   "disciplina": "G1.1",
+   "ordem": 16,
+   "nome": "Poder Executivo: sistemas de governo: presidencialismos e parlamentarismos e suas…",
+   "texto": "Poder Executivo: sistemas de governo: presidencialismos e parlamentarismos e suas características. Presidente da República, Governadores e Prefeitos: eleição, reeleição, mandato, perda do mandato, impedimento, substituição, sucessão, vacância, imunidades, responsabilidade e atribuições. Ministros de Estado, Conselho da República e Conselho de Defesa Nacional. Edição de medidas provisórias. Poder de polícia. Poder regulamentar.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.17",
+   "disciplina": "G1.1",
+   "ordem": 17,
+   "nome": "Poder Judiciário: funções, organização, competências e funcionamento",
+   "texto": "Poder Judiciário: funções, organização, competências e funcionamento. Garantias institucionais da função judicial. Jurisdição constitucional do Supremo Tribunal Federal. Súmula vinculante. Repercussão geral. Conselho Nacional de Justiça. Amicus Curiae.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.18",
+   "disciplina": "G1.1",
+   "ordem": 18,
+   "nome": "Funções essenciais à Justiça: Ministério Público, Defensoria Pública, Advocacia Pública e…",
+   "texto": "Funções essenciais à Justiça: Ministério Público, Defensoria Pública, Advocacia Pública e Advocacia Privada. Regimes jurídicos. Conselho Nacional do Ministério Público. Defensoria Pública: enquadramento constitucional, autonomia, princípios, garantias institucionais e funcionais. Dever do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.19",
+   "disciplina": "G1.1",
+   "ordem": 19,
+   "nome": "Defesa do Estado e das Instituições Democráticas: estado de defesa, estado de sítio…",
+   "texto": "Defesa do Estado e das Instituições Democráticas: estado de defesa, estado de sítio, intervenção. Forças armadas e defesa da soberania. Segurança pública, política penitenciária e direito à segurança.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.20",
+   "disciplina": "G1.1",
+   "ordem": 20,
+   "nome": "Sistema tributário nacional",
+   "texto": "Sistema tributário nacional. Princípios constitucionais tributários. Limitações constitucionais ao poder de tributar. Espécies tributárias. Imunidades tributárias. Repartição de competências e receitas tributárias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.21",
+   "disciplina": "G1.1",
+   "ordem": 21,
+   "nome": "Finanças públicas",
+   "texto": "Finanças públicas. Normas gerais. Orçamentos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.22",
+   "disciplina": "G1.1",
+   "ordem": 22,
+   "nome": "Ordem econômica e financeira",
+   "texto": "Ordem econômica e financeira. Princípios gerais da atividade econômica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.23",
+   "disciplina": "G1.1",
+   "ordem": 23,
+   "nome": "Política urbana e conflitos urbanos: bases, diretrizes e instrumentos constitucionais do…",
+   "texto": "Política urbana e conflitos urbanos: bases, diretrizes e instrumentos constitucionais do direito urbanístico e do direito das cidades. Política agrícola e fundiária e da reforma agrária: bases, diretrizes e instrumentos constitucionais do direito agrário. Direitos dos povos e das comunidades tradicionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.24",
+   "disciplina": "G1.1",
+   "ordem": 24,
+   "nome": "Sistema financeiro nacional: papeis, órgãos, competências e ações",
+   "texto": "Sistema financeiro nacional: papeis, órgãos, competências e ações.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.25",
+   "disciplina": "G1.1",
+   "ordem": 25,
+   "nome": "Ordem social: fundamento e objetivos",
+   "texto": "Ordem social: fundamento e objetivos. Justiça social, inclusão social e participação: políticas públicas voltadas à equidade de raça e gênero, população LGBTQIAPN+ e pessoas com deficiência.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.26",
+   "disciplina": "G1.1",
+   "ordem": 26,
+   "nome": "Seguridade social",
+   "texto": "Seguridade social. Previdência: regime geral e regime especial.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.27",
+   "disciplina": "G1.1",
+   "ordem": 27,
+   "nome": "Saúde: bases, diretrizes e instrumentos constitucionais do direito sanitário",
+   "texto": "Saúde: bases, diretrizes e instrumentos constitucionais do direito sanitário. Defesa dos direitos das pessoas com transtorno mental.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.28",
+   "disciplina": "G1.1",
+   "ordem": 28,
+   "nome": "Assistência, Desenvolvimento e Promoção social: bases, diretrizes e instrumentos…",
+   "texto": "Assistência, Desenvolvimento e Promoção social: bases, diretrizes e instrumentos constitucionais do direito socioassistencial. Direito à alimentação adequada e segurança alimentar.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.29",
+   "disciplina": "G1.1",
+   "ordem": 29,
+   "nome": "Educação: bases, diretrizes e instrumentos constitucionais do direito educacional",
+   "texto": "Educação: bases, diretrizes e instrumentos constitucionais do direito educacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.30",
+   "disciplina": "G1.1",
+   "ordem": 30,
+   "nome": "Cultura: bases, diretrizes e instrumentos constitucionais do direito à cultura",
+   "texto": "Cultura: bases, diretrizes e instrumentos constitucionais do direito à cultura.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.31",
+   "disciplina": "G1.1",
+   "ordem": 31,
+   "nome": "Desporto: bases, diretrizes e instrumentos constitucionais do direito desportivo",
+   "texto": "Desporto: bases, diretrizes e instrumentos constitucionais do direito desportivo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.32",
+   "disciplina": "G1.1",
+   "ordem": 32,
+   "nome": "Ciência, tecnologia e inovação: bases, diretrizes e instrumentos constitucionais do direito…",
+   "texto": "Ciência, tecnologia e inovação: bases, diretrizes e instrumentos constitucionais do direito tecnológico e da inovação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.33",
+   "disciplina": "G1.1",
+   "ordem": 33,
+   "nome": "Comunicação social: meios, propriedade, liberdades de expressão e opinião, regulação…",
+   "texto": "Comunicação social: meios, propriedade, liberdades de expressão e opinião, regulação constitucional da mídia e mecanismos de participação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.34",
+   "disciplina": "G1.1",
+   "ordem": 34,
+   "nome": "Meio ambiente, conflitos socioambientais, recursos naturais e saneamento: bases, diretrizes e…",
+   "texto": "Meio ambiente, conflitos socioambientais, recursos naturais e saneamento: bases, diretrizes e instrumentos constitucionais do direito ambiental.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.35",
+   "disciplina": "G1.1",
+   "ordem": 35,
+   "nome": "Defesa do Consumidor: bases, diretrizes e instrumentos constitucionais do direito consumerista",
+   "texto": "Defesa do Consumidor: bases, diretrizes e instrumentos constitucionais do direito consumerista.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.36",
+   "disciplina": "G1.1",
+   "ordem": 36,
+   "nome": "Família: bases e diretrizes constitucionais do direito das famílias e dos direitos para a…",
+   "texto": "Família: bases e diretrizes constitucionais do direito das famílias e dos direitos para a diversidade sexual. Criança, Adolescente e Juventude: bases, diretrizes e instrumentos constitucionais do direito da criança e do adolescente e juventudes. Pessoa Idosa: bases, diretrizes e instrumentos constitucionais do direito intergeracional e da pessoa idosa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.37",
+   "disciplina": "G1.1",
+   "ordem": 37,
+   "nome": "Povos tradicionais: bases, diretrizes e instrumentos constitucionais para proteção dos povos…",
+   "texto": "Povos tradicionais: bases, diretrizes e instrumentos constitucionais para proteção dos povos indígenas, comunidades quilombolas, povos ciganos, população ribeirinha, comunidade de terreiro, pescadores artesanais e outros grupos tradicionais e originários.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.38",
+   "disciplina": "G1.1",
+   "ordem": 38,
+   "nome": "Pessoas em situação de rua: bases, diretrizes e instrumentos constitucionais",
+   "texto": "Pessoas em situação de rua: bases, diretrizes e instrumentos constitucionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.39",
+   "disciplina": "G1.1",
+   "ordem": 39,
+   "nome": "Direito Constitucional e Justiça de Transição",
+   "texto": "Direito Constitucional e Justiça de Transição. Direito à memória e direito à verdade. Anistia, controle de convencionalidade, direito à reparação e ao reconhecimento. Responsabilidade civil do Estado, responsabilização criminal, reparação e prescrição. Espaços, atos normativos e mecanismos administrativos e documentos produzidos relacionados ao reconhecimento da violação de direitos (Comissão Nacional da Verdade, Comissão Especial sobre Mortos e Desaparecidos Políticos).",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.40",
+   "disciplina": "G1.1",
+   "ordem": 40,
+   "nome": "Disposições constitucionais gerais e ato das disposições constitucionais transitórias",
+   "texto": "Disposições constitucionais gerais e ato das disposições constitucionais transitórias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.41",
+   "disciplina": "G1.1",
+   "ordem": 41,
+   "nome": "Constituição da República Federativa do Brasil de 1988 (e emendas aprovadas até a data de…",
+   "texto": "Constituição da República Federativa do Brasil de 1988 (e emendas aprovadas até a data de publicação do edital). Constituição do Estado do Rio Grande do Norte (e emendas aprovadas até a data de publicação do edital). Legislação regulamentadora.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.1.42",
+   "disciplina": "G1.1",
+   "ordem": 42,
+   "nome": "Jurisprudência do STJ e do STF em matéria constitucional relativa ao presente edital",
+   "texto": "Jurisprudência do STJ e do STF em matéria constitucional relativa ao presente edital.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.1",
+   "disciplina": "G1.2",
+   "ordem": 1,
+   "nome": "Direito administrativo",
+   "texto": "Direito administrativo. Origem. Princípios informativos. Conceito. Objeto. Fontes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.2",
+   "disciplina": "G1.2",
+   "ordem": 2,
+   "nome": "Administração pública",
+   "texto": "Administração pública. Conceito, organização e modelos. Órgãos públicos. Hierarquia administrativa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.3",
+   "disciplina": "G1.2",
+   "ordem": 3,
+   "nome": "Regimes público e privado na administração pública",
+   "texto": "Regimes público e privado na administração pública. Regime jurídico administrativo. Princípios expressos e reconhecidos. Poderes da Administração Pública. Poderes e deveres dos administradores públicos. Uso e abuso do poder. Controle da Administração Pública no Brasil. Transparência e acesso à informação no Poder Público. Lei nº 13709, de 14 de agosto de 2018 Lei 12.527, de 18 de novembro de 2011.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.4",
+   "disciplina": "G1.2",
+   "ordem": 4,
+   "nome": "Ato administrativo",
+   "texto": "Ato administrativo. Conceito, características e atributos. Elementos, requisitos de validade e eficácia. Classificação e espécies. Formação e efeitos. Exteriorização do ato administrativo. Mérito, discricionariedade e vinculação. Extinção, revogação, invalidação e convalidação. Controle do ato administrativo. Teoria das nulidades no direito administrativo. Teoria dos motivos determinantes. Procedimento administrativo. Princípios do Processo Administrativo. Tipologia. Fases. Coisa julgada administrativa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.5",
+   "disciplina": "G1.2",
+   "ordem": 5,
+   "nome": "Poder Regulamentar e de Polícia",
+   "texto": "Poder Regulamentar e de Polícia. Limites e Fundamentos. Adoção de mecanismos consensuais no exercício do poder de polícia. Termos de ajuste de conduta administrativos. Termos substitutivos de sanção. Limites à delegabilidade do poder de polícia.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.6",
+   "disciplina": "G1.2",
+   "ordem": 6,
+   "nome": "Agentes públicos",
+   "texto": "Agentes públicos. Conceito e classificação. Uso e abuso de poder. Prerrogativas. Deveres. Classificação. Limites de gasto com pessoal. Cargo público. Criação e transformação. Conceito, provimento, acumulação, vacância desnecessidade, extinção. Classificação. Organização e regime jurídico funcional. Estágio probatório. Servidor ocupante de cargo em comissão. Responsabilidade administrativa, civil e criminal. Processo Administrativo. Procedimento Administrativo Disciplinar. Espécies. Transgressões Disciplinares, Penalidades e Extinção de Punibilidade. Violação dos Valores, Deveres e Disciplina. Sanções Administrativas Disciplinares. Recolhimento Disciplinar e Procedimento Disciplinar. Competência. Julgamento, Aplicação e Cumprimento das Sanções Disciplinares e dos Recursos. Termo de Ajustamento de Conduta Disciplinar e outros meios alternativos de solução de conflitos no âmbito disciplinar.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.7",
+   "disciplina": "G1.2",
+   "ordem": 7,
+   "nome": "Serviços públicos",
+   "texto": "Serviços públicos. Conceito, características e classificação. Competência, regulamentação e controle. Princípios. Direitos e deveres dos usuários. Serviços públicos e serviços sociais. Serviços públicos e atividade econômica. Remuneração dos serviços públicos. Direito dos usuários. Deveres dos usuários. Suspensão da prestação. Greve. Execução dos serviços públicos. Lei nº 13.460, de 26 de junho de 2017.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.8",
+   "disciplina": "G1.2",
+   "ordem": 8,
+   "nome": "Administração Direta e Indireta",
+   "texto": "Administração Direta e Indireta. Aspectos gerais da Administração Direta. Autarquias. Empresas públicas, sociedades de economia mista e fundação privada. Consórcios públicos. Fundações públicas. Agências Executivas. Agências Reguladoras. Concessão, permissão, autorização e parceria público-privada. Entidades de cooperação. Pessoas jurídicas vinculadas ao Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.9",
+   "disciplina": "G1.2",
+   "ordem": 9,
+   "nome": "Licitação",
+   "texto": "Licitação. Conceito, natureza jurídica, objeto e finalidade. Princípios básicos e correlatos. Modalidades. Obrigatoriedade, dispensa e inexigibilidade. Processo de Contratação Direta. Procedimento licitatório. Fases. Revogação, invalidação e desistência da licitação. Controle. Critérios de Julgamento. Anulação, revogação e recursos. Nova lei de Licitações e convivência de normas. Fase de transição legal. Procedimento administrativo sancionatório.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.10",
+   "disciplina": "G1.2",
+   "ordem": 10,
+   "nome": "Negócios Jurídicos da Administração",
+   "texto": "Negócios Jurídicos da Administração. Contrato administrativo. Conceito, principais características e espécies. Formalização, execução e inexecução. Duração, prorrogação, renovação e hipóteses de extinção. Garantias. Nulidades. Revisão e alterações. Inexecução do contrato. Arbitragem e outros meios alternativos de resolução de controvérsias. Cláusula de privilégio. Equação Econômico-Financeira. Cláusulas exorbitantes. Contratos em espécie. Responsabilidade pela não execução do contrato e respectivos encargos. Políticas de fomento por meio das contratações públicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.11",
+   "disciplina": "G1.2",
+   "ordem": 11,
+   "nome": "Bens públicos",
+   "texto": "Bens públicos. Conceito, elementos e classificação. Bens públicos em espécie. Aquisição e espécies. Utilização e regime jurídico. Diferentes tipos de uso. Uso privativo pelo particular. Alienação. Afetação e desafetação. Concessão, permissão e autorização de uso. Concessão de direito real de uso.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.12",
+   "disciplina": "G1.2",
+   "ordem": 12,
+   "nome": "Intervenção do Estado na propriedade",
+   "texto": "Intervenção do Estado na propriedade. Fundamentos, competência e controle judicial. Desapropriação. Servidão administrativa. Requisição. Ocupação temporária. Limitações administrativas. Formas de intervenção previstas no Estatuto da Cidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.13",
+   "disciplina": "G1.2",
+   "ordem": 13,
+   "nome": "Responsabilidade Civil do Estado",
+   "texto": "Responsabilidade Civil do Estado. Noções gerais sobre a responsabilidade extracontratual do Estado. Panorama teórico e evolutivo da responsabilidade civil do Estado. Responsabilidade objetiva na Constituição. Causas excludentes e atenuantes. Teorias sobre a responsabilidade e a irresponsabilidade do Estado. Responsabilidade por atos administrativos, legislativos e judiciais. Reparação do dano e direito de regresso.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.14",
+   "disciplina": "G1.2",
+   "ordem": 14,
+   "nome": "Controle da Administração Pública",
+   "texto": "Controle da Administração Pública. Controle legislativo, jurisdicional e administrativo. Conceito, fundamentos, natureza jurídica, objetivo e classificação. Controle e processo administrativo. Controle legislativo e Tribunal de Contas. Improbidade Administrativa. Súmulas vinculantes e demais instrumentos de controle judicial.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.2.15",
+   "disciplina": "G1.2",
+   "ordem": 15,
+   "nome": "Jurisprudência do STJ e STF sobre o direito administrativo",
+   "texto": "Jurisprudência do STJ e STF sobre o direito administrativo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.1",
+   "disciplina": "G1.3",
+   "ordem": 1,
+   "nome": "A evolução histórica da prestação da Assistência Jurídica",
+   "texto": "A evolução histórica da prestação da Assistência Jurídica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.2",
+   "disciplina": "G1.3",
+   "ordem": 2,
+   "nome": "A Assistência Judiciária, Assistência Jurídica e Defensoria Pública nas Constituições…",
+   "texto": "A Assistência Judiciária, Assistência Jurídica e Defensoria Pública nas Constituições Brasileiras.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.3",
+   "disciplina": "G1.3",
+   "ordem": 3,
+   "nome": "A Defensoria Pública na Constituição Federal e na Constituição Estadual",
+   "texto": "A Defensoria Pública na Constituição Federal e na Constituição Estadual.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.4",
+   "disciplina": "G1.3",
+   "ordem": 4,
+   "nome": "O Estatuto Constitucional da Defensoria Pública",
+   "texto": "O Estatuto Constitucional da Defensoria Pública. Diferenças e semelhanças em relação ao estatuto constitucional das demais carreiras do sistema de justiça. Princípios Institucionais da Defensoria Pública. Unidade. Indivisibilidade. Independência Funcional. Funções Típicas e Atípicas da Defensoria Pública. Transação, mediação e conciliação no âmbito da Defensoria Pública. Competência para legislar sobre a Defensoria Pública. Autonomia administrativa, financeira, orçamentária e funcional da Defensoria Pública. As garantias Constitucionais e Institucionais relativas aos membros da Defensoria Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.5",
+   "disciplina": "G1.3",
+   "ordem": 5,
+   "nome": "O Defensor Público como Instrumento de Transformação Social",
+   "texto": "O Defensor Público como Instrumento de Transformação Social.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.6",
+   "disciplina": "G1.3",
+   "ordem": 6,
+   "nome": "A Defensoria Pública como Instituição Permanente, essencial à função jurisdicional do Estado",
+   "texto": "A Defensoria Pública como Instituição Permanente, essencial à função jurisdicional do Estado. Relevância e essencialidade da Defensoria Pública no exercício da Cidadania e da Defesa do Estado Democrático de Direito. A Lei Complementar Federal nº 80/94, com as alterações da Lei Complementar Federal nº 132/09 A Lei Complementar Estadual nº 251/03 e suas alterações posteriores.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.7",
+   "disciplina": "G1.3",
+   "ordem": 7,
+   "nome": "Assistência Jurídica Gratuita e Gratuidade da Justiça: distinções",
+   "texto": "Assistência Jurídica Gratuita e Gratuidade da Justiça: distinções. Pressupostos para obtenção da Gratuidade da Justiça. Presunção de hipossuficiência. A Lei nº 1.060/50 e suas alterações.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.8",
+   "disciplina": "G1.3",
+   "ordem": 8,
+   "nome": "O Defensor Público e a natureza da representação do assistido em juízo",
+   "texto": "O Defensor Público e a natureza da representação do assistido em juízo. Direito dos assistidos. A Defensoria Pública e o patrocínio de pessoas jurídicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.9",
+   "disciplina": "G1.3",
+   "ordem": 9,
+   "nome": "A Estrutura Organizacional e o Regime Jurídico dos membros da Defensoria Pública na…",
+   "texto": "A Estrutura Organizacional e o Regime Jurídico dos membros da Defensoria Pública na Constituição Federal. A Estrutura Organizacional da Defensoria Pública do Estado do Rio Grande do Norte. Regime Jurídico dos membros da Defensoria Pública na Constituição Federal, na Constituição Estadual e na legislação institucional.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.10",
+   "disciplina": "G1.3",
+   "ordem": 10,
+   "nome": "A Lei Complementar Estadual nº 251/03 e suas alterações",
+   "texto": "A Lei Complementar Estadual nº 251/03 e suas alterações. Órgãos da Administração Superior da Defensoria Pública do Estado do Rio Grande do Norte. Órgãos de Atuação. Órgãos de Execução. Órgãos Auxiliares. Da Defensoria Pública-Geral. Competência e atribuições do Defensor Público- Geral e do Subdefensor Público-Geral do Estado do Rio Grande do Norte. Do Conselho Superior da Defensoria Pública do Estado do Rio Grande do Norte. Competências e Atribuições. Da Corregedoria-Geral da Defensoria Pública do Estado do Rio Grande do Norte. Competências e Atribuições. A carreira de Defensor Público do Estado do Rio Grande do Norte: Nomeação e Posse. Exercício. Mobilidade Funcional. Promoção. Remoção. Os Membros da Defensoria Pública como agentes públicos. Atribuições do Defensor Público. Garantias e Prerrogativas do Defensor Público. Atuação da Defensoria Pública na efetivação dos Direitos e Garantias Fundamentais: da ampla defesa e do contraditório. Deveres. Impedimentos. Proibições. Incompatibilidade. Suspeições. Regime Disciplinar. Penalidades e Procedimento Disciplinar. O Defensor Público e a Curadoria Especial. Atuação do Defensor Público nos conflitos coletivos e nas ações possessórias multitudinárias. Atuação da Defensoria Pública como amicus curiae e custos vulnerabilis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.11",
+   "disciplina": "G1.3",
+   "ordem": 11,
+   "nome": "Espécies de vulnerabilidades, grupos sociais minoritários e vulneráveis e hipervulneráveis",
+   "texto": "Espécies de vulnerabilidades, grupos sociais minoritários e vulneráveis e hipervulneráveis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G1.3.12",
+   "disciplina": "G1.3",
+   "ordem": 12,
+   "nome": "Defensoria Pública da União e do Distrito Federal e Territórios",
+   "texto": "Defensoria Pública da União e do Distrito Federal e Territórios. Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.1",
+   "disciplina": "G2.1",
+   "ordem": 1,
+   "nome": "Direito Penal: conceito, objeto e conteúdo",
+   "texto": "Direito Penal: conceito, objeto e conteúdo. Direito Penal e poder punitivo. Metodologia jurídico-penal. Características e fontes do direito penal. Interpretação e aplicação do Direito Penal. Fundamentos do Direito Penal moderno.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.2",
+   "disciplina": "G2.1",
+   "ordem": 2,
+   "nome": "Teoria da lei penal: conceito, fontes, objetivos",
+   "texto": "Teoria da lei penal: conceito, fontes, objetivos. Princípios de Direito Penal. Lei penal no espaço. Lei penal no tempo. Lei penal em relação às pessoas. Garantismo penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.3",
+   "disciplina": "G2.1",
+   "ordem": 3,
+   "nome": "Evolução histórica do Direito Penal",
+   "texto": "Evolução histórica do Direito Penal. His tória do processo de criminalização no Brasil. Direito Penal e escravidão. Direito Penal e ditadura. Direito penal e Estado Democrático de Direito. Direito Penal e Estado de Exceção. Colonialismo e Direito Penal. Prisão e polícia em perspectiva histórica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.4",
+   "disciplina": "G2.1",
+   "ordem": 4,
+   "nome": "Evolução epistemológica do Direito Penal",
+   "texto": "Evolução epistemológica do Direito Penal. As escolas penais. Modernas tendências do pensamento penal. O pensamento penal brasileiro e latino-americano. Dogmática penal: características, desenvolvimento e crítica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.5",
+   "disciplina": "G2.1",
+   "ordem": 5,
+   "nome": "Constituição e Direito Penal",
+   "texto": "Constituição e Direito Penal. Direito Penal e Direitos Humanos. Direitos humanos e processo de criminalização. Aplicação e interpretação da lei penal a luz dos direitos humanos. Tratados Internacionais de Direitos Humanos e Direito Penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.6",
+   "disciplina": "G2.1",
+   "ordem": 6,
+   "nome": "Teoria do delito: função e estrutura",
+   "texto": "Teoria do delito: função e estrutura. A teoria do delito no Brasil. Conceitos de crime. Classificação dos crimes. A ação. Os modelos de conduta. A ausência de ação. A omissão.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.7",
+   "disciplina": "G2.1",
+   "ordem": 7,
+   "nome": "O tipo e a tipicidade",
+   "texto": "O tipo e a tipicidade. A estrutura do tipo. Resultado. O processo de imputação. A imputação objetiva. Causalidade. Imputação normativa. A imputação subjetiva. Dolo. Elementos subjetivos especiais. Culpa. Condições objetivas de punibilidade. Omissão pena. Tipo omissivo. Elementos do tipo penal. Bem jurídico-penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.8",
+   "disciplina": "G2.1",
+   "ordem": 8,
+   "nome": "Antijuridicidade",
+   "texto": "Antijuridicidade. Causas legais e supralegais de justificação. O injusto penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.9",
+   "disciplina": "G2.1",
+   "ordem": 9,
+   "nome": "Culpabilidade",
+   "texto": "Culpabilidade. Elementos e estrutura da culpabilidade. Causas de exculpação. Culpabilidade e responsabilidade. Princípio da culpabilidade. Culpabilidade e liberdade. Culpabilidade e periculosidade. Culpabilidade e vulnerabilidade. Direito Penal do fato e Direito Penal do autor.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.10",
+   "disciplina": "G2.1",
+   "ordem": 10,
+   "nome": "Iter criminis",
+   "texto": "Iter criminis. Desistência voluntária e arrependimento eficaz. Arrependimento posterior. Crime impossível. Concurso de agentes. Erro no Direito Penal. Punibilidade. Concurso de crimes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.11",
+   "disciplina": "G2.1",
+   "ordem": 11,
+   "nome": "Penologia",
+   "texto": "Penologia. Fundamentos do poder de punir. Teorias da pena. Pena e Constituição. Pena e Direitos Humanos. Pena em perspectiva histórica. A economia política da pena.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.12",
+   "disciplina": "G2.1",
+   "ordem": 12,
+   "nome": "Dogmática da aplicação da pena",
+   "texto": "Dogmática da aplicação da pena. Espécies de pena. Aplicação da pena. Circunstâncias Judiciais. Agravantes e Atenuantes. Causas de Aumento e de Diminuição. Cálculo da Pena. Suspensão condicional da pena.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.13",
+   "disciplina": "G2.1",
+   "ordem": 13,
+   "nome": "Direito Penal e saúde mental",
+   "texto": "Direito Penal e saúde mental. Medidas de segurança: evolução histórica, conceito, espécies, execução. Lei nº 10.216/01 Reforma psiquiátrica. A antipsiquiatria. Lei nº 13.146/15.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.14",
+   "disciplina": "G2.1",
+   "ordem": 14,
+   "nome": "Efeitos da condenação",
+   "texto": "Efeitos da condenação. Reabilitação. Extinção da punibilidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.15",
+   "disciplina": "G2.1",
+   "ordem": 15,
+   "nome": "Crimes em espécie (contra a pessoa, o patrimônio, a dignidade sexual, a administração pública e outros)",
+   "texto": "Crimes contra a pessoa. Crimes contra o patrimônio. Crimes contra a propriedade imaterial. Crimes contra a organização do trabalho. Crimes contra o sentimento religioso e contra o respeito aos mortos. Crimes contra a dignidade sexual. Crimes contra a família. Crimes contra a incolumidade pública. Crimes contra a paz pública. Crimes contra a fé pública. Crimes contra a administração pública. Crimes contra o Estado Democrático de Direito.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.16",
+   "disciplina": "G2.1",
+   "ordem": 16,
+   "nome": "Legislação penal especial: crime organizado (Lei Federal nº 12.850/2013), crimes de trânsito…",
+   "texto": "Legislação penal especial: crime organizado (Lei Federal nº 12.850/2013), crimes de trânsito (Lei Federal nº 9.503/1997), crimes ambientais (Lei Federal nº 9.605/1998), estatuto do desarmamento (Lei Federal nº 10.826/2003 e Decreto nº 9.847/19 e suas alterações ), crimes hediondos (Lei Federal n 18.072/1990), crimes falenciais (Lei Federal nº 11.101/2005), Lei de drogas (Lei Federal nº 11.343/2006), crimes contra o consumidor (Lei Federal nº 8.078/1990), crimes contra a economia popular (Lei Federal nº 1.521/1951), crimes contra a ordem tributária (Leis Federais nº 8.137/1990, 9249/1995, 9.430/1996 e 10.684/2003), lavagem de dinheiro (Lei Federal nº 9.613/1998), crimes resultantes de preconceito de raça ou de cor (Lei Federal nº 7.716/1989), estatuto do índio (Lei nº 6.001/73), crimes de abuso de autoridade (Lei Federal nº 13.869/2019), crimes de licitação (Lei Federal nº 14.133/2021), estatuto da Pessoa Idosa (Lei Federal nº 10.741/2003), crimes contra o parcelamento do solo urbano (Leis Federais nº 6.766/1979 e 10.932/2004), violência doméstica (Lei Federal nº 11.340/2006), crimes previstos no Estatuto da Criança e do Adolescente (Lei Federal nº 8069/1990), Lei Henry Borel (Lei Federal nº 14.344/2022), Lei das contravenções penais (Decreto-Lei nº 3688/1941).",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.16A",
+   "disciplina": "G2.1",
+   "ordem": 17,
+   "nome": "Crimes de Tortura. (Lei Federal nº 9.455/1997)",
+   "texto": "Crimes de Tortura. (Lei Federal nº 9.455/1997). Protocolo de Istambul. Resolução 414/2021 do CNJ. Convenção Contra a Tortura e Outros Tratamentos ou Penas Cruéis, Desumanas ou Degradantes. Convenção Interamericana para Prevenir e Punir a Tortura. Lei Federal nº 12.847/2013.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.1.17",
+   "disciplina": "G2.1",
+   "ordem": 18,
+   "nome": "Jurisprudência do STJ e do STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e do STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.1",
+   "disciplina": "G2.2",
+   "ordem": 1,
+   "nome": "Processo penal e Estado Democrático",
+   "texto": "Processo penal e Estado Democrático. Princípios processuais penais. Direito processual constitucional. Direitos e garantias do processo penal na Constituição Federal e nos tratados e convenções internacionais ratificadas pelo Brasil.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.2",
+   "disciplina": "G2.2",
+   "ordem": 2,
+   "nome": "Mídia e processo penal",
+   "texto": "Mídia e processo penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.3",
+   "disciplina": "G2.2",
+   "ordem": 3,
+   "nome": "Processo penal sob as perspectivas de gênero, raça e classe",
+   "texto": "Processo penal sob as perspectivas de gênero, raça e classe. Processo penal feminista. Processo penal, violência policial e racismo estrutural.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.4",
+   "disciplina": "G2.2",
+   "ordem": 4,
+   "nome": "Processo penal estratégico",
+   "texto": "Processo penal estratégico. Teoria dos jogos e processo penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.5",
+   "disciplina": "G2.2",
+   "ordem": 5,
+   "nome": "Processo penal e novas tecnologias",
+   "texto": "Processo penal e novas tecnologias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.6",
+   "disciplina": "G2.2",
+   "ordem": 6,
+   "nome": "Acesso à justiça e processo penal",
+   "texto": "Acesso à justiça e processo penal. Prerrogativas e garantias processuais penais dos defensores públicos. Lei Orgânica Nacional da Defensoria Pública e Lei Orgânica da Defensoria Pública do Estado do Rio Grande do Norte.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.7",
+   "disciplina": "G2.2",
+   "ordem": 7,
+   "nome": "Sistemas processuais: processo penal inquisitório e acusatório",
+   "texto": "Sistemas processuais: processo penal inquisitório e acusatório.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.8",
+   "disciplina": "G2.2",
+   "ordem": 8,
+   "nome": "Fontes e eficácia do direito processual penal",
+   "texto": "Fontes e eficácia do direito processual penal. Aplicação da lei processual penal no tempo e no espaço. Interpretação e integração da lei processual penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.9",
+   "disciplina": "G2.2",
+   "ordem": 9,
+   "nome": "Investigação preliminar",
+   "texto": "Investigação preliminar. Inquérito policial, investigação defensiva e outras formas de investigação. Identificação criminal. Identificação de perfil genético. Juiz de garantias. Resolução nº 562/2024 do CNJ.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.10",
+   "disciplina": "G2.2",
+   "ordem": 10,
+   "nome": "Prova no processo penal",
+   "texto": "Prova no processo penal. Prova e verdade. Standard probatório. Ônus da prova. Procedimento probatório. Admissibilidade, produção e valoração da prova. Cadeia de custódia da prova. Meios de prova. Prova digital. Indícios. Meios de obtenção de prova na persecução criminal. Busca e apreensão. Interceptação telefônica. Interceptação ambiental. Quebra de sigilo das comunicações e de dados. Colaboração premiada.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.11",
+   "disciplina": "G2.2",
+   "ordem": 11,
+   "nome": "Prisão e liberdade",
+   "texto": "Prisão e liberdade. Prisão em flagrante. Prisão preventiva. Prisão temporária. Prisão domiciliar. Substituição da privação de liberdade de gestantes, mães, pais e responsáveis por crianças e pessoas com deficiência. Relaxamento e liberdade provisória. Medidas cautelares diversas da prisão. Audiências de custódia. Resolução nº 213/2015 do CNJ. Medidas assecuratórias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.12",
+   "disciplina": "G2.2",
+   "ordem": 12,
+   "nome": "Ação penal de iniciativa pública e privada",
+   "texto": "Ação penal de iniciativa pública e privada. Denúncia e Queixa-crime. Condições da ação. Pressupostos processuais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.13",
+   "disciplina": "G2.2",
+   "ordem": 13,
+   "nome": "Jurisdição e competência",
+   "texto": "Jurisdição e competência. Relações entre jurisdição civil e jurisdição penal. Ação civil ex delicto.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.14",
+   "disciplina": "G2.2",
+   "ordem": 14,
+   "nome": "Sujeitos processuais penais e seus papeis",
+   "texto": "Sujeitos processuais penais e seus papeis. Juiz, Ministério Público, Defensoria Pública e acusado no processo penal. Assistentes e auxiliares da justiça no processo penal. O papel da vítima no processo penal. Acordo de não persecução penal. Defensoria Pública como custos vulnerabilis no processo penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.15",
+   "disciplina": "G2.2",
+   "ordem": 15,
+   "nome": "Atuação interdisciplinar no processo penal",
+   "texto": "Atuação interdisciplinar no processo penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.16",
+   "disciplina": "G2.2",
+   "ordem": 16,
+   "nome": "A defesa no processo penal",
+   "texto": "A defesa no processo penal. Autodefesa e defesa técnica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.17",
+   "disciplina": "G2.2",
+   "ordem": 17,
+   "nome": "Questões e processos incidentes",
+   "texto": "Questões e processos incidentes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.18",
+   "disciplina": "G2.2",
+   "ordem": 18,
+   "nome": "Citação, notificação e intimação",
+   "texto": "Citação, notificação e intimação. Comunicação de atos processuais por meio eletrônico. Revelia.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.19",
+   "disciplina": "G2.2",
+   "ordem": 19,
+   "nome": "Suspensão condicional do processo",
+   "texto": "Suspensão condicional do processo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.20",
+   "disciplina": "G2.2",
+   "ordem": 20,
+   "nome": "Fundamentação das decisões",
+   "texto": "Fundamentação das decisões. Preclusão. Sentença penal. Coisa julgada. Efeitos da sentença penal. Emendatio libelli e mutatio libelli.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.21",
+   "disciplina": "G2.2",
+   "ordem": 21,
+   "nome": "Processo e procedimento",
+   "texto": "Processo e procedimento. Procedimento comum e procedimento especial. Rito ordinário. Rito sumário. Rito sumaríssimo (Juizados Especiais Criminais). Procedimento relativo ao Tribunal do Júri. Procedimentos especiais. Audiências por videoconferência e telepresenciais. Resolução nº 357/2020 do CNJ e alterações. Resolução nº 354/2020 do CNJ.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.22",
+   "disciplina": "G2.2",
+   "ordem": 22,
+   "nome": "Nulidades",
+   "texto": "Nulidades.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.23",
+   "disciplina": "G2.2",
+   "ordem": 23,
+   "nome": "Recursos e outros meios de impugnação das decisões judiciais",
+   "texto": "Recursos e outros meios de impugnação das decisões judiciais. Revisão criminal. Habeas corpus. Mandado de segurança em matéria penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.24",
+   "disciplina": "G2.2",
+   "ordem": 24,
+   "nome": "Direitos e garantias processuais aplicáveis a pessoas acusadas, rés, condenadas ou privadas de…",
+   "texto": "Direitos e garantias processuais aplicáveis a pessoas acusadas, rés, condenadas ou privadas de liberdade pertencentes a grupos sociais vulneráveis: pessoas LGBTQIAPN+, pessoas em situação de rua, pessoas com deficiência, pessoas migrantes e pessoas indígenas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.25",
+   "disciplina": "G2.2",
+   "ordem": 25,
+   "nome": "Aspectos processuais da legislação especial: abuso de autoridade; crimes hediondos…",
+   "texto": "Aspectos processuais da legislação especial: abuso de autoridade; crimes hediondos; organização criminosa; tortura; crimes de menor potencial ofensivo; proteção a vítimas e a testemunhas; desarmamento; lei de drogas; violência doméstica e familiar contra a mulher; trânsito; meio ambiente; crimes de preconceito; crimes contra as relações de consumo; estatuto da pessoa idosa; estatuto da pessoa com deficiência.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.26",
+   "disciplina": "G2.2",
+   "ordem": 26,
+   "nome": "Resolução 425/2021 do CNJ e Resolução CNJ nº 287/2019",
+   "texto": "Resolução 425/2021 do CNJ e Resolução CNJ nº 287/2019.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.27",
+   "disciplina": "G2.2",
+   "ordem": 27,
+   "nome": "Da Política Antimanicomial no Poder Judiciário",
+   "texto": "Da Política Antimanicomial no Poder Judiciário. Resolução CNJ nº 487/2023.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.28",
+   "disciplina": "G2.2",
+   "ordem": 28,
+   "nome": "Regras Mínimas para o Tratamento do Preso no Brasil – Resolução nº 14/1994 do Conselho…",
+   "texto": "Regras Mínimas para o Tratamento do Preso no Brasil – Resolução nº 14/1994 do Conselho Nacional de Política Criminal e Penitenciária (CNPCP).",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.29",
+   "disciplina": "G2.2",
+   "ordem": 29,
+   "nome": "Regimentos internos dos Tribunais Superiores",
+   "texto": "Regimentos internos dos Tribunais Superiores.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.2.30",
+   "disciplina": "G2.2",
+   "ordem": 30,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.1",
+   "disciplina": "G2.3",
+   "ordem": 1,
+   "nome": "Direito da Execução Penal: aspectos penais e criminológicos; evolução histórica, crisee…",
+   "texto": "Direito da Execução Penal: aspectos penais e criminológicos; evolução histórica, crisee alternativas. Princípios penais relativos à execução penal.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.2",
+   "disciplina": "G2.3",
+   "ordem": 2,
+   "nome": "Natureza jurídica e objetivos da execução penal",
+   "texto": "Natureza jurídica e objetivos da execução penal. Do objeto e da aplicação da Lei de Execuções Penais (Lei Federal nº 7.210/1984).",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.3",
+   "disciplina": "G2.3",
+   "ordem": 3,
+   "nome": "Do condenado e do internado",
+   "texto": "Do condenado e do internado. Da classificação. Da assistência. Do trabalho. Direito de visita. Visita íntima. Revista íntima ou revista vexatória. Resolução nº 4/2011 do Conselho Nacional de Política Criminal e Penitenciária (CNPCP).",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.4",
+   "disciplina": "G2.3",
+   "ordem": 4,
+   "nome": "Dos deveres, dos direitos e da disciplina",
+   "texto": "Dos deveres, dos direitos e da disciplina. Das faltas disciplinares. Das sanções e das recompensas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.5",
+   "disciplina": "G2.3",
+   "ordem": 5,
+   "nome": "Dos órgãos da execução penal",
+   "texto": "Dos órgãos da execução penal. Dos estabelecimentos penais. Da Penitenciária. Da Colônia Agrícola, Industrial ou Similar. Da Casa do Albergado. Do Centro de Observação. Do Hospital de Custódia e Tratamento Psiquiátrico. Da Cadeia Pública. Da falta de vaga nos estabelecimentos prisionais e suas consequências jurídicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.6",
+   "disciplina": "G2.3",
+   "ordem": 6,
+   "nome": "Da execução das penas em espécie",
+   "texto": "Da execução das penas em espécie. Das penas privativas de liberdade. Das penas restritivas de Direito. Da suspensão condicional da pena. Da pena de multa. Da execução das medidas de segurança.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.7",
+   "disciplina": "G2.3",
+   "ordem": 7,
+   "nome": "Dos regimes",
+   "texto": "Dos regimes. Da soma e da unificação de penas. Da progressão e regressão de regime.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.8",
+   "disciplina": "G2.3",
+   "ordem": 8,
+   "nome": "Do livramento condicional",
+   "texto": "Do livramento condicional.1 Das autorizações de saída. Da detração e da remição de penas. Remição por leitura.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.9",
+   "disciplina": "G2.3",
+   "ordem": 9,
+   "nome": "Da transferência de presos",
+   "texto": "Da transferência de presos. Resolução 425/2021 do CNJ.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.10",
+   "disciplina": "G2.3",
+   "ordem": 10,
+   "nome": "Da monitoração eletrônica",
+   "texto": "Da monitoração eletrônica. Resolução 412/2021 do CNJ.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.11",
+   "disciplina": "G2.3",
+   "ordem": 11,
+   "nome": "Da extinção de pena",
+   "texto": "Da extinção de pena. Indulto, Comutação, Anistia, Graça.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.12",
+   "disciplina": "G2.3",
+   "ordem": 12,
+   "nome": "Regras de Bangkok (Regras das Nações Unidas para o tratamento de mulheres presas e medidas não…",
+   "texto": "Regras de Bangkok (Regras das Nações Unidas para o tratamento de mulheres presas e medidas não privativas de liberdade para mulheres infratoras). Regras de Mandela (regras mínimas das nações unidas para o tratamento de presos).",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.13",
+   "disciplina": "G2.3",
+   "ordem": 13,
+   "nome": "Processo penal, execução penal e saúde mental",
+   "texto": "Processo penal, execução penal e saúde mental. Medidas de segurança. Reforma psiquiátrica. Da Política Antimanicomial no Poder Judiciário. Resolução CNJ nº 487/2023 7/2023 Execução penal. Inquisição e sistema acusatório da execução penal. Jurisdicionalização e da execução penal. Competência. Lei de Execução Penal. Aspectos processuais da execução das penas privativas dele liberdade, restritivas de direitos e multa. Incidentes. Recursos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G2.3.14",
+   "disciplina": "G2.3",
+   "ordem": 14,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.1",
+   "disciplina": "G3.1",
+   "ordem": 1,
+   "nome": "Ordenamento jurídico e conceito de sistemas",
+   "texto": "Ordenamento jurídico e conceito de sistemas. Estrutura e função do Direito.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.2",
+   "disciplina": "G3.1",
+   "ordem": 2,
+   "nome": "Evolução do Direito Privado no Brasil",
+   "texto": "Evolução do Direito Privado no Brasil. Dicotomia entre Direito Público e Direito Privado. Direitos subjetivos. Codificação, completude e formalismo jurídico.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.3",
+   "disciplina": "G3.1",
+   "ordem": 3,
+   "nome": "Constitucionalização do Direito Civil",
+   "texto": "Constitucionalização do Direito Civil. Princípios de interpretação constitucional. Aplicação direta da Constituição nas relações privadas. Proteção dos grupos sociais vulneráveis no âmbito do Direito Privado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.4",
+   "disciplina": "G3.1",
+   "ordem": 4,
+   "nome": "Teoria Tridimensional do Direito",
+   "texto": "Teoria Tridimensional do Direito. Fontes e modelos de Direito. Princípios informativos do Código Civil de 2002.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.5",
+   "disciplina": "G3.1",
+   "ordem": 5,
+   "nome": "Cláusulas gerais: conceito, cara e funções",
+   "texto": "Cláusulas gerais: conceito, cara e funções. Cláusulas gerais no Código Civil de 2002.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.6",
+   "disciplina": "G3.1",
+   "ordem": 6,
+   "nome": "Boa-fé",
+   "texto": "Boa-fé. Conceito, espécies, funções e aplicabilidade nas relações privadas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.7",
+   "disciplina": "G3.1",
+   "ordem": 7,
+   "nome": "Função social",
+   "texto": "Função social. Conceito, espécies e aplicabilidade nas relações privadas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.8",
+   "disciplina": "G3.1",
+   "ordem": 8,
+   "nome": "Lei de Introdução às normas do Direito Brasileiro (Decreto lei nº 4.657/1942)",
+   "texto": "Lei de Introdução às normas do Direito Brasileiro (Decreto lei nº 4.657/1942).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.9",
+   "disciplina": "G3.1",
+   "ordem": 9,
+   "nome": "Pessoa natural",
+   "texto": "Pessoa natural. Aquisição e extinção da personalidade. Direitos da personalidade. Nascituro. Embrião excedentário. Nome. Nome social. Estado. Registro das pessoas naturais. Transexualidade. Capacidade e emancipação. Incapacidade. Suprimento da incapacidade. Internação psiquiátrica involuntária. Ausência. Administração de bens e direitos de incapazes. Domicílio e residência.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.10",
+   "disciplina": "G3.1",
+   "ordem": 10,
+   "nome": "Pessoas jurídicas",
+   "texto": "Pessoas jurídicas. Definição e natureza. Classificações. Registro. Nome. Domicílio. Prova. Teoria da desconsideração da personalidade jurídica. Pessoas Jurídicas como titulares de direitos fundamentais. Fundações. Associações. Organizações sociais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.11",
+   "disciplina": "G3.1",
+   "ordem": 11,
+   "nome": "Dos bens",
+   "texto": "Dos bens. Bens considerados em si mesmos. Bens imóveis. Bens móveis. Bens fungíveis e consumíveis. Bens divisíveis. Bens singulares e coletivos. Bens reciprocamente considerados. Bens públicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.12",
+   "disciplina": "G3.1",
+   "ordem": 12,
+   "nome": "Fatos jurídicos",
+   "texto": "Fatos jurídicos. Fatos e fatos juridicamente qualificados. Classificação. Aquisição, modificação e extinção de situações jurídicas. Atos jurídicos. Autonomia privada. Conceito, elementos e modalidades. Negócio jurídico. Conceito e classificação. Vontade e autonomia privada. Existência, validade e eficácia. Defeitos dos negócios jurídicos. Modificação, conservação e extinção dos negócios jurídicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.13",
+   "disciplina": "G3.1",
+   "ordem": 13,
+   "nome": "Ato ilícito extracontratual",
+   "texto": "Ato ilícito extracontratual. Causas excludentes de ilicitude.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.14",
+   "disciplina": "G3.1",
+   "ordem": 14,
+   "nome": "Abuso do direito",
+   "texto": "Abuso do direito. Conceito, natureza, requisitos e efeitos. Modalidades de abuso do direito. Aplicabilidade nas relações de Direito Público e Privado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.15",
+   "disciplina": "G3.1",
+   "ordem": 15,
+   "nome": "Prescrição e decadência",
+   "texto": "Prescrição e decadência.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.16",
+   "disciplina": "G3.1",
+   "ordem": 16,
+   "nome": "Da prova",
+   "texto": "Da prova.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.17",
+   "disciplina": "G3.1",
+   "ordem": 17,
+   "nome": "Direito das obrigações",
+   "texto": "Direito das obrigações. Obrigação complexa. Conceito, elementos, fontes e classificação. Modalidades. Obrigações solidárias. Transmissão das obrigações: Cessão de crédito e assunção de dívida. Adimplemento das obrigações: sujeitos, objeto, prova, lugar lugar e tempo do pagamento. Extinção das obrigações: Pagamento, pagamento em consignação, pagamento com sub-rogação, imputação do pagamento, dação em pagamento, novação, compensação; remissão; confusão. Inadimplemento das Obrigações. Inadimplemento absoluto e mora. Perdas e danos. Juros. Correção monetária. Cláusula penal. Arras. Prisão Civil.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.18",
+   "disciplina": "G3.1",
+   "ordem": 18,
+   "nome": "Contratos",
+   "texto": "Contratos. Conceito, classificação e generalidades. Funções e efeitos da boa-fé nas relações contratuais. Função social dos contratos. Princípio da equivalência material. Formação dos contratos. Estipulação em favor de terceiro. Promessa de fato de terceiro. Vícios redibitórios. Evicção. Contratos aleatórios. Contrato preliminar. Contrato com pessoa a Com pessoa declarar. Extinção dos contratos. Distrato. Cláusula resolutiva. Exceção de contrato não cumprido. Teoria da imprevisão. Teoria da resolução por onerosidade excessiva. Teoria da base objetiva do negócio jurídico. Teoria do adimplemento substancial.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.19",
+   "disciplina": "G3.1",
+   "ordem": 19,
+   "nome": "Contratos em espécie",
+   "texto": "Contratos em espécie. Compra e venda. Troca. Venda com reserva de domínio. Doação. Locação de coisas. Empréstimo, comodato e mútuo. Prestação de serviço. Empreitada. Depósito. Mandato. Comissão. Agência e distribuição. Corretagem. Transporte. Seguro. Fiança. Planos e seguros privados de assistência à saúde. Empréstimo consignado em folha de pagamento. Alienação fiduciária em garantia.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.20",
+   "disciplina": "G3.1",
+   "ordem": 20,
+   "nome": "Dos atos unilaterais",
+   "texto": "Dos atos unilaterais. Promessa de recompensa. Gestão de negócios. Pagamento indevido. Enriquecimento sem causa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.21",
+   "disciplina": "G3.1",
+   "ordem": 21,
+   "nome": "Responsabilidade civil",
+   "texto": "Responsabilidade civil. Conceito e princípios. Evolução da responsabilidade civil no Direito brasileiro. Funções da responsabilidade civil contemporânea. Responsabilidade civil extracontratual, pré-contratual e contratual. Teorias da responsabilidade civil: conceito, espécies, requisitos e aplicabilidade. Espécies de responsabilidade civil. Causas excludentes da responsabilidade civil. Obrigação de indenizar. Indenização Indenização e compensação de danos. Securitização.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.22",
+   "disciplina": "G3.1",
+   "ordem": 22,
+   "nome": "Preferências e privilégios creditórios",
+   "texto": "Preferências e privilégios creditórios.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.23",
+   "disciplina": "G3.1",
+   "ordem": 23,
+   "nome": "Direito de empresa",
+   "texto": "Direito de empresa. O Direito de Empresa no Código Civil. Da Empresa e Do Empresário. Ato empresarial. Da Sociedade Empresarial. Sociedade não personificada. Sociedade Personificada. Sociedade Simples. Sociedade em nome coletivo. Sociedade em comandita simples. Sociedade Limitada. Sociedade Cooperativa. Sociedades Coligadas. Registro das sociedades. Transformação, incorporação, fusão e liquidação. Do Estabelecimento. Nome Empresarial. Dos Prepostos. Desconsideração da personalidade jurídica.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.24",
+   "disciplina": "G3.1",
+   "ordem": 24,
+   "nome": "Direito das coisas",
+   "texto": "Direito das coisas. Posse. Teorias rias da posse. Posse. Conceito, classificação, aquisição, efeitos. Proteção e perda da posse. Função social da posse. Teorias da função social da posse. Conceito, conteúdo e concretização da função social da posse. Função socioambiental da posse.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.25",
+   "disciplina": "G3.1",
+   "ordem": 25,
+   "nome": "Direitos reais",
+   "texto": "Direitos reais. Propriedade. Conceito. Classificação, aquisição, proteção e perda da propriedade. Evolução da propriedade no Direito brasileiro. Lei de Terras (Lei nº 601/1850). Disciplina constitucional da propriedade. Função social da propriedade: conceito, conteúdo e concretização da função social da propriedade. Função socioambiental da propriedade. Parcelamento do solo urbano. Regularização fundiária de assentamentos localizados em áreas urbana e rural.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.26",
+   "disciplina": "G3.1",
+   "ordem": 26,
+   "nome": "Direitos de vizinhança",
+   "texto": "Direitos de vizinhança. Condomínio geral. Condomínio edilício. Propriedade resolúvel. Propriedade fiduciária.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.27",
+   "disciplina": "G3.1",
+   "ordem": 27,
+   "nome": "Direitos reais sobre coisa alheia",
+   "texto": "Direitos reais sobre coisa alheia. Superfície. Direito de Sobrelevarão. Servidões. Uso. Usufruto. Habitação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.28",
+   "disciplina": "G3.1",
+   "ordem": 28,
+   "nome": "Direito real à aquisição",
+   "texto": "Direito real à aquisição. Direito do promitente comprador. Compromisso de venda e compra. Adjudicação compulsória.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.29",
+   "disciplina": "G3.1",
+   "ordem": 29,
+   "nome": "Direitos reais em garantia",
+   "texto": "Direitos reais em garantia. Penhor. Hipoteca.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.30",
+   "disciplina": "G3.1",
+   "ordem": 30,
+   "nome": "Entidades familiares",
+   "texto": "Entidades familiares. Origem e conceitos. Relações familiares plurais. Fundamentos da diversidade familiar e afetiva. Diversidade sexual. Família homoafetiva. Princípios constitucionais da família. Princípios constitucionais aplicáveis às relações familiares. Planejamento familiar. Violência doméstica. Homofobia. Discriminação em razão de orientação sexual.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.31",
+   "disciplina": "G3.1",
+   "ordem": 31,
+   "nome": "Esponsais",
+   "texto": "Esponsais. Casamento heteroafetivo e homoafetivo: capacidade, impedimentos, causas suspensivas, habilitação, celebração, eficácia, direitos e deveres. Invalidade do casamento, separação e divórcio. Direito patrimonial. Regime de bens: espécies. Pacto antenupcial. Meação e sucessão do cônjuge. Usufruto e administração de bens de filhos incapazes. Bem de família.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.32",
+   "disciplina": "G3.1",
+   "ordem": 32,
+   "nome": "Relações de parentesco",
+   "texto": "Relações de parentesco. Vínculos de parentesco. Multiparentalidade. Ascendência genética. Homoparentalidade. Paternidade e maternidade. Filiação. Princípios relativos à filiação. Espécies de filiação. Origem genética. Reprodução assistida. Reconhecimento de filhos. Socioafetividade. Adoção.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.33",
+   "disciplina": "G3.1",
+   "ordem": 33,
+   "nome": "Proteção da pessoa dos filhos",
+   "texto": "Proteção da pessoa dos filhos. Convivência familiar. Poder familiar. Guarda. Direito de visitas. Alienação Parental.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.34",
+   "disciplina": "G3.1",
+   "ordem": 34,
+   "nome": "União estável heteroafetiva e homoafetiva",
+   "texto": "União estável heteroafetiva e homoafetiva. Aspectos constitucionais. Características, estado, impedimentos, direitos, deveres e efeitos patrimoniais. Regime de bens, meação e sucessão do companheiro. Uniões estáveis concomitantes. Concubinato.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.35",
+   "disciplina": "G3.1",
+   "ordem": 35,
+   "nome": "Alimentos",
+   "texto": "Alimentos Princípios informativos do direito alimentar. Conceito. Natureza. Classificação dos alimentos. Características do direito alimentar. Características da obrigação alimentar. Origens e sujeitos das obrigações alimentares. Alimentos Gravídicos. Tutela, curatela e tomada de decisão apoiada.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.36",
+   "disciplina": "G3.1",
+   "ordem": 36,
+   "nome": "Sucessão",
+   "texto": "Sucessão. Disposições gerais. Herança. Vocação hereditária. Aceitação e renúncia. Exclusão da sucessão. Herança jacente. Herança vacante. Sucessão legítima e sucessão testamentária. Inventário e partilha. Arrolamentos. Alvarás judiciais. Partilha de bens e direitos. ITCMD.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.37",
+   "disciplina": "G3.1",
+   "ordem": 37,
+   "nome": "Registros Públicos (Lei Federal nº 6.015/1973)",
+   "texto": "Registros Públicos (Lei Federal nº 6.015/1973).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.38",
+   "disciplina": "G3.1",
+   "ordem": 38,
+   "nome": "Lei de Locações (Lei Federal nº 8.245/1991)",
+   "texto": "Lei de Locações (Lei Federal nº 8.245/1991).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.39",
+   "disciplina": "G3.1",
+   "ordem": 39,
+   "nome": "Estatuto da Cidade (Lei Federal nº 10.257/2001)",
+   "texto": "Estatuto da Cidade (Lei Federal nº 10.257/2001).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.40",
+   "disciplina": "G3.1",
+   "ordem": 40,
+   "nome": "Lei de violência doméstica (Lei nº 11.340/2006)",
+   "texto": "Lei de violência doméstica (Lei nº 11.340/2006).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.41",
+   "disciplina": "G3.1",
+   "ordem": 41,
+   "nome": "Bem de Família (Lei Federal nº 8.009/1990)",
+   "texto": "Bem de Família (Lei Federal nº 8.009/1990).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.42",
+   "disciplina": "G3.1",
+   "ordem": 42,
+   "nome": "Alimentos (Lei Federal nº 5.478/1968)",
+   "texto": "Alimentos (Lei Federal nº 5.478/1968).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.43",
+   "disciplina": "G3.1",
+   "ordem": 43,
+   "nome": "Alimentos gravídicos (Lei nº 11.804/2008)",
+   "texto": "Alimentos gravídicos (Lei nº 11.804/2008).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.44",
+   "disciplina": "G3.1",
+   "ordem": 44,
+   "nome": "Parcelamento do solo (Lei Federal nº 6.766/79)",
+   "texto": "Parcelamento do solo (Lei Federal nº 6.766/79).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.45",
+   "disciplina": "G3.1",
+   "ordem": 45,
+   "nome": "Lei da Liberdade Econômica (Lei nº 13.874/19)",
+   "texto": "Lei da Liberdade Econômica (Lei nº 13.874/19).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.46",
+   "disciplina": "G3.1",
+   "ordem": 46,
+   "nome": "Lei Geral de Proteção de Dados Pessoais (LGPD -Lei nº 13.709/18)",
+   "texto": "Lei Geral de Proteção de Dados Pessoais (LGPD -Lei nº 13.709/18).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.1.47",
+   "disciplina": "G3.1",
+   "ordem": 47,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.1",
+   "disciplina": "G3.2",
+   "ordem": 1,
+   "nome": "Código de Processo Civil (Lei nº 13.105, de 16 de março de 2015)",
+   "texto": "Código de Processo Civil (Lei nº 13.105, de 16 de março de 2015).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.2",
+   "disciplina": "G3.2",
+   "ordem": 2,
+   "nome": "Constituição e Processo",
+   "texto": "Constituição e Processo. 2.1 A Constitucionalização do processo. Princípios constitucionais no processo civil. 2.2 Conteúdo jurídico do direito de acesso à tutela jurisdicional do Estado. 2.3 Conteúdo jurídico do direito de defesa. 2.4 Direitos fundamentais e processo.",
+   "subitens": [
+    {
+     "codigo": "G3.2.2.1",
+     "texto": "A Constitucionalização do processo. Princípios constitucionais no processo civil."
+    },
+    {
+     "codigo": "G3.2.2.2",
+     "texto": "Conteúdo jurídico do direito de acesso à tutela jurisdicional do Estado."
+    },
+    {
+     "codigo": "G3.2.2.3",
+     "texto": "Conteúdo jurídico do direito de defesa."
+    },
+    {
+     "codigo": "G3.2.2.4",
+     "texto": "Direitos fundamentais e processo."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.2.3",
+   "disciplina": "G3.2",
+   "ordem": 3,
+   "nome": "Normas de Direito Processual Civil: natureza jurídica, fontes, princípios processuais civis…",
+   "texto": "Normas de Direito Processual Civil: natureza jurídica, fontes, princípios processuais civis, interpretação e Direito Processual intertemporal. Princípios infraconstitucionais do processo civil.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.4",
+   "disciplina": "G3.2",
+   "ordem": 4,
+   "nome": "Jurisdição: conceito, características, princípios e espécies",
+   "texto": "Jurisdição: conceito, características, princípios e espécies. 4.1 Meios adequados de solução de conflitos: autotutela, autocomposição (conciliação e mediação), arbitragem e tribunais administrativos. Lei de Mediação (Lei nº 13.140/2015). 4.2 Competência.",
+   "subitens": [
+    {
+     "codigo": "G3.2.4.1",
+     "texto": "Meios adequados de solução de conflitos: autotutela, autocomposição (conciliação e mediação), arbitragem e tribunais administrativos. Lei de Mediação (Lei nº 13.140/2015)."
+    },
+    {
+     "codigo": "G3.2.4.2",
+     "texto": "Competência."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.2.5",
+   "disciplina": "G3.2",
+   "ordem": 5,
+   "nome": "Ação: teorias, classificação, elementos e cumulação",
+   "texto": "Ação: teorias, classificação, elementos e cumulação. Teoria da asserção.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.6",
+   "disciplina": "G3.2",
+   "ordem": 6,
+   "nome": "Processo: pressupostos processuais, atos processuais, vícios dos atos processuais, lugar…",
+   "texto": "Processo: pressupostos processuais, atos processuais, vícios dos atos processuais, lugar, tempo e forma dos atos processuais, comunicação dos atos processuais. Preclusão.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.7",
+   "disciplina": "G3.2",
+   "ordem": 7,
+   "nome": "Sujeitos do processo: partes, capacidade, deveres e responsabilidade por dano processual…",
+   "texto": "Sujeitos do processo: partes, capacidade, deveres e responsabilidade por dano processual, substituição, sucessão. Litisconsórcio. Assistência. Intervenção de terceiros: típicas e atípicas. Amicus curiae. Juiz e auxiliares da justiça. Ministério Público. Advocacia Pública. Defensoria Pública. A intervenção da Defensoria Pública como custos vulnerabilis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.8",
+   "disciplina": "G3.2",
+   "ordem": 8,
+   "nome": "Da tutela provisória",
+   "texto": "Da tutela provisória. Tutela de urgência e tutela da evidência. Tutela antecedente e incidente. Estabilização da tutela provisória.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.9",
+   "disciplina": "G3.2",
+   "ordem": 9,
+   "nome": "Do procedimento",
+   "texto": "Do procedimento. Teoriaria geral do procedimento. Procedimentos especiais e procedimentos de jurisdição voluntária. Procedimento comum: petição inicial, indeferimento da petição inicial, improcedência liminar do pedido, audiência de conciliação ou mediação, respostas do réu, revelia, providências preliminares e saneamento, julgamento conforme o estado do processo, audiência de instrução e julgamento, provas, sentença e coisa julgada.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.10",
+   "disciplina": "G3.2",
+   "ordem": 10,
+   "nome": "Do cumprimento de sentença",
+   "texto": "Do cumprimento de sentença.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.11",
+   "disciplina": "G3.2",
+   "ordem": 11,
+   "nome": "Provas",
+   "texto": "Provas. Objeto, fonte e meios. Admissibilidade. Provas típicas e atípicas. Provas ilícitas. Ônus da prova. Provas em espécie e sua produção.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.12",
+   "disciplina": "G3.2",
+   "ordem": 12,
+   "nome": "Normas processuais civis e medidas tutelares",
+   "texto": "Normas processuais civis e medidas tutelares. 12.1 No Estatuto da Criança e Adolescente. 12.2 No Estatuto do da pessoa idosa. 12.3 No Estatuto das Cidades. 12.4 Na Lei Brasileira de Inclusão. 12.5 No Código de Defesa aos Consumidores. 12.6 Na Lei de violência doméstica.",
+   "subitens": [
+    {
+     "codigo": "G3.2.12.1",
+     "texto": "No Estatuto da Criança e Adolescente."
+    },
+    {
+     "codigo": "G3.2.12.2",
+     "texto": "No Estatuto do da pessoa idosa."
+    },
+    {
+     "codigo": "G3.2.12.3",
+     "texto": "No Estatuto das Cidades."
+    },
+    {
+     "codigo": "G3.2.12.4",
+     "texto": "Na Lei Brasileira de Inclusão."
+    },
+    {
+     "codigo": "G3.2.12.5",
+     "texto": "No Código de Defesa aos Consumidores."
+    },
+    {
+     "codigo": "G3.2.12.6",
+     "texto": "Na Lei de violência doméstica."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.2.13",
+   "disciplina": "G3.2",
+   "ordem": 13,
+   "nome": "Tutelas declaratórias, condenatórias, mandamentais",
+   "texto": "Tutelas declaratórias, condenatórias, mandamentais. Cominatórias e específicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.14",
+   "disciplina": "G3.2",
+   "ordem": 14,
+   "nome": "Processo de execução: espécies, procedimentos, execução provisória e definitiva",
+   "texto": "Processo de execução: espécies, procedimentos, execução provisória e definitiva. Execução para entrega de coisa, execução de obrigações de fazer ou de não fazer, fazer, execução por quantia certa, execução contra a fazenda pública, execução de alimentos. Defesas do devedor e de terceiros na execução. Ações prejudiciais à execução. Embargos à execução. Suspensão e extinção do processo de execução.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.15",
+   "disciplina": "G3.2",
+   "ordem": 15,
+   "nome": "Processo nos tribunais e meios de impugnação das decisões judiciais: ordem dos processos nos…",
+   "texto": "Processo nos tribunais e meios de impugnação das decisões judiciais: ordem dos processos nos tribunais e processos de competência originária dos tribunais: incidente de assunção de competência, incidente de arguição de inconstitucionalidade, conflito de competência, homologação de decisão estrangeira e concessão do exequatur à carta rogatória, ação rescisória, incidente de resolução de demandas repetitivas e reclamação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.16",
+   "disciplina": "G3.2",
+   "ordem": 16,
+   "nome": "Recursos e meios de impugnação",
+   "texto": "Recursos e meios de impugnação. Admissibilidade e efeitos. Princípios. Apelação, agravos, embargos de declaração, embargos de divergência, duplo grau obrigatório, ação rescisória, mandado de segurança contra ato judicial, ação declaratória de inexistência de ato processual e querela nullitatis. Recursos nos Tribunais Superiores. Incidente de resolução de recursos repetitivos. Repercussão Geral. Súmula. Súmula Vinculante. Lei Federal nº 11.417/06 Precedentes: teoria geral, distinguishing e overhulling.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.17",
+   "disciplina": "G3.2",
+   "ordem": 17,
+   "nome": "Prerrogativas processuais da Defensoria Pública",
+   "texto": "Prerrogativas processuais da Defensoria Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.18",
+   "disciplina": "G3.2",
+   "ordem": 18,
+   "nome": "A Fazenda Pública como parte no processo: pólos ativo e passivo",
+   "texto": "A Fazenda Pública como parte no processo: pólos ativo e passivo. Prerrogativas. Tutela provisória e tutela específica. Ação de conhecimento e execução. A Fazenda nos procedimentos especiais. Juizados Especiais da Fazenda Pública Estadual.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.19",
+   "disciplina": "G3.2",
+   "ordem": 19,
+   "nome": "Ação de usucapião",
+   "texto": "Ação de usucapião. Usucapião como matéria de defesa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.20",
+   "disciplina": "G3.2",
+   "ordem": 20,
+   "nome": "Processo coletivo",
+   "texto": "Processo coletivo. Microssistema de tutela coletiva. Ação civil pública e demais instrumentos de proteção transindividual.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.21",
+   "disciplina": "G3.2",
+   "ordem": 21,
+   "nome": "Ação direta de inconstitucionalidade e ação declaratória de constitucionalidade",
+   "texto": "Ação direta de inconstitucionalidade e ação declaratória de constitucionalidade. Ação de descumprimento de preceito constitucional.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.22",
+   "disciplina": "G3.2",
+   "ordem": 22,
+   "nome": "Habeas Corpus, Habeas Data e Mandado de Injunção",
+   "texto": "Habeas Corpus, Habeas Data e Mandado de Injunção.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.23",
+   "disciplina": "G3.2",
+   "ordem": 23,
+   "nome": "Reclamação",
+   "texto": "Reclamação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.24",
+   "disciplina": "G3.2",
+   "ordem": 24,
+   "nome": "Ação popular",
+   "texto": "Ação popular.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.25",
+   "disciplina": "G3.2",
+   "ordem": 25,
+   "nome": "Mandado de segurança individual e coletivo",
+   "texto": "Mandado de segurança individual e coletivo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.26",
+   "disciplina": "G3.2",
+   "ordem": 26,
+   "nome": "Ações da Lei de Locação dos Imóveis Urbanos: despejo, consignatória de aluguel e acessórios…",
+   "texto": "Ações da Lei de Locação dos Imóveis Urbanos: despejo, consignatória de aluguel e acessórios, renovatória e revisional. Postulação e defesa.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.27",
+   "disciplina": "G3.2",
+   "ordem": 27,
+   "nome": "Ações possessórias e petitórias",
+   "texto": "Ações possessórias e petitórias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.28",
+   "disciplina": "G3.2",
+   "ordem": 28,
+   "nome": "Ações de alimentos",
+   "texto": "Ações de alimentos. Execução de alimentos. Lei de Alimentos e disposições do Código de Processo Civil.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.29",
+   "disciplina": "G3.2",
+   "ordem": 29,
+   "nome": "Ações declaratória e negatória de vínculo parental (em vida e póstuma)",
+   "texto": "Ações declaratória e negatória de vínculo parental (em vida e póstuma).",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.30",
+   "disciplina": "G3.2",
+   "ordem": 30,
+   "nome": "Separação, divórcio direto e mediante conversão",
+   "texto": "Separação, divórcio direto e mediante conversão. Declaratória de união estável (em vida e póstuma). Separação e divórcio extrajudiciais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.31",
+   "disciplina": "G3.2",
+   "ordem": 31,
+   "nome": "Inventário judicial e extrajudicial",
+   "texto": "Inventário judicial e extrajudicial. Arrolamento. Alvará.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.32",
+   "disciplina": "G3.2",
+   "ordem": 32,
+   "nome": "Juizados Especiais Cíveis",
+   "texto": "Juizados Especiais Cíveis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.33",
+   "disciplina": "G3.2",
+   "ordem": 33,
+   "nome": "Assistência Judiciária: aspectos processuais",
+   "texto": "Assistência Judiciária: aspectos processuais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.34",
+   "disciplina": "G3.2",
+   "ordem": 34,
+   "nome": "Processo eletrônico",
+   "texto": "Processo eletrônico. Lei nº 11.419/2006.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.2.35",
+   "disciplina": "G3.2",
+   "ordem": 35,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.3.1",
+   "disciplina": "G3.3",
+   "ordem": 1,
+   "nome": "Direito do consumidor",
+   "texto": "Direito do consumidor. 1.1 Natureza e fonte de suas regras. 1.1.1 Teoria constitucional da proteção do consumidor. 1.1.2 Competência legislativa sobre direito do consumidor. 1.2 Características e princípios do Código de Defesa do Consumidor. 1.3 Integrantes e objeto da relação de consumo. 1.4 Política nacional de relações de consumo. 1.4.1 Objetivos e princípios. 1.5 Direitos básicos do consumidor. 1.6 Qualidade de produtos e serviços, prevenção e reparação de danos. 1.6.1 Proteção à saúde e segurança. 1.6.2 Responsabilidade pelo fato do produto e do serviço. 1.6.3 Responsabilidade por vício do produto e do serviço. 1.6.4 Decadência e prescrição. 1.6.5 Desconsideração da personalidade jurídica. 1.7 Práticas comerciais. 1.7.1 Oferta e efeito vinculante da oferta publicitária. 1.7.2 Publicidade. 1.7.3 Práticas abusivas. 1.7.4 Cobrança de dívidas. 1.7.5 Bancos de dados e cadastros de consumidores. 1.8 Proteção contratual. 1.8.1 Princípios basilares dos contratos de consumo. 1.8.2 Cláusulas abusivas. 1.8.3 Contratos de adesão. 1.8.4 Superendividamento. 1.9 Sanções administrativas.",
+   "subitens": [
+    {
+     "codigo": "G3.3.1.1",
+     "texto": "Natureza e fonte de suas regras. 1.1.1 Teoria constitucional da proteção do consumidor. 1.1.2 Competência legislativa sobre direito do consumidor."
+    },
+    {
+     "codigo": "G3.3.1.2",
+     "texto": "Características e princípios do Código de Defesa do Consumidor."
+    },
+    {
+     "codigo": "G3.3.1.3",
+     "texto": "Integrantes e objeto da relação de consumo."
+    },
+    {
+     "codigo": "G3.3.1.4",
+     "texto": "Política nacional de relações de consumo. 1.4.1 Objetivos e princípios."
+    },
+    {
+     "codigo": "G3.3.1.5",
+     "texto": "Direitos básicos do consumidor."
+    },
+    {
+     "codigo": "G3.3.1.6",
+     "texto": "Qualidade de produtos e serviços, prevenção e reparação de danos. 1.6.1 Proteção à saúde e segurança. 1.6.2 Responsabilidade pelo fato do produto e do serviço. 1.6.3 Responsabilidade por vício do produto e do serviço. 1.6.4 Decadência e prescrição. 1.6.5 Desconsideração da personalidade jurídica."
+    },
+    {
+     "codigo": "G3.3.1.7",
+     "texto": "Práticas comerciais. 1.7.1 Oferta e efeito vinculante da oferta publicitária. 1.7.2 Publicidade. 1.7.3 Práticas abusivas. 1.7.4 Cobrança de dívidas. 1.7.5 Bancos de dados e cadastros de consumidores."
+    },
+    {
+     "codigo": "G3.3.1.8",
+     "texto": "Proteção contratual. 1.8.1 Princípios basilares dos contratos de consumo. 1.8.2 Cláusulas abusivas. 1.8.3 Contratos de adesão. 1.8.4 Superendividamento."
+    },
+    {
+     "codigo": "G3.3.1.9",
+     "texto": "Sanções administrativas."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.3.2",
+   "disciplina": "G3.3",
+   "ordem": 2,
+   "nome": "Infrações penais",
+   "texto": "Infrações penais. 2.1 As relações de consumo como bem jurídico penal. 2.2 Sujeitos ativo e passivo dos crimes contra as relações de consumo. 2.3 Código Penal e proteção ao consumidor. 2.4 Resultado nas infrações penais de consumo e crimes de perigo. 2.5 Responsabilidade penal da pessoa jurídica. 2.6 Tipos penais. 2.6.1 Omissão de informação a consumidores. 2.6.2 Omissão de comunicação da nocividade de produtos. 2.6.3 Execução de serviço de alto grau de periculosidade. 2.6.4 Oferta não publicitária enganosa. 2.6.5 Publicidade enganosa ou abusiva. 2.6.6 Indução a comportamento prejudicial ou perigoso. 2.6.7 Publicidade sem base fática, técnica ou científica. 2.6.8 Troca de peças usadas sem autorização. 2.6.9 Cobrança abusiva de dívidas. 2.6.10 Impedimento de acesso a cadastros e banco de dados. 2.6.11 Omissão de correção de informações em bancos de dados e cadastros. 2.6.12 Omissão de entrega do termo de garantia. 2.7 Individualização e fixação judicial da pena. 2.8 Valor da fiança. 2.8.1 Assistência. 2.8.2 Ação penal subsidiária.",
+   "subitens": [
+    {
+     "codigo": "G3.3.2.1",
+     "texto": "As relações de consumo como bem jurídico penal."
+    },
+    {
+     "codigo": "G3.3.2.2",
+     "texto": "Sujeitos ativo e passivo dos crimes contra as relações de consumo."
+    },
+    {
+     "codigo": "G3.3.2.3",
+     "texto": "Código Penal e proteção ao consumidor."
+    },
+    {
+     "codigo": "G3.3.2.4",
+     "texto": "Resultado nas infrações penais de consumo e crimes de perigo."
+    },
+    {
+     "codigo": "G3.3.2.5",
+     "texto": "Responsabilidade penal da pessoa jurídica."
+    },
+    {
+     "codigo": "G3.3.2.6",
+     "texto": "Tipos penais. 2.6.1 Omissão de informação a consumidores. 2.6.2 Omissão de comunicação da nocividade de produtos. 2.6.3 Execução de serviço de alto grau de periculosidade. 2.6.4 Oferta não publicitária enganosa. 2.6.5 Publicidade enganosa ou abusiva. 2.6.6 Indução a comportamento prejudicial ou perigoso. 2.6.7 Publicidade sem base fática, técnica ou científica. 2.6.8 Troca de peças usadas sem autorização. 2.6.9 Cobrança abusiva de dívidas. 2.6.10 Impedimento de acesso a cadastros e banco de dados. 2.6.11 Omissão de correção de informações em bancos de dados e cadastros. 2.6.12 Omissão de entrega do termo de garantia."
+    },
+    {
+     "codigo": "G3.3.2.7",
+     "texto": "Individualização e fixação judicial da pena."
+    },
+    {
+     "codigo": "G3.3.2.8",
+     "texto": "Valor da fiança. 2.8.1 Assistência. 2.8.2 Ação penal subsidiária."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.3.3",
+   "disciplina": "G3.3",
+   "ordem": 3,
+   "nome": "Defesa do consumidor em juízo",
+   "texto": "Defesa do consumidor em juízo. 3.1 Teoria dos direitos transindividuais: interesses ou direitos difusos, coletivos e individuais homogêneos. 3.2 Legitimidade ativa para a propositura de ações coletivas. 3.3 Ações coletivas para a defesa de interesses individuais homogêneos. 3.4 Ações de responsabilidade do fornecedor de produtos e serviços. 3.5 Coisa julgada. 3.6 Da liquidação de sentença coletiva. 3.7 Do cumprimento de sentença. 3.8 Da execução.",
+   "subitens": [
+    {
+     "codigo": "G3.3.3.1",
+     "texto": "Teoria dos direitos transindividuais: interesses ou direitos difusos, coletivos e individuais homogêneos."
+    },
+    {
+     "codigo": "G3.3.3.2",
+     "texto": "Legitimidade ativa para a propositura de ações coletivas."
+    },
+    {
+     "codigo": "G3.3.3.3",
+     "texto": "Ações coletivas para a defesa de interesses individuais homogêneos."
+    },
+    {
+     "codigo": "G3.3.3.4",
+     "texto": "Ações de responsabilidade do fornecedor de produtos e serviços."
+    },
+    {
+     "codigo": "G3.3.3.5",
+     "texto": "Coisa julgada."
+    },
+    {
+     "codigo": "G3.3.3.6",
+     "texto": "Da liquidação de sentença coletiva."
+    },
+    {
+     "codigo": "G3.3.3.7",
+     "texto": "Do cumprimento de sentença."
+    },
+    {
+     "codigo": "G3.3.3.8",
+     "texto": "Da execução."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.3.4",
+   "disciplina": "G3.3",
+   "ordem": 4,
+   "nome": "Sistema Nacional de Defesa do Consumidor",
+   "texto": "Sistema Nacional de Defesa do Consumidor. 4.1 Defensoria Pública. 4.2 Ministério Público. 4.3 Delegacia do Consumidor. 4.4 PROCON. 4.5 Associações Civis de Defesa do Consumidor. 4.6 Secretaria Nacional do Consumidor – SENACON. 4.7 Sistema Nacional de Informações de Defesa do Consumidor – SINDEC. 4.8 Conflito de atribuições entre PROCON e outros órgãos de defesa do consumidor.",
+   "subitens": [
+    {
+     "codigo": "G3.3.4.1",
+     "texto": "Defensoria Pública."
+    },
+    {
+     "codigo": "G3.3.4.2",
+     "texto": "Ministério Público."
+    },
+    {
+     "codigo": "G3.3.4.3",
+     "texto": "Delegacia do Consumidor."
+    },
+    {
+     "codigo": "G3.3.4.4",
+     "texto": "PROCON."
+    },
+    {
+     "codigo": "G3.3.4.5",
+     "texto": "Associações Civis de Defesa do Consumidor."
+    },
+    {
+     "codigo": "G3.3.4.6",
+     "texto": "Secretaria Nacional do Consumidor – SENACON."
+    },
+    {
+     "codigo": "G3.3.4.7",
+     "texto": "Sistema Nacional de Informações de Defesa do Consumidor – SINDEC."
+    },
+    {
+     "codigo": "G3.3.4.8",
+     "texto": "Conflito de atribuições entre PROCON e outros órgãos de defesa do consumidor."
+    }
+   ]
+  },
+  {
+   "codigo": "G3.3.5",
+   "disciplina": "G3.3",
+   "ordem": 5,
+   "nome": "Convenção coletiva",
+   "texto": "Convenção coletiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.3.6",
+   "disciplina": "G3.3",
+   "ordem": 6,
+   "nome": "Lei nº 8.078/1990",
+   "texto": "Lei nº 8.078/1990.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.3.7",
+   "disciplina": "G3.3",
+   "ordem": 7,
+   "nome": "Decreto nº 2.181/1997",
+   "texto": "Decreto nº 2.181/1997.",
+   "subitens": []
+  },
+  {
+   "codigo": "G3.3.8",
+   "disciplina": "G3.3",
+   "ordem": 8,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.1",
+   "disciplina": "G4.1",
+   "ordem": 1,
+   "nome": "Teoria geral dos direitos humanos",
+   "texto": "Teoria geral dos direitos humanos. Conceito, terminologia, estrutura normativa, fundamentação. Os fundamentos filosóficos dos Direitos Humanos. Características dos direitos humanos. Teoria crítica dos Direitos Humanos. A evolução histórica dos Direitos Humanos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.2",
+   "disciplina": "G4.1",
+   "ordem": 2,
+   "nome": "Direitos Humanos e ordenamento jurídico brasileiro",
+   "texto": "Direitos Humanos e ordenamento jurídico brasileiro. Incorporação das normas internacionais de proteção de Direitos humanos ao direito brasileiro. Posição hierárquica dos tratados internacionais de Direitos Humanos no Direito interno e teorias correlatas. Execução de decisões oriundas de órgãos internacionais de Direitos Humanos no Brasil. A eficácia das normas internacionais sobre Direitos Humanos na ordem jurídica brasileira. Controle de convencionalidade. Diálogo entre cortes. Mecanismos de proteção aos direitos humanos na Constituição Federal. Federalização de crimes contra os Direitos Humanos. Remédios constitucionais. Programas e Políticas nacionais de Direitos Humanos no Brasil. Comissão Nacional da Verdade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.3",
+   "disciplina": "G4.1",
+   "ordem": 3,
+   "nome": "Sistema universal de direitos humanos",
+   "texto": "Sistema universal de direitos humanos. Organização das Nações Unidas (ONU). Declarações, tratados, resoluções, comentários gerais, relatórios e normas de organização e funcionamento dos órgãos de supervisão, fiscalização e controle. Órgãos convencionais e extraconvencionais. Declaração Universal dos Direitos Humanos. Pacto Internacional dos Direitos Civis e Políticos (PIDCP). Protocolo Facultativo ao Pacto Internacional dos Direitos Civis e Políticos. Segundo Protocolo Facultativo ao Pacto Internacional dos Direitos Civis e Políticos visando à Civis. Abolição da pena de morte. Pacto Internacional dos Direitos Econômicos, Sociais e Culturais (PIDESC). Protocolo Facultativo ao Pacto Internacional de Direitos Econômicos, Sociais e Culturais. Convenção para a Prevenção e Punição ao crime de genocídio. Convenção Relativa ao Estatuto dos Refugiados. Protocolo sobre o Estatuto dos Refugiados. Convenção sobre a eliminação de todas as formas de discriminação racial. Convenção sobre a eliminação de todas as formas de discriminação contra a mulher. Protocolo Facultativo à Convenção sobre a Eliminação de todas as Formas de Discriminação contra a Mulher. Convenção contra a tortura e outros tratamentos ou penas cruéis, desumanos ou degradantes. Protocolo Facultativo à Convenção contra a Tortura e outros Tratamentos ou Penas Cruéis, Desumanos ou Degradantes. Protocolo de Istambul. Protocolo de Minnesota Sobre a Investigação de Mortes Potencialmente Ilícitas. Convenção sobre os direitos da criança. Protocolos Opcionais à Convenção dos Direitos da Criança. Estatuto de Roma sobre Tribunal Penal Internacional. Convenção sobre os direitos da pessoa com deficiência. Protocolo Facultativo à Convenção sobre os Direitos da Pessoa com Deficiência. Convenção Internacional sobre a Proteção dos Direitos de Todos os Trabalhadores Migrantes e dos Membros das suas Famílias. Convenção Internacional para a Proteção de Todas as Pessoas Contra o Desaparecimento Forçado. Declaração das Nações Unidas sobre os direitos dos povos indígenas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.4",
+   "disciplina": "G4.1",
+   "ordem": 4,
+   "nome": "Sistema interamericano de direitos humanos",
+   "texto": "Sistema interamericano de direitos humanos. Organização dos Estados Americanos (OEA): declarações, tratados, resoluções, relatórios, informes, pareceres, normas de organização e funcionamento dos órgãos de supervisão, fiscalização e controle. Comissão Interamericana de Direitos Humanos: relatórios de casos, medidas cautelares, relatórios anuais e relatórios temáticos. Corte Interamericana Direitos Humanos. Jurisprudência consultiva e contenciosa da Corte Interamericana de Direitos Humanos. Declaração Americana dos Direitos e Deveres do Homem. Convenção Americana de Direitos Humanos. Protocolo adicional à Convenção Americana sobre Direitos Humanos em matéria de direitos econômicos, sociais e culturais – \"Protocolo de San Salvador\". Convenção Interamericana para prevenir e punir a tortura. Protocolo Adicional à Convenção Americana sobre direitos humanos relativo à abolição da pena de morte. Convenção Interamericana para prevenir, punir e erradicar a violência contra mulher. Convenção Interamericana sobre o desaparecimento forçado de pessoas. Convenção Interamericana sobre a eliminação de todas as formas de discriminação contra pessoas portadoras de deficiência. Decreto nº 3.956/2001.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.5",
+   "disciplina": "G4.1",
+   "ordem": 5,
+   "nome": "Direitos Humanos e acesso à justiça. 100 Regras de Brasília sobre acesso à justiça das pessoas…",
+   "texto": "Direitos Humanos e acesso à justiça. 100 Regras de Brasília sobre acesso à justiça das pessoas em situação de vulnerabilidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.6",
+   "disciplina": "G4.1",
+   "ordem": 6,
+   "nome": "Definições, fundamentos e princípios do direito antidiscriminatório",
+   "texto": "Definições, fundamentos e princípios do direito antidiscriminatório.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.7",
+   "disciplina": "G4.1",
+   "ordem": 7,
+   "nome": "A igualdade e suas dimensões",
+   "texto": "A igualdade e suas dimensões. 7.1 Conceito de igualdade e seus princípios de interpretação.",
+   "subitens": [
+    {
+     "codigo": "G4.1.7.1",
+     "texto": "Conceito de igualdade e seus princípios de interpretação."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.1.8",
+   "disciplina": "G4.1",
+   "ordem": 8,
+   "nome": "Discriminações: modalidades, dimensões e formas de manifestação",
+   "texto": "Discriminações: modalidades, dimensões e formas de manifestação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.9",
+   "disciplina": "G4.1",
+   "ordem": 9,
+   "nome": "Racismos: modalidades, dimensões e formas de manifestação",
+   "texto": "Racismos: modalidades, dimensões e formas de manifestação. Lei nº 12.288/2010 Lei nº 7.716/1989.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.10",
+   "disciplina": "G4.1",
+   "ordem": 10,
+   "nome": "Tutela das pessoas com deficiência",
+   "texto": "Tutela das pessoas com deficiência. Política Nacional de Inclusão da pessoa com deficiência. Conceito de pessoa com deficiência. Capacidade civil, curatela e tomada de decisão apoiada sob a ótica da proteção dos direitos e da autonomia das pessoas com deficiência. Capacitismo. Institucionalização forçada de pessoas com deficiência. Reforma psiquiátrica, desinstitucionalização das pessoas com deficiência e residências terapêuticas. Comunidade terapêutica. Residência inclusiva. Lei nº 7.853/89 e Lei nº 13.146/15.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.11",
+   "disciplina": "G4.1",
+   "ordem": 11,
+   "nome": "Tutela da população LGBTQIAPN+. Princípios de Yogyakarta",
+   "texto": "Tutela da população LGBTQIAPN+. Princípios de Yogyakarta.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.12",
+   "disciplina": "G4.1",
+   "ordem": 12,
+   "nome": "Tutela da população em situação de rua",
+   "texto": "Tutela da população em situação de rua. Da Política Nacional de Atenção às Pessoas em Situação de Rua e suas interseccionalidades. Lei nº 14.821/2024 Decreto Federal nº 7.053/2009 Resolução nº 425/2021 do Conselho Nacional de Justiça.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.13",
+   "disciplina": "G4.1",
+   "ordem": 13,
+   "nome": "Ações Afirmativas",
+   "texto": "Ações Afirmativas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.14",
+   "disciplina": "G4.1",
+   "ordem": 14,
+   "nome": "Políticas públicas, interseccionalidades e grupos vulnerabilizados",
+   "texto": "Políticas públicas, interseccionalidades e grupos vulnerabilizados.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.15",
+   "disciplina": "G4.1",
+   "ordem": 15,
+   "nome": "Defensoria Pública e a tutela dos grupos sociais vulneráveis",
+   "texto": "Defensoria Pública e a tutela dos grupos sociais vulneráveis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.1.16",
+   "disciplina": "G4.1",
+   "ordem": 16,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.1",
+   "disciplina": "G4.2",
+   "ordem": 1,
+   "nome": "Processo Civil Coletivo",
+   "texto": "Processo Civil Coletivo. Teoria geral do processo civil coletivo. A evolução dos direitos fundamentais e a formação da tutela coletiva de direitos no Brasil. A Constituição Federal de 1988 e a Emenda Constitucional nº 80/14 Princípios gerais do processo civil coletivo. O microssistema de tutela coletiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.2",
+   "disciplina": "G4.2",
+   "ordem": 2,
+   "nome": "Instrumentos processuais de tutela coletiva e Leis nºs 4.717/65, 7.347/85, 8.078/90, 9.507/97…",
+   "texto": "Instrumentos processuais de tutela coletiva e Leis nºs 4.717/65, 7.347/85, 8.078/90, 9.507/97, 12.016/09, 13.105/15 O novo código de processo civil e a tutela coletiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.3",
+   "disciplina": "G4.2",
+   "ordem": 3,
+   "nome": "Classificação dos direitos coletivos em sentido amplo",
+   "texto": "Classificação dos direitos coletivos em sentido amplo. Direitos difusos, coletivos em sentido estrito e individuais homogêneos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.4",
+   "disciplina": "G4.2",
+   "ordem": 4,
+   "nome": "Legitimidade ativa e passiva das ações coletivas",
+   "texto": "Legitimidade ativa e passiva das ações coletivas. Legitimidade da Defensoria Pública. A defesa do polo passivo coletivo.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.5",
+   "disciplina": "G4.2",
+   "ordem": 5,
+   "nome": "Competência em ações coletivas",
+   "texto": "Competência em ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.6",
+   "disciplina": "G4.2",
+   "ordem": 6,
+   "nome": "Litisconsórcio em ações coletivas",
+   "texto": "Litisconsórcio em ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.7",
+   "disciplina": "G4.2",
+   "ordem": 7,
+   "nome": "A prova e o ônus da prova nas ações coletivas",
+   "texto": "A prova e o ônus da prova nas ações coletivas. Inversão do ônus da prova.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.8",
+   "disciplina": "G4.2",
+   "ordem": 8,
+   "nome": "Litispendência, conexão e continência em ações coletivas",
+   "texto": "Litispendência, conexão e continência em ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.9",
+   "disciplina": "G4.2",
+   "ordem": 9,
+   "nome": "As tutelas de evidência e de urgência nas ações coletivas",
+   "texto": "As tutelas de evidência e de urgência nas ações coletivas. A tutela de urgência em face do Poder Público. A audiência prévia e a suspensão da liminar.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.10",
+   "disciplina": "G4.2",
+   "ordem": 10,
+   "nome": "A teoria das tutelas jurisdicionais e as ações coletivas",
+   "texto": "A teoria das tutelas jurisdicionais e as ações coletivas. A efetividade das tutelas coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.11",
+   "disciplina": "G4.2",
+   "ordem": 11,
+   "nome": "Recursos em ações coletivas",
+   "texto": "Recursos em ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.12",
+   "disciplina": "G4.2",
+   "ordem": 12,
+   "nome": "Coisa julgada em ações coletivas",
+   "texto": "Coisa julgada em ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.13",
+   "disciplina": "G4.2",
+   "ordem": 13,
+   "nome": "Liquidação e execução em ações coletivas",
+   "texto": "Liquidação e execução em ações coletivas. A execução da sentença coletiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.14",
+   "disciplina": "G4.2",
+   "ordem": 14,
+   "nome": "Fundo de Defesa de Direitos Difusos FDD (Lei nº 9.008/95)",
+   "texto": "Fundo de Defesa de Direitos Difusos FDD (Lei nº 9.008/95).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.15",
+   "disciplina": "G4.2",
+   "ordem": 15,
+   "nome": "Termo de ajustamento de conduta (TAC) e a Defensoria Pública",
+   "texto": "Termo de ajustamento de conduta (TAC) e a Defensoria Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.16",
+   "disciplina": "G4.2",
+   "ordem": 16,
+   "nome": "Controle difuso de constitucionalidade e ações coletivas",
+   "texto": "Controle difuso de constitucionalidade e ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.17",
+   "disciplina": "G4.2",
+   "ordem": 17,
+   "nome": "Processo coletivo e participação popular",
+   "texto": "Processo coletivo e participação popular. Audiência pública (extrajudicial e judicial). Convocação de audiência pública pelo Defensor Público. Intervenção do amicus curiae. Intervenção do cidadão, isoladamente ou em grupo. A prestação da assistência jurídica nas ações coletivas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.18",
+   "disciplina": "G4.2",
+   "ordem": 18,
+   "nome": "Instrumentos administrativos de resolução extrajudicial de conflitos de natureza coletiva",
+   "texto": "Instrumentos administrativos de resolução extrajudicial de conflitos de natureza coletiva. Inquérito civil e outros procedimentos administrativos de tutela coletiva. Poder de requisição e recomendação do Defensor Público em matéria coletiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.19",
+   "disciplina": "G4.2",
+   "ordem": 19,
+   "nome": "Direito à participação da sociedade",
+   "texto": "Direito à participação da sociedade. Atuação em Conselhos de Direitos, Conselhos Gestores de Políticas Públicas, Conferências, Orçamento Participativo, Audiências Públicas e Consultas Públicas. Controladorias, Ouvidorias e Auditorias.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.20",
+   "disciplina": "G4.2",
+   "ordem": 20,
+   "nome": "Tutela coletiva dos direitos fundamentais sociais",
+   "texto": "Tutela coletiva dos direitos fundamentais sociais. Controle judicial e extrajudicial das políticas públicas. Políticas públicas e direitos fundamentais. Direito garantia ao mínimo existencial. Princípio da separação dos poderes e sua delimitação. Mecanismos de resolução extrajudicial dos conflitos em matéria de políticas públicas sociais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.21",
+   "disciplina": "G4.2",
+   "ordem": 21,
+   "nome": "Tutela coletiva do direito à saúde",
+   "texto": "Tutela coletiva do direito à saúde. Lei dos planos e seguros privados de assistência à saúde Lei nº 9.565/1998). Lei do Sistema Único de Saúde (Lei nº 8.080/90). Direito à saúde de grupos sociais vulneráveis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.22",
+   "disciplina": "G4.2",
+   "ordem": 22,
+   "nome": "Tutela coletiva do direito à cidade e do direito à moradia",
+   "texto": "Tutela coletiva do direito à cidade e do direito à moradia. A Política Urbana na Constituição Federal. Funções sociais da cidade e da propriedade urbana. O direito à moradia digna como direito fundamental. A segurança na posse como garantia da efetividade do direito à moradia. Estatuto da Cidade (Lei nº 10.257/01). Diretrizes gerais e princípios da Política Urbana no Estatuto da Cidade. Instrumentos da política urbana no Estatuto da Cidade. Concessão de uso especial para fins de moradia (Medida Provisória nº 2.220/01). A Regularização Fundiária Urbana – Reurb (Lei nº 13.465/17). Conflitos urbanos e despejos. Instrumentos de efetivação do direito urbanístico e do direito às cidades.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.23",
+   "disciplina": "G4.2",
+   "ordem": 23,
+   "nome": "Usucapião constitucional rural",
+   "texto": "Usucapião constitucional rural. Direito à moradia e meio ambiente. Proibição de despejos forçados sem prévia alternativa de moradia.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.24",
+   "disciplina": "G4.2",
+   "ordem": 24,
+   "nome": "Tutela coletiva dos direitos das pessoas em situação de rua",
+   "texto": "Tutela coletiva dos direitos das pessoas em situação de rua. Política Nacional para a população em situação de rua.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.25",
+   "disciplina": "G4.2",
+   "ordem": 25,
+   "nome": "Tutela coletiva dos povos tradicionais: bases, diretrizes e instrumentos coletivos para…",
+   "texto": "Tutela coletiva dos povos tradicionais: bases, diretrizes e instrumentos coletivos para proteção dos/as povos indígenas, comunidades quilombolas, povos ciganos, população ribeirinha, comunidade de terreiro, pescadores artesanais e outros grupos tradicionais e originários.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.26",
+   "disciplina": "G4.2",
+   "ordem": 26,
+   "nome": "Tutela coletiva do direito à alimentação",
+   "texto": "Tutela coletiva do direito à alimentação. O direito à alimentação como direito fundamental social. Emenda Constitucional nº 64/10 Sistema Nacional de segurança alimentar e nutricional (Lei nº 11.346/06).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.27",
+   "disciplina": "G4.2",
+   "ordem": 27,
+   "nome": "Tutela coletiva do direito ao transporte público e à mobilidade urbana. (Lei nº 12.587/12 e…",
+   "texto": "Tutela coletiva do direito ao transporte público e à mobilidade urbana. (Lei nº 12.587/12 e Lei nº 8.987/95). O direito ao transporte público como expressão do direito à cidade. Transporte público e acessibilidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.28",
+   "disciplina": "G4.2",
+   "ordem": 28,
+   "nome": "Tutela coletiva dos direitos das pessoas com deficiência (Lei nº 7.853/89 e Lei nº 13.146/15)",
+   "texto": "Tutela coletiva dos direitos das pessoas com deficiência (Lei nº 7.853/89 e Lei nº 13.146/15).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.29",
+   "disciplina": "G4.2",
+   "ordem": 29,
+   "nome": "Tutela coletiva do direito das pessoas idosas",
+   "texto": "Tutela coletiva do direito das pessoas idosas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.30",
+   "disciplina": "G4.2",
+   "ordem": 30,
+   "nome": "Tutela coletiva dos direitos socioassistenciais",
+   "texto": "Tutela coletiva dos direitos socioassistenciais. Política Nacional de Assistência Social. Tipificação de Serviços socioassistenciais.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.31",
+   "disciplina": "G4.2",
+   "ordem": 31,
+   "nome": "Tutela coletiva do direito à educação",
+   "texto": "Tutela coletiva do direito à educação. Lei de Diretrizes e Bases da Educação. Plano Nacional de Educação.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.32",
+   "disciplina": "G4.2",
+   "ordem": 32,
+   "nome": "Patrimônio cultural, histórico, artístico, paisagístico e arqueológico",
+   "texto": "Patrimônio cultural, histórico, artístico, paisagístico e arqueológico.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.33",
+   "disciplina": "G4.2",
+   "ordem": 33,
+   "nome": "Da tarifa social de energia elétrica (Resolução Normativa nº 1.000/21 da Agência Nacional de…",
+   "texto": "Da tarifa social de energia elétrica (Resolução Normativa nº 1.000/21 da Agência Nacional de Energia Elétrica – ANEEL).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.34",
+   "disciplina": "G4.2",
+   "ordem": 34,
+   "nome": "Tutela coletiva de direitos civis, políticos, econômicos, sociais, culturais e ambientais de…",
+   "texto": "Tutela coletiva de direitos civis, políticos, econômicos, sociais, culturais e ambientais de grupos vulneráveis: pessoas com deficiência, pessoas idosas, mulheres, LGBTQIAPN+, pessoas negras, pessoas vivendo com HIV/AIDs, vítimas de violência sexual e familiar, pessoas privadas de liberdade, comunidades tradicionais (povos indígenas, comunidades quilombolas, povos ciganos, população ribeirinha, comunidade de terreiro, pescadores artesanais), e pessoas com transtorno mental e/ou deficiência psicossocial, pessoas em situação de rua, refugiados e migrantes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.35",
+   "disciplina": "G4.2",
+   "ordem": 35,
+   "nome": "Tratados e convenções internacionais ratificados pelo Brasil afetas à matéria constante do…",
+   "texto": "Tratados e convenções internacionais ratificados pelo Brasil afetas à matéria constante do programa de Direitos Difusos e Coletivos, disposições constitucionais e legislação federal na matéria constante do programa de Direitos Difusos e Coletivos. Dispositivos sobre tutela coletiva da Lei Orgânica Nacional da Defensoria Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.36",
+   "disciplina": "G4.2",
+   "ordem": 36,
+   "nome": "100 Regras de Brasília, sob a perspectiva da tutela coletiva e a classificação dos grupos…",
+   "texto": "100 Regras de Brasília, sob a perspectiva da tutela coletiva e a classificação dos grupos sociais vulneráveis.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.2.37",
+   "disciplina": "G4.2",
+   "ordem": 37,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.1",
+   "disciplina": "G4.3",
+   "ordem": 1,
+   "nome": "Direitos da criança e do adolescente",
+   "texto": "Direitos da criança e do adolescente. 1.1 Antecedentes históricos. 1.2 Inserção constitucional. 1.3 Princípio da prevenção especial. 1.4 Direitos fundamentais da criança e do adolescente.",
+   "subitens": [
+    {
+     "codigo": "G4.3.1.1",
+     "texto": "Antecedentes históricos."
+    },
+    {
+     "codigo": "G4.3.1.2",
+     "texto": "Inserção constitucional."
+    },
+    {
+     "codigo": "G4.3.1.3",
+     "texto": "Princípio da prevenção especial."
+    },
+    {
+     "codigo": "G4.3.1.4",
+     "texto": "Direitos fundamentais da criança e do adolescente."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.2",
+   "disciplina": "G4.3",
+   "ordem": 2,
+   "nome": "Política e organização do atendimento",
+   "texto": "Política e organização do atendimento. 2.1 Linhas de ação e da política de atendimento. 2.2 Linhas de ação e diretrizes. 2.3 Municipalização e descentralização. 2.4 Participação da cidadania e conselhos dos direitos. 2.5 Entidades e programas de atendimento.",
+   "subitens": [
+    {
+     "codigo": "G4.3.2.1",
+     "texto": "Linhas de ação e da política de atendimento."
+    },
+    {
+     "codigo": "G4.3.2.2",
+     "texto": "Linhas de ação e diretrizes."
+    },
+    {
+     "codigo": "G4.3.2.3",
+     "texto": "Municipalização e descentralização."
+    },
+    {
+     "codigo": "G4.3.2.4",
+     "texto": "Participação da cidadania e conselhos dos direitos."
+    },
+    {
+     "codigo": "G4.3.2.5",
+     "texto": "Entidades e programas de atendimento."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.3",
+   "disciplina": "G4.3",
+   "ordem": 3,
+   "nome": "Conselho Tutelar",
+   "texto": "Conselho Tutelar. 3.1 Disposições gerais. 3.2 Atribuições. 3.3 Competência. 3.4 Escolha dos conselheiros e impedimentos.",
+   "subitens": [
+    {
+     "codigo": "G4.3.3.1",
+     "texto": "Disposições gerais."
+    },
+    {
+     "codigo": "G4.3.3.2",
+     "texto": "Atribuições."
+    },
+    {
+     "codigo": "G4.3.3.3",
+     "texto": "Competência."
+    },
+    {
+     "codigo": "G4.3.3.4",
+     "texto": "Escolha dos conselheiros e impedimentos."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.4",
+   "disciplina": "G4.3",
+   "ordem": 4,
+   "nome": "Medidas de proteção",
+   "texto": "Medidas de proteção. 4.1 Disposições gerais. 4.2 Medidas especificas de proteção. 4.3 Colocação em família substituta.",
+   "subitens": [
+    {
+     "codigo": "G4.3.4.1",
+     "texto": "Disposições gerais."
+    },
+    {
+     "codigo": "G4.3.4.2",
+     "texto": "Medidas especificas de proteção."
+    },
+    {
+     "codigo": "G4.3.4.3",
+     "texto": "Colocação em família substituta."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.5",
+   "disciplina": "G4.3",
+   "ordem": 5,
+   "nome": "Medidas pertinentes aos pais ou responsável",
+   "texto": "Medidas pertinentes aos pais ou responsável.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.6",
+   "disciplina": "G4.3",
+   "ordem": 6,
+   "nome": "Direito à convivência familiar",
+   "texto": "Direito à convivência familiar. 6.1 Família natural e família substituta. 6.2 Guarda. 6.3 Tutela. 6.4 Adoção. 6.5 Perda ou suspensão do poder familiar. 6.6 Colocação em família substituta.",
+   "subitens": [
+    {
+     "codigo": "G4.3.6.1",
+     "texto": "Família natural e família substituta."
+    },
+    {
+     "codigo": "G4.3.6.2",
+     "texto": "Guarda."
+    },
+    {
+     "codigo": "G4.3.6.3",
+     "texto": "Tutela."
+    },
+    {
+     "codigo": "G4.3.6.4",
+     "texto": "Adoção."
+    },
+    {
+     "codigo": "G4.3.6.5",
+     "texto": "Perda ou suspensão do poder familiar."
+    },
+    {
+     "codigo": "G4.3.6.6",
+     "texto": "Colocação em família substituta."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.7",
+   "disciplina": "G4.3",
+   "ordem": 7,
+   "nome": "Prática do ato infracional",
+   "texto": "Prática do ato infracional. 7.1 A questão socioeducativa. 7.2 Conceito e tempo do ato infracional. 7.3 Inimputabilidade. 7.4 Direitos individuais. 7.5 Garantias processuais. 7.6 Medidas socioeducativas. 7.7 Remissão.",
+   "subitens": [
+    {
+     "codigo": "G4.3.7.1",
+     "texto": "A questão socioeducativa."
+    },
+    {
+     "codigo": "G4.3.7.2",
+     "texto": "Conceito e tempo do ato infracional."
+    },
+    {
+     "codigo": "G4.3.7.3",
+     "texto": "Inimputabilidade."
+    },
+    {
+     "codigo": "G4.3.7.4",
+     "texto": "Direitos individuais."
+    },
+    {
+     "codigo": "G4.3.7.5",
+     "texto": "Garantias processuais."
+    },
+    {
+     "codigo": "G4.3.7.6",
+     "texto": "Medidas socioeducativas."
+    },
+    {
+     "codigo": "G4.3.7.7",
+     "texto": "Remissão."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.8",
+   "disciplina": "G4.3",
+   "ordem": 8,
+   "nome": "Acesso à Justiça",
+   "texto": "Acesso à Justiça. 8.1 A Justiça da infância e da juventude. 8.2 Princípios gerais. 8.3 Competência. 8.4 Serviços auxiliares.",
+   "subitens": [
+    {
+     "codigo": "G4.3.8.1",
+     "texto": "A Justiça da infância e da juventude."
+    },
+    {
+     "codigo": "G4.3.8.2",
+     "texto": "Princípios gerais."
+    },
+    {
+     "codigo": "G4.3.8.3",
+     "texto": "Competência."
+    },
+    {
+     "codigo": "G4.3.8.4",
+     "texto": "Serviços auxiliares."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.9",
+   "disciplina": "G4.3",
+   "ordem": 9,
+   "nome": "Procedimentos",
+   "texto": "Procedimentos. 9.1 Disposições gerais. 9.2 Perda e suspensão do poder familiar. 9.3 Destituição da tutela. 9.4 Colocação em família substituta. 9.5 Apuração de ato infracional atribuído ao adolescente. 9.6 Apuração de irregularidade em entidade de atendimento. 9.7 Apuração de infração administrativa às normas de proteção à criança e ao adolescente.",
+   "subitens": [
+    {
+     "codigo": "G4.3.9.1",
+     "texto": "Disposições gerais."
+    },
+    {
+     "codigo": "G4.3.9.2",
+     "texto": "Perda e suspensão do poder familiar."
+    },
+    {
+     "codigo": "G4.3.9.3",
+     "texto": "Destituição da tutela."
+    },
+    {
+     "codigo": "G4.3.9.4",
+     "texto": "Colocação em família substituta."
+    },
+    {
+     "codigo": "G4.3.9.5",
+     "texto": "Apuração de ato infracional atribuído ao adolescente."
+    },
+    {
+     "codigo": "G4.3.9.6",
+     "texto": "Apuração de irregularidade em entidade de atendimento."
+    },
+    {
+     "codigo": "G4.3.9.7",
+     "texto": "Apuração de infração administrativa às normas de proteção à criança e ao adolescente."
+    }
+   ]
+  },
+  {
+   "codigo": "G4.3.10",
+   "disciplina": "G4.3",
+   "ordem": 10,
+   "nome": "Recursos",
+   "texto": "Recursos.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.11",
+   "disciplina": "G4.3",
+   "ordem": 11,
+   "nome": "Ministério Público",
+   "texto": "Ministério Público.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.12",
+   "disciplina": "G4.3",
+   "ordem": 12,
+   "nome": "Do advogado",
+   "texto": "Do advogado.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.13",
+   "disciplina": "G4.3",
+   "ordem": 13,
+   "nome": "Proteção judicial dos interesses individuais, difusos e coletivos das crianças e dos…",
+   "texto": "Proteção judicial dos interesses individuais, difusos e coletivos das crianças e dos adolescentes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.14",
+   "disciplina": "G4.3",
+   "ordem": 14,
+   "nome": "Crimes e infrações administrativas",
+   "texto": "Crimes e infrações administrativas.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.15",
+   "disciplina": "G4.3",
+   "ordem": 15,
+   "nome": "Prevenção à violência doméstica e familiar contra a criança e o adolescente (Lei nº…",
+   "texto": "Prevenção à violência doméstica e familiar contra a criança e o adolescente (Lei nº 14.344/2022).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.16",
+   "disciplina": "G4.3",
+   "ordem": 16,
+   "nome": "Bullying e Cyberbullying",
+   "texto": "Bullying e Cyberbullying. Lei federal nºnº 131.185/2015.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.17",
+   "disciplina": "G4.3",
+   "ordem": 17,
+   "nome": "Interrupção da gravidez, decorrente de estupro, de crianças e adolescentes",
+   "texto": "Interrupção da gravidez, decorrente de estupro, de crianças e adolescentes.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.18",
+   "disciplina": "G4.3",
+   "ordem": 18,
+   "nome": "Política Nacional de Busca de Pessoas Desaparecidas (Lei nº 13.812/2019)",
+   "texto": "Política Nacional de Busca de Pessoas Desaparecidas (Lei nº 13.812/2019).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.19",
+   "disciplina": "G4.3",
+   "ordem": 19,
+   "nome": "Orientações Técnicas: Serviços de Acolhimento para Crianças e Adolescentes (Resolução Conjunta…",
+   "texto": "Orientações Técnicas: Serviços de Acolhimento para Crianças e Adolescentes (Resolução Conjunta CNAS e CONANDA 01/2009; Resolução CONANDA 169).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.20",
+   "disciplina": "G4.3",
+   "ordem": 20,
+   "nome": "SINASE (Lei 12.594/2012)",
+   "texto": "SINASE (Lei 12.594/2012).",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.21",
+   "disciplina": "G4.3",
+   "ordem": 21,
+   "nome": "A criança e o adolescente na normativa internacional",
+   "texto": "A criança e o adolescente na normativa internacional. Declaração Universal dos Direitos da Criança. Convenção sobre os direitos da Criança e seus protocolos facultativos. Convenção sobre os aspectos civis do sequestro internacional de crianças. Convenção Relativa à Proteção das Crianças e à Cooperação em Matéria de Adoção Internacional. Regras Mínimas da ONU: para Proteção dos Jovens Privados de Liberdade e para Administração da Justiça da Infância e Juventude (Regras de Beijing). Convenção OIT (Organização Internacional do Trabalho) 138 e 182.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.22",
+   "disciplina": "G4.3",
+   "ordem": 22,
+   "nome": "A Defensoria Pública no Estatuto da Criança e do Adolescente",
+   "texto": "A Defensoria Pública no Estatuto da Criança e do Adolescente.",
+   "subitens": []
+  },
+  {
+   "codigo": "G4.3.23",
+   "disciplina": "G4.3",
+   "ordem": 23,
+   "nome": "Jurisprudência do STJ e STF sobre a matéria",
+   "texto": "Jurisprudência do STJ e STF sobre a matéria.",
+   "subitens": []
+  }
+ ]
+}
