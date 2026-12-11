@@ -40,6 +40,20 @@ iframe {display: block; width: 100% !important; border: 0;}
 [class*="st-key-abrir_"] button:hover p {color: #fff;}
 .er-resumo {font-family: Archivo, system-ui, sans-serif; font-size: 13px; color: #6b6b6b; margin: 8px 2px 0;}
 @media (max-width: 560px) {.er-quem {display: none;}}
+.st-key-pagina_resolver, .st-key-pagina_revisar {max-width: 760px; margin: 0 auto; padding: 5vh 20px 64px;
+  font-family: Archivo, system-ui, sans-serif;}
+.st-key-pagina_resolver [data-testid="stVerticalBlock"], .st-key-pagina_revisar [data-testid="stVerticalBlock"] {gap: 14px !important;}
+.er-h2 {font-variation-settings: "wdth" 112; font-weight: 800; font-size: clamp(26px, 4vw, 38px); line-height: 1.1;
+  letter-spacing: -.02em; margin: 0 0 6px; color: #0b0b0b;}
+.er-lede {font-size: 15px; color: #444; margin: 0 0 6px; line-height: 1.5;}
+.er-enunciado {font-size: 19px; line-height: 1.6; color: #0b0b0b; margin: 6px 0 0;}
+.er-enunciado-p {font-size: 16px; line-height: 1.55; color: #0b0b0b; margin: 4px 0;}
+.er-pergunta {font-size: 14px; color: #6b6b6b; margin: 4px 0 0;}
+.st-key-pos_rodada a {font-weight: 700;}
+.er-res {font-size: 14px; margin: 0;} .er-res-e {color: #e4002b;} .er-res-b {color: #6b6b6b;}
+.st-key-botoes_resposta button {min-height: 64px; border-radius: 0; border: 2px solid #0b0b0b; background: #fff;}
+.st-key-botoes_resposta button p {font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 18px;}
+.st-key-botoes_resposta button:hover {background: #0b0b0b;} .st-key-botoes_resposta button:hover p {color: #fff;}
 .st-key-pagina_usuarios {max-width: 880px; margin: 0 auto; padding: 24px 20px 48px;}
 .st-key-pagina_usuarios [data-testid="stVerticalBlock"] {gap: 14px !important;}
 </style>
@@ -48,17 +62,21 @@ iframe {display: block; width: 100% !important; border: 0;}
 # A navegação vem antes do login para o endereço (ex.: /painel?c=cgu-2026) sobreviver à tela de login.
 pg_concursos = st.Page("paginas/concursos.py", title="Concursos", default=True)
 pg_painel = st.Page("paginas/painel.py", title="Painel", url_path="painel")
+pg_resolver = st.Page("paginas/resolver.py", title="Resolver", url_path="resolver")
+pg_revisar = st.Page("paginas/revisar.py", title="Revisar", url_path="revisar")
 pg_usuarios = st.Page("paginas/usuarios.py", title="Usuários", url_path="usuarios")  # a página confere se é admin
-nav = st.navigation([pg_concursos, pg_painel, pg_usuarios], position="hidden")
+nav = st.navigation([pg_concursos, pg_painel, pg_resolver, pg_revisar, pg_usuarios], position="hidden")
 
 usuario = acesso.exigir_usuario()
 st.session_state["usuario"] = usuario
 
-if nav.title == "Painel":
+if nav.title in ("Painel", "Resolver", "Revisar"):
     from lib import db
     _slug = st.query_params.get("c") or st.session_state.get("concurso")
     _c = db.concurso(_slug) if _slug else None
     st.session_state["concurso_rotulo"] = _c["rotulo"] if _c else None
+    st.session_state["concurso_banco"] = bool(_c and db.usa_banco(int(_c["id"])))
 
-acesso.barra(usuario, atual=nav.title, pg_concursos=pg_concursos, pg_usuarios=pg_usuarios)
+acesso.barra(usuario, atual=nav.title, pg_concursos=pg_concursos, pg_usuarios=pg_usuarios,
+             paginas_concurso={"Painel": pg_painel, "Resolver": pg_resolver, "Revisar": pg_revisar})
 nav.run()

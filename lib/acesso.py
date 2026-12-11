@@ -131,7 +131,7 @@ def exigir_usuario() -> dict:
     return u
 
 
-def barra(u: dict, atual: str, pg_concursos=None, pg_usuarios=None):
+def barra(u: dict, atual: str, pg_concursos=None, pg_usuarios=None, paginas_concurso=None):
     """Faixa fina no topo: concurso aberto, quem está conectado, usuários (admin) e sair."""
     with st.container(key="barra", horizontal=True, vertical_alignment="center", gap="medium"):
         quem = html.escape(f"{u.get('nome') or ''} · {u['email']}".strip(" ·"))
@@ -140,6 +140,13 @@ def barra(u: dict, atual: str, pg_concursos=None, pg_usuarios=None):
             rot = st.session_state.get("concurso_rotulo") if atual == "Painel" else None
             if rot:
                 st.html(f"<span style='font-size:13px;font-weight:700'>{html.escape(rot)}</span>")
+            if paginas_concurso and st.session_state.get("concurso_banco") and atual in paginas_concurso:
+                for nome, pg in paginas_concurso.items():
+                    if nome == atual:
+                        st.html(f"<span style='font-size:13px;text-decoration:underline;text-underline-offset:4px'>"
+                                f"{html.escape(nome)}</span>")
+                    else:
+                        st.page_link(pg, label=nome)
             st.space("stretch")
             st.html(f"<span class='er-quem' style='font-size:13px;opacity:.65'>{quem}</span>")
         else:

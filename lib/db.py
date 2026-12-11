@@ -210,14 +210,102 @@ def marcas(concurso_id: int, usuario_id: int) -> dict:
 
 
 def marcar_revisada(concurso_id: int, usuario_id: int, rodada: str, numero: int, revisada: bool) -> None:
-    alvo = ("select q.id from questoes q join rodadas r on r.id = q.rodada_id "
-            "where r.concurso_id = %s and r.usuario_id = %s and r.codigo = %s and q.numero = %s")
-    params = (concurso_id, usuario_id, rodada, numero)
+    """Usada pelo painel (chave R01-11)."""
+    q = _executar("select ri.questao_id from rodada_itens ri join rodadas r on r.id = ri.rodada_id "
+                  "where r.concurso_id = %s and r.usuario_id = %s and r.codigo = %s and ri.numero = %s",
+                  (concurso_id, usuario_id, rodada, numero)).fetchone()
+    if q:
+        marcar_revisada_q(usuario_id, int(q[0]), revisada)
+
+
+def marcar_revisada_q(usuario_id: int, questao_id: int, revisada: bool) -> None:
     if revisada:
-        escrever(f"insert into revisoes (questao_id) {alvo} on conflict (questao_id) do nothing", params)
+        escrever("insert into revisoes (usuario_id, questao_id) values (%s, %s) on conflict do nothing",
+                 (usuario_id, questao_id))
     else:
-        escrever(f"delete from revisoes where questao_id in ({alvo})", params)
+        escrever("delete from revisoes where usuario_id = %s and questao_id = %s", (usuario_id, questao_id))
 
 
 def importar_cgu_questoes(usuario_id: int) -> str:
     return escrever("select importar_cgu_questoes(%s)", (usuario_id,))[0]
+
+
+# ---------- banco de questões: resolver e revisar (sem cache: muda a cada clique) ----------
+
+def ler(sql: str, params: tuple | None = None) -> pd.DataFrame:
+    cur = _executar(sql, params)
+    return pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
+
+
+def usa_banco(concurso_id: int) -> bool:
+    df = consulta("select ativo from geracao_config where concurso_id = %s", (concurso_id,))
+    return bool(not df.empty and df.iloc[0]["ativo"])
+
+
+def situacao(concurso_id: int, usuario_id: int) -> dict:
+    """Rodada em andamento, questões inéditas para a pessoa e revisão pendente (com a trava)."""
+    em_and = ler("select r.id, r.codigo, count(ri.*) as total, count(re.*) as respondidas "
+                 "from rodadas r join rodada_itens ri on ri.rodada_id = r.id "
+                 "left join respostas re on re.rodada_id = ri.rodada_id and re.questao_id = ri.questao_id "
+                 "where r.usuario_id = %s and r.concurso_id = %s and r.status = 'em_andamento' "
+                 "group by r.id order by r.id desc limit 1", (usuario_id, concurso_id))
+    disp = ler("select count(distinct b.questao_id) as n from v_banco b where b.concurso_id = %s and b.status = 'ativa' "
+               "and not exists (select 1 from respostas re join rodadas r on r.id = re.rodada_id "
+               "                where r.usuario_id = %s and re.questao_id = b.questao_id)", (concurso_id, usuario_id))
+    cfg = ler("select trava_revisao from geracao_config where concurso_id = %s", (concurso_id,))
+    pend = _executar("select pendencias_revisao(%s, %s::smallint)", (usuario_id, concurso_id)).fetchone()[0]
+    return {
+        "rodada": None if em_and.empty else em_and.iloc[0].to_dict(),
+        "disponiveis": int(disp.iloc[0]["n"]),
+        "pendentes": int(pend),
+        "trava": int(cfg.iloc[0]["trava_revisao"]) if not cfg.empty else 30,
+    }
+
+
+def criar_rodada(usuario_id: int, concurso_id: int, n: int) -> int:
+    rid = _executar("select criar_rodada(%s, %s::smallint, %s)", (usuario_id, concurso_id, n)).fetchone()[0]
+    consulta.clear()
+    return int(rid)
+
+
+def itens_rodada(rodada_id: int) -> pd.DataFrame:
+    return ler("select ri.numero, q.id as questao_id, q.enunciado, va.prova, va.disciplina, va.codigo, va.assunto, "
+               "re.resposta from rodada_itens ri join rodadas r on r.id = ri.rodada_id "
+               "join questoes q on q.id = ri.questao_id "
+               "join lateral (select qe.assunto_id from questao_edital qe join v_assuntos v2 on v2.assunto_id = qe.assunto_id "
+               "              where qe.questao_id = q.id and v2.concurso_id = r.concurso_id limit 1) qe on true "
+               "join v_assuntos va on va.assunto_id = qe.assunto_id "
+               "left join respostas re on re.rodada_id = ri.rodada_id and re.questao_id = ri.questao_id "
+               "where ri.rodada_id = %s order by ri.numero", (rodada_id,))
+
+
+def responder(usuario_id: int, rodada_id: int, questao_id: int, resposta: str, tempo: int | None) -> int:
+    faltam = _executar("select responder(%s, %s, %s, %s, %s)",
+                       (usuario_id, rodada_id, questao_id, resposta, tempo)).fetchone()[0]
+    consulta.clear()
+    return int(faltam)
+
+
+def resultado_rodada(rodada_id: int) -> pd.DataFrame:
+    return ler("select numero, codigo, assunto, resultado, revisada from v_questoes where rodada_id = %s "
+               "order by numero", (rodada_id,))
+
+
+def para_revisar(concurso_id: int, usuario_id: int, incluir_revisadas: bool) -> pd.DataFrame:
+    filtro = "" if incluir_revisadas else "and not v.revisada"
+    return ler(
+        "select v.questao_id, v.rodada, v.numero, v.codigo, v.assunto, v.disciplina, v.prova, v.subitem, v.tema, "
+        "v.enunciado, v.gabarito, v.resposta, v.resultado, v.justificativa, v.revisada, v.rodada_id, "
+        "q.status as questao_status, "
+        "coalesce((select json_agg(json_build_object('nome', c.nome, 'explicacao', coalesce(qc.explicacao, c.explicacao)) "
+        "          order by c.nome) from questao_conceitos qc join conceitos c on c.id = qc.conceito_id "
+        "          where qc.questao_id = v.questao_id), '[]'::json) as conceitos "
+        "from v_questoes v join questoes q on q.id = v.questao_id "
+        f"where v.concurso_id = %s and v.usuario_id = %s and v.resultado in ('Errado', 'Em branco') {filtro} "
+        "order by v.rodada_id desc, v.numero", (concurso_id, usuario_id))
+
+
+def contestar(usuario_id: int, questao_id: int, motivo: str) -> None:
+    escrever("insert into contestacoes (questao_id, usuario_id, motivo) values (%s, %s, %s)",
+             (questao_id, usuario_id, motivo.strip() or None))
+    escrever("update questoes set status = 'contestada' where id = %s and status = 'ativa'", (questao_id,))
