@@ -16,6 +16,13 @@ O que mudou é a origem dos dados:
 - Ao abrir, o app busca no GitHub as rodadas novas do `cgu_questoes` (no máximo uma vez por hora). O botão
   **Recarregar dados** do painel força essa busca na hora.
 
+## Login e usuários
+
+- Entrada com **conta Google** (`st.login`). Só entra quem está na tabela `usuarios` com `ativo = true`.
+- O e-mail em `admin_email` (secrets) vira o admin no primeiro login e fica com os dados que já existiam.
+- O admin libera e bloqueia e-mails na página **Usuários** (link no topo do painel).
+- Cada pessoa vê só as próprias rodadas, questões, respostas, revisões e frases. O edital é compartilhado.
+
 ## Banco de dados
 
 Os scripts estão em `sql/` e já foram aplicados no projeto `banco_estudo`:
@@ -23,6 +30,7 @@ Os scripts estão em `sql/` e já foram aplicados no projeto `banco_estudo`:
 - `001_schema.sql`: tabelas. O modelo atende vários concursos (`concursos → provas → disciplinas → assuntos → subitens`)
   e já está pronto para responder rodadas dentro do app (`rodadas.origem/status`, `respostas` separadas de `questoes`).
 - `002_views.sql`: `v_questoes`, `v_prioridades` (mesma conta de "pontos em jogo" do painel antigo) e `v_subitens`.
+- `004_usuarios.sql`: tabela `usuarios`, `usuario_id` em `rodadas` e `frases`, views por usuário.
 - `003_importacao.sql`: função `importar_cgu_questoes()`, que busca no GitHub o edital, o histórico e as frases do
   repositório `taijarals/cgu_questoes` e atualiza o banco sem duplicar nada e sem apagar as revisões.
 

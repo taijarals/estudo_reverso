@@ -225,6 +225,15 @@ function montar(as,hs,si=[]){
 }
 function aplicar(dados,args){
   try{
+    const vazio=!(dados.hs||[]).length;
+    document.querySelectorAll('body > header.band, body > section.band:not(#atualizar)').forEach(el=>el.hidden=vazio);
+    let av=document.getElementById('vazio');
+    if(vazio){
+      if(!av){av=document.createElement('header');av.id='vazio';av.className='band top';document.body.insertBefore(av,document.querySelector('body > header.band'));}
+      av.innerHTML='<p class="kicker">CGU 2026 · Estudo Reverso</p><h1>Seu painel ainda está vazio</h1><p class="lede">Assim que a sua primeira rodada de questões for registrada, o desempenho, as prioridades e a revisão aparecem aqui.</p>';
+      av.hidden=false;const fd=$('#dadosde');if(fd)fd.textContent='ainda sem rodadas suas';msg('Nenhuma rodada registrada ainda.');return;
+    }
+    if(av)av.hidden=true;
     D=montar(dados.as||[],dados.hs||[],dados.si||[]);render();
     msg(`Dados carregados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}: ${D.hist.length} questões válidas.`+(args&&args.aviso?' '+args.aviso:''));
     $('#avisos').innerHTML=D.avisos.length?`<div class="warn"><b>${D.avisos.length} linha(s) do histórico com problema (ficaram de fora):</b><ul>${D.avisos.slice(0,30).map(a=>'<li>'+esc(a)+'</li>').join('')}</ul></div>`:'';

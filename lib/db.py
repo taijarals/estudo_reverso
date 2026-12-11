@@ -101,14 +101,52 @@ def escrever(sql: str, params: tuple | None = None):
     return cur.fetchone() if cur.description else None
 
 
-# ---------- consultas do painel ----------
+# ---------- usuários ----------
+
+def usuario_por_email(email: str) -> dict | None:
+    df = consulta("select id, email, nome, admin, ativo, importa_cgu_questoes from usuarios "
+                  "where email = %s", (email.lower(),))
+    return None if df.empty else df.iloc[0].to_dict()
+
+
+def reivindicar_admin(email: str) -> dict | None:
+    """Primeiro login do dono: grava o e-mail de admin (dos secrets) no usuário admin ainda sem e-mail."""
+    escrever("update usuarios set email = %s where id = (select min(id) from usuarios "
+             "where admin and email is null) and not exists (select 1 from usuarios where email = %s)",
+             (email.lower(), email.lower()))
+    return usuario_por_email(email)
+
+
+def registrar_acesso(usuario_id: int) -> None:
+    _executar("update usuarios set ultimo_acesso = now() where id = %s", (usuario_id,))
+
+
+def usuarios() -> pd.DataFrame:
+    return consulta(
+        "select u.id, u.email, u.nome, u.admin, u.ativo, u.ultimo_acesso, "
+        "(select count(*) from rodadas r where r.usuario_id = u.id) as rodadas "
+        "from usuarios u order by u.admin desc, u.nome nulls last, u.email")
+
+
+def autorizar_usuario(email: str, nome: str | None) -> None:
+    escrever("insert into usuarios (email, nome) values (%s, %s) "
+             "on conflict (email) do update set ativo = true, nome = coalesce(excluded.nome, usuarios.nome)",
+             (email.strip().lower(), (nome or "").strip() or None))
+
+
+def atualizar_usuario(usuario_id: int, nome: str | None, ativo: bool, admin: bool) -> None:
+    escrever("update usuarios set nome = %s, ativo = %s, admin = %s where id = %s",
+             ((nome or "").strip() or None, ativo, admin, usuario_id))
+
+
+# ---------- consultas do painel (sempre filtradas pelo usuário) ----------
 
 def concurso(slug: str) -> dict | None:
     df = consulta("select id, slug, nome from concursos where slug = %s", (slug,))
     return None if df.empty else df.iloc[0].to_dict()
 
 
-def dados_painel(concurso_id: int) -> dict:
+def dados_painel(concurso_id: int, usuario_id: int) -> dict:
     """Os três conjuntos que o painel lia dos CSVs, agora vindos do banco."""
     assuntos = consulta(
         "select codigo, prova, disciplina, ordem::text as item, assunto from v_assuntos "
@@ -117,8 +155,8 @@ def dados_painel(concurso_id: int) -> dict:
         "select rodada, coalesce(to_char(data, 'DD/MM/YYYY'), '') as data, numero::text as questao, "
         "codigo, coalesce(subitem, '') as subitem, prova, disciplina, assunto, coalesce(tema, '') as tema, "
         "enunciado, gabarito, resposta, coalesce(observacao, '') as observacao "
-        "from v_questoes where concurso_id = %s and resposta is not null order by rodada, numero",
-        (concurso_id,))
+        "from v_questoes where concurso_id = %s and usuario_id = %s and resposta is not null "
+        "order by rodada, numero", (concurso_id, usuario_id))
     subitens = consulta(
         "select s.codigo as id, a.codigo, split_part(s.codigo, '.', 3) || '.' || split_part(s.codigo, '.', 4) "
         "as subitem, s.texto from subitens s join v_assuntos a on a.assunto_id = s.assunto_id "
@@ -130,23 +168,23 @@ def dados_painel(concurso_id: int) -> dict:
     }
 
 
-def marcas(concurso_id: int) -> dict:
+def marcas(concurso_id: int, usuario_id: int) -> dict:
     """Questões marcadas como revisadas, na chave que o painel usa (R01-11)."""
     df = consulta(
         "select rodada || '-' || numero as k, assunto as a, disciplina as d from v_questoes "
-        "where concurso_id = %s and revisada", (concurso_id,))
+        "where concurso_id = %s and usuario_id = %s and revisada", (concurso_id, usuario_id))
     return {r.k: {"a": r.a, "d": r.d} for r in df.itertuples()}
 
 
-def marcar_revisada(concurso_id: int, rodada: str, numero: int, revisada: bool) -> None:
+def marcar_revisada(concurso_id: int, usuario_id: int, rodada: str, numero: int, revisada: bool) -> None:
     alvo = ("select q.id from questoes q join rodadas r on r.id = q.rodada_id "
-            "where r.concurso_id = %s and r.codigo = %s and q.numero = %s")
+            "where r.concurso_id = %s and r.usuario_id = %s and r.codigo = %s and q.numero = %s")
+    params = (concurso_id, usuario_id, rodada, numero)
     if revisada:
-        escrever(f"insert into revisoes (questao_id) {alvo} on conflict (questao_id) do nothing",
-                 (concurso_id, rodada, numero))
+        escrever(f"insert into revisoes (questao_id) {alvo} on conflict (questao_id) do nothing", params)
     else:
-        escrever(f"delete from revisoes where questao_id in ({alvo})", (concurso_id, rodada, numero))
+        escrever(f"delete from revisoes where questao_id in ({alvo})", params)
 
 
-def importar_cgu_questoes() -> str:
-    return escrever("select importar_cgu_questoes()")[0]
+def importar_cgu_questoes(usuario_id: int) -> str:
+    return escrever("select importar_cgu_questoes(%s)", (usuario_id,))[0]

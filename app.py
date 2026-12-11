@@ -1,16 +1,10 @@
-"""Estudo Reverso — o painel de sempre, agora com os dados no Supabase."""
-import hmac
-from pathlib import Path
-
+"""Estudo Reverso — o painel de sempre, com login Google e dados de cada usuário."""
 import streamlit as st
-import streamlit.components.v1 as components
 
-from lib import db
+from lib import acesso
 
 st.set_page_config(page_title="Estudo Reverso", page_icon="🔁", layout="wide",
                    initial_sidebar_state="collapsed")
-
-CONCURSO = "cgu-2026"
 
 # O painel ocupa a tela inteira: some com o cabeçalho e as margens do Streamlit.
 st.markdown("""
@@ -21,74 +15,26 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 [data-testid="stAppViewContainer"] > .main, section.main {padding: 0 !important;}
 [data-testid="stVerticalBlock"] {gap: 0 !important;}
 iframe {display: block; width: 100% !important; border: 0;}
+.st-key-barra {padding: 6px clamp(16px, 4vw, 64px); border-bottom: 1px solid rgba(128,128,128,.2);
+               min-height: 40px;}
+.st-key-barra p, .st-key-barra a, .st-key-barra a span, .st-key-barra button p {font-size: 13px !important; margin: 0 !important;}
+.st-key-tela_acesso {max-width: 420px; margin: 14vh auto 0; padding: 0 20px;}
+.st-key-tela_acesso [data-testid="stVerticalBlock"] {gap: 12px !important;}
+.st-key-pagina_usuarios {max-width: 880px; margin: 0 auto; padding: 24px 20px 48px;}
+.st-key-pagina_usuarios [data-testid="stVerticalBlock"] {gap: 14px !important;}
 </style>
 """, unsafe_allow_html=True)
 
+usuario = acesso.exigir_usuario()
+st.session_state["usuario"] = usuario
 
-def senha_ok() -> bool:
-    """Se `app_password` existir nos secrets, pede a senha antes de abrir."""
-    try:
-        senha = st.secrets.get("app_password")
-    except FileNotFoundError:
-        senha = None
-    if not senha or st.session_state.get("autenticado"):
-        return True
-    st.markdown("<div style='max-width:360px;margin:15vh auto;padding:0 16px'>", unsafe_allow_html=True)
-    with st.form("login"):
-        st.markdown("### 🔁 Estudo Reverso")
-        digitada = st.text_input("Senha", type="password")
-        if st.form_submit_button("Entrar", type="primary"):
-            if hmac.compare_digest(digitada, str(senha)):
-                st.session_state.autenticado = True
-                st.rerun()
-            st.error("Senha incorreta.")
-    return False
+pg_painel = st.Page("paginas/painel.py", title="Painel", default=True)
+pg_usuarios = st.Page("paginas/usuarios.py", title="Usuários", url_path="usuarios")
+paginas = [pg_painel] + ([pg_usuarios] if usuario.get("admin") else [])
+nav = st.navigation(paginas, position="hidden")
 
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def sincronizar(_marca: int = 0) -> str:
-    """Traz do GitHub as rodadas novas (fase de transição). No máximo uma vez por hora."""
-    try:
-        return db.importar_cgu_questoes()
-    except Exception as e:  # GitHub fora do ar etc.: o painel abre com o que já está no banco
-        return f"erro: {e}"
-
-
-if not senha_ok():
-    st.stop()
-
-painel = components.declare_component("painel", path=str(Path(__file__).parent / "painel"))
-erro = None
-
-# Ação vinda do painel (marcar revisada, atualizar). Cada ação tem um seq único.
-acao = st.session_state.get("painel")
-if acao and acao.get("seq") != st.session_state.get("ultimo_seq"):
-    st.session_state["ultimo_seq"] = acao.get("seq")
-    c = db.concurso(CONCURSO)
-    try:
-        if acao.get("acao") == "revisar" and c:
-            db.marcar_revisada(int(c["id"]), str(acao["r"]), int(acao["n"]), bool(acao["marcar"]))
-        elif acao.get("acao") == "atualizar":
-            sincronizar.clear()
-            db.consulta.clear()
-            st.session_state["atualizacoes"] = st.session_state.get("atualizacoes", 0) + 1
-    except Exception as e:
-        erro = f"Não consegui salvar: {e}"
-
-resultado = sincronizar()
-c = db.concurso(CONCURSO)
-if not c:
-    st.error("O concurso ainda não está no banco. " + resultado)
-    st.stop()
-
-dados = db.dados_painel(int(c["id"]))
-painel(
-    dados=dados,
-    marcas=db.marcas(int(c["id"])),
-    versao=f"{len(dados['hs'])}-{dados['hs'][-1]['rodada'] if dados['hs'] else ''}-{resultado}-{st.session_state.get('atualizacoes', 0)}",
-    aviso=("Não consegui buscar no GitHub agora; mostrando o que já está no banco."
-           if resultado.startswith("erro") else ""),
-    erro=erro,
-    key="painel",
-    default=None,
-)
+no_painel = nav.title == "Painel"
+acesso.barra(usuario,
+             pagina_usuarios=pg_usuarios if no_painel else None,
+             pagina_painel=None if no_painel else pg_painel)
+nav.run()
