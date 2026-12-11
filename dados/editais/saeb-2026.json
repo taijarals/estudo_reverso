@@ -1,0 +1,1439 @@
+{
+ "concurso": "saeb-2026",
+ "fonte": "Edital SAEB nº 04/2026, de 01/10/2026 (Cesgranrio), Anexo I — com as alterações de 23/10 e 11/11/2026",
+ "assuntos": [
+  {
+   "codigo": "1.1",
+   "disciplina": "1",
+   "ordem": 1,
+   "nome": "Compreensão de texto",
+   "texto": "Compreensão de texto. Organização estrutural dos textos.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.2",
+   "disciplina": "1",
+   "ordem": 2,
+   "nome": "Marcas de textualidade",
+   "texto": "Marcas de textualidade: coesão, coerência e intertextualidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.3",
+   "disciplina": "1",
+   "ordem": 3,
+   "nome": "Tipos textuais, características específicas de cada tipo",
+   "texto": "Tipos textuais, características específicas de cada tipo.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.4",
+   "disciplina": "1",
+   "ordem": 4,
+   "nome": "Estrutura da frase portuguesa",
+   "texto": "Estrutura da frase portuguesa: operações de deslocamento, substituição, modificação e correção. Norma padrão. Pontuação e sinais gráficos. Organização sintática das frases: termos e orações. Ordem direta e inversa. Regência e concordância.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.5",
+   "disciplina": "1",
+   "ordem": 5,
+   "nome": "Estrutura e formação de palavras",
+   "texto": "Estrutura e formação de palavras.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.6",
+   "disciplina": "1",
+   "ordem": 6,
+   "nome": "Classes de palavras, aspectos morfológicos, sintáticos, semânticos e textuais de…",
+   "texto": "Classes de palavras, aspectos morfológicos, sintáticos, semânticos e textuais de substantivos, adjetivos, artigos, numerais, pronomes, verbos, advérbios, conjunções e interjeições.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.7",
+   "disciplina": "1",
+   "ordem": 7,
+   "nome": "Semântica",
+   "texto": "Semântica: sentido próprio e figurado; antônimos, sinônimos, parônimos e hiperônimos. Polissemia e ambiguidade.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.8",
+   "disciplina": "1",
+   "ordem": 8,
+   "nome": "Vocabulário",
+   "texto": "Vocabulário: neologismos, arcaísmos, estrangeirismos.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.9",
+   "disciplina": "1",
+   "ordem": 9,
+   "nome": "Ortografia e acentuação gráfica, crase",
+   "texto": "Ortografia e acentuação gráfica, crase.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.1",
+   "disciplina": "2",
+   "ordem": 1,
+   "nome": "Constituição da República Federativa do Brasil",
+   "texto": "Constituição da República Federativa do Brasil.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.2",
+   "disciplina": "2",
+   "ordem": 2,
+   "nome": "Princípios Fundamentais e Aplicabilidade das normas constitucionais",
+   "texto": "Princípios Fundamentais e Aplicabilidade das normas constitucionais. Normas de eficácia plena, contida e limitada. Normas programáticas.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.3",
+   "disciplina": "2",
+   "ordem": 3,
+   "nome": "Direitos e garantias fundamentais",
+   "texto": "Direitos e garantias fundamentais: direitos e deveres individuais e coletivos, direitos sociais, direitos de nacionalidade, direitos políticos, partidos políticos.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.4",
+   "disciplina": "2",
+   "ordem": 4,
+   "nome": "Organização político-administrativa do Estado",
+   "texto": "Organização político-administrativa do Estado: Estado federal brasileiro, União, estados, Distrito Federal, municípios e territórios.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.5",
+   "disciplina": "2",
+   "ordem": 5,
+   "nome": "Administração Pública",
+   "texto": "Administração Pública: disposições gerais; servidores públicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.6",
+   "disciplina": "2",
+   "ordem": 6,
+   "nome": "Poder Executivo",
+   "texto": "Poder Executivo: atribuições e responsabilidades do presidente da República.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.7",
+   "disciplina": "2",
+   "ordem": 7,
+   "nome": "Poder Legislativo",
+   "texto": "Poder Legislativo: estrutura, funcionamento e atribuições, processo legislativo, fiscalização contábil, financeira e orçamentária, comissões parlamentares de inquérito.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.8",
+   "disciplina": "2",
+   "ordem": 8,
+   "nome": "Poder Judiciário",
+   "texto": "Poder Judiciário: disposições gerais, órgãos do poder judiciário e organização e competências. Funções essenciais à justiça: Ministério Público, Advocacia Pública, Defensoria Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.9",
+   "disciplina": "2",
+   "ordem": 9,
+   "nome": "Defesa do Estado e as instituições democráticas",
+   "texto": "Defesa do Estado e as instituições democráticas. Segurança pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.10",
+   "disciplina": "2",
+   "ordem": 10,
+   "nome": "Ordem Econômica e Financeira",
+   "texto": "Ordem Econômica e Financeira: princípios gerais da atividade econômica. Atividade econômica do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.11",
+   "disciplina": "2",
+   "ordem": 11,
+   "nome": "Ordem social",
+   "texto": "Ordem social.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.12",
+   "disciplina": "2",
+   "ordem": 12,
+   "nome": "Constituição do Estado da Bahia",
+   "texto": "Constituição do Estado da Bahia.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.1",
+   "disciplina": "3",
+   "ordem": 1,
+   "nome": "Estado, Governo e Administração Pública",
+   "texto": "Estado, Governo e Administração Pública: conceitos.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.2",
+   "disciplina": "3",
+   "ordem": 2,
+   "nome": "Princípios Constitucionais do Direito Administrativo Brasileiro",
+   "texto": "Princípios Constitucionais do Direito Administrativo Brasileiro: princípio da supremacia do interesse público sobre o privado; princípio da legalidade; princípio da finalidade; princípio da razoabilidade; princípio da proporcionalidade; princípio da motivação; princípio da impessoalidade; princípio da publicidade; princípio do devido processo legal e da ampla defesa; princípio da moralidade administrativa; princípio do controle judicial dos atos administrativos; princípio da eficiência.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.3",
+   "disciplina": "3",
+   "ordem": 3,
+   "nome": "Regime jurídico administrativo",
+   "texto": "Regime jurídico administrativo.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.4",
+   "disciplina": "3",
+   "ordem": 4,
+   "nome": "Normas sobre segurança jurídica e eficiência na criação e na aplicação do direito…",
+   "texto": "Normas sobre segurança jurídica e eficiência na criação e na aplicação do direito público (Lei de Introdução às normas do Direito Brasileiro – LINDB - Decreto-Lei nº 4.657, de 04 de setembro de 1942).",
+   "subitens": []
+  },
+  {
+   "codigo": "3.5",
+   "disciplina": "3",
+   "ordem": 5,
+   "nome": "Poderes da administração pública",
+   "texto": "Poderes da administração pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.6",
+   "disciplina": "3",
+   "ordem": 6,
+   "nome": "Regime Jurídico dos Serviços Públicos",
+   "texto": "Regime Jurídico dos Serviços Públicos: conceito, natureza e classificação; competências para prestação do serviço; serviços delegados a particulares; concessões, permissões e autorizações; convênios e consórcios administrativos. Lei federal nº 8.987, de 13 de fevereiro de 1995; Lei federal nº 11.079, de 30 de dezembro de 2004; Lei estadual nº 9.290, de 27 de dezembro de 2004.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.7",
+   "disciplina": "3",
+   "ordem": 7,
+   "nome": "Regulação Estatal",
+   "texto": "Regulação Estatal.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.8",
+   "disciplina": "3",
+   "ordem": 8,
+   "nome": "Organização administrativa do Estado",
+   "texto": "Organização administrativa do Estado: administração direta e indireta; autarquias, fundações públicas; empresas públicas; sociedades de economia mista.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.9",
+   "disciplina": "3",
+   "ordem": 9,
+   "nome": "Agências Reguladoras",
+   "texto": "Agências Reguladoras.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.10",
+   "disciplina": "3",
+   "ordem": 10,
+   "nome": "Lei das Estatais (Lei federal nº 13.303, de 30 de junho de 2016)",
+   "texto": "Lei das Estatais (Lei federal nº 13.303, de 30 de junho de 2016).",
+   "subitens": []
+  },
+  {
+   "codigo": "3.11",
+   "disciplina": "3",
+   "ordem": 11,
+   "nome": "Entidades paraestatais",
+   "texto": "Entidades paraestatais. Serviços sociais autônomos.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.12",
+   "disciplina": "3",
+   "ordem": 12,
+   "nome": "Atos Administrativos",
+   "texto": "Atos Administrativos: perfeição, validade e eficácia. O silêncio no Direito Administrativo; vinculação e discricionariedade; invalidade dos atos administrativos: revogação, anulação, convalidação.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.13",
+   "disciplina": "3",
+   "ordem": 13,
+   "nome": "Processo Administrativo",
+   "texto": "Processo Administrativo: Lei estadual nº 12.209, de 20 de abril de 2011. Conceitos, classificações, espécies, elementos, requisitos e atributos do ato administrativo.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.14",
+   "disciplina": "3",
+   "ordem": 14,
+   "nome": "Responsabilidade civil do Estado",
+   "texto": "Responsabilidade civil do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.15",
+   "disciplina": "3",
+   "ordem": 15,
+   "nome": "Agentes públicos",
+   "texto": "Agentes públicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.16",
+   "disciplina": "3",
+   "ordem": 16,
+   "nome": "Servidores Públicos do Estado da Bahia",
+   "texto": "Servidores Públicos do Estado da Bahia: provimento e vacância, direitos, vantagens, benefícios, deveres, regime disciplinar (Constituições Federal e Estadual e Lei estadual nº 6.677, de 26 de setembro de 1994).",
+   "subitens": []
+  },
+  {
+   "codigo": "3.17",
+   "disciplina": "3",
+   "ordem": 17,
+   "nome": "Licitação e Contratos",
+   "texto": "Licitação e Contratos: Lei federal nº 14.133, de 1º de abril de 2021, e Lei estadual nº 14.634, de 28 de novembro de 2023.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.18",
+   "disciplina": "3",
+   "ordem": 18,
+   "nome": "Contratos Administrativos",
+   "texto": "Contratos Administrativos: formalização, conceito, características, execução, inexecução, revisão e rescisão de contratos.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.19",
+   "disciplina": "3",
+   "ordem": 19,
+   "nome": "Controle da Administração Pública",
+   "texto": "Controle da Administração Pública: conceito, tipos e formas de controle; controle interno (artigos 89 e 90 da Constituição do Estado da Bahia); o controle externo: Poder Judiciário, Poder Legislativo e da Administração Pública e o Tribunal de Contas do Estado (artigos 91 a 95 da Constituição Estadual e Lei Complementar estadual nº 005, de 04 de dezembro de 1991).",
+   "subitens": []
+  },
+  {
+   "codigo": "3.20",
+   "disciplina": "3",
+   "ordem": 20,
+   "nome": "Domínio público",
+   "texto": "Domínio público: conceito e classificação dos bens públicos; administração, utilização pela Administração pública e por terceiros, alienação dos bens públicos; imprescritibilidade, impenhorabilidade e não oneração dos bens públicos; aquisição de bens pela Administração; terras públicas; patrimônio histórico; proteção ambiental.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.1",
+   "disciplina": "4",
+   "ordem": 1,
+   "nome": "Poder e dominação",
+   "texto": "Poder e dominação.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.2",
+   "disciplina": "4",
+   "ordem": 2,
+   "nome": "Governo e sistemas de governo",
+   "texto": "Governo e sistemas de governo.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.3",
+   "disciplina": "4",
+   "ordem": 3,
+   "nome": "Estado",
+   "texto": "Estado: conceito e evolução do Estado Moderno. O aparelho de estado nas democracias liberais.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.4",
+   "disciplina": "4",
+   "ordem": 4,
+   "nome": "A emergência da questão social como campo de intervenção do Estado",
+   "texto": "A emergência da questão social como campo de intervenção do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.5",
+   "disciplina": "4",
+   "ordem": 5,
+   "nome": "Weber e a burocracia",
+   "texto": "Weber e a burocracia.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.6",
+   "disciplina": "4",
+   "ordem": 6,
+   "nome": "O paradigma burocrático e o paradigma gerencial na gestão pública",
+   "texto": "O paradigma burocrático e o paradigma gerencial na gestão pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.7",
+   "disciplina": "4",
+   "ordem": 7,
+   "nome": "Estado de bem-estar social",
+   "texto": "Estado de bem-estar social: evolução e crise.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.8",
+   "disciplina": "4",
+   "ordem": 8,
+   "nome": "Estado unitário e federalismo",
+   "texto": "Estado unitário e federalismo.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.9",
+   "disciplina": "4",
+   "ordem": 9,
+   "nome": "Relação entre esferas de governo e regime federativo",
+   "texto": "Relação entre esferas de governo e regime federativo.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.10",
+   "disciplina": "4",
+   "ordem": 10,
+   "nome": "Funcionamento do Estado",
+   "texto": "Funcionamento do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.11",
+   "disciplina": "4",
+   "ordem": 11,
+   "nome": "Reforma do Estado",
+   "texto": "Reforma do Estado.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.12",
+   "disciplina": "4",
+   "ordem": 12,
+   "nome": "Modelos de Parceria com Organizações da Sociedade Civil (Modelo Estadual de Gestão por…",
+   "texto": "Modelos de Parceria com Organizações da Sociedade Civil (Modelo Estadual de Gestão por Organizações Sociais, Lei estadual nº 15.176, de 25 de junho de 2026; e Marco Regulatório das Organizações da Sociedade Civil, Lei federal nº 13.019, de 31 de julho de 2014 e Decreto estadual nº 17.091, de 05 de outubro de 2016).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.13",
+   "disciplina": "4",
+   "ordem": 13,
+   "nome": "Municipalização",
+   "texto": "Municipalização.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.14",
+   "disciplina": "4",
+   "ordem": 14,
+   "nome": "Consórcios Públicos",
+   "texto": "Consórcios Públicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.15",
+   "disciplina": "4",
+   "ordem": 15,
+   "nome": "Terceirização",
+   "texto": "Terceirização.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.16",
+   "disciplina": "4",
+   "ordem": 16,
+   "nome": "Parceria Público-Privada",
+   "texto": "Parceria Público-Privada.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.1",
+   "disciplina": "5",
+   "ordem": 1,
+   "nome": "Princípios e valores éticos do serviço público, direitos e deveres à luz do artigo 37…",
+   "texto": "Princípios e valores éticos do serviço público, direitos e deveres à luz do artigo 37 da Constituição Federal de 1988.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.2",
+   "disciplina": "5",
+   "ordem": 2,
+   "nome": "Gestão de riscos e medidas mitigatórias na Administração Pública",
+   "texto": "Gestão de riscos e medidas mitigatórias na Administração Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.3",
+   "disciplina": "5",
+   "ordem": 3,
+   "nome": "Improbidade Administrativa (Lei federal nº 8.429, de 2 de junho de 1992)",
+   "texto": "Improbidade Administrativa (Lei federal nº 8.429, de 2 de junho de 1992). Lei Anticorrupção (Lei federal nº 12.846, de 1º de agosto de 2013).",
+   "subitens": []
+  },
+  {
+   "codigo": "5.4",
+   "disciplina": "5",
+   "ordem": 4,
+   "nome": "Accountability, transparência e qualidade na gestão pública",
+   "texto": "Accountability, transparência e qualidade na gestão pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.5",
+   "disciplina": "5",
+   "ordem": 5,
+   "nome": "Acesso à informação",
+   "texto": "Acesso à informação. Lei federal nº 12.527, de 18 de novembro de 2011. Lei estadual nº 12.618, de 28 de dezembro de 2012. Decreto estadual nº 24.375, de 02 de março de 2026.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.6",
+   "disciplina": "5",
+   "ordem": 6,
+   "nome": "Programa Bahia de Integridade Pública - PBIP (Portaria SEFAZ nº 136, de 30 de agosto de…",
+   "texto": "Programa Bahia de Integridade Pública - PBIP (Portaria SEFAZ nº 136, de 30 de agosto de 2024 e Orientação Técnica AGE nº 02/2024).",
+   "subitens": []
+  },
+  {
+   "codigo": "5.7",
+   "disciplina": "5",
+   "ordem": 7,
+   "nome": "Formas de apuração de irregularidade no serviço público e parâmetros para aplicação de…",
+   "texto": "Formas de apuração de irregularidade no serviço público e parâmetros para aplicação de penalidades. Decreto estadual nº 24.441, de 24 de março de 2026.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.1",
+   "disciplina": "6",
+   "ordem": 1,
+   "nome": "Estado de direito e a Constituição Federal de 1988",
+   "texto": "Estado de direito e a Constituição Federal de 1988: consolidação da democracia, representação política e participação cidadã.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.2",
+   "disciplina": "6",
+   "ordem": 2,
+   "nome": "Presidencialismo como sistema de governo",
+   "texto": "Presidencialismo como sistema de governo: noções gerais, capacidades governativas e especificidades do caso brasileiro.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.3",
+   "disciplina": "6",
+   "ordem": 3,
+   "nome": "Efetivação e reparação de Direitos Humanos",
+   "texto": "Efetivação e reparação de Direitos Humanos.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.4",
+   "disciplina": "6",
+   "ordem": 4,
+   "nome": "Combate às discriminações, desigualdades e injustiças",
+   "texto": "Combate às discriminações, desigualdades e injustiças: de renda, regional, racial, etária e de gênero.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.5",
+   "disciplina": "6",
+   "ordem": 5,
+   "nome": "Desenvolvimento sustentável, meio ambiente e mudança climática",
+   "texto": "Desenvolvimento sustentável, meio ambiente e mudança climática.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.6",
+   "disciplina": "6",
+   "ordem": 6,
+   "nome": "Diversidade de sexo, gênero e sexualidade; diversidade étnico-racial; diversidade cultural",
+   "texto": "Diversidade de sexo, gênero e sexualidade; diversidade étnico-racial; diversidade cultural.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.7",
+   "disciplina": "6",
+   "ordem": 7,
+   "nome": "Desafios sociopolíticos da inclusão de grupos vulnerabilizados",
+   "texto": "Desafios sociopolíticos da inclusão de grupos vulnerabilizados: crianças e adolescentes; idosos; LGBTQIA+; pessoas com deficiência; pessoas em situação de rua, povos indígenas, comunidades quilombolas e demais minorias sociais.",
+   "subitens": []
+  },
+  {
+   "codigo": "6.8",
+   "disciplina": "6",
+   "ordem": 8,
+   "nome": "Constituição do Estado da Bahia (Cap. XXIII “Do Negro”)",
+   "texto": "Constituição do Estado da Bahia (Cap. XXIII “Do Negro”).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.9",
+   "disciplina": "6",
+   "ordem": 9,
+   "nome": "Lei federal nº 12.288, de 20 de julho de 2010 (Estatuto da Igualdade Racial)",
+   "texto": "Lei federal nº 12.288, de 20 de julho de 2010 (Estatuto da Igualdade Racial).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.10",
+   "disciplina": "6",
+   "ordem": 10,
+   "nome": "Lei federal nº 7.716, de 5 de janeiro de 1989 (Define os crimes resultantes de…",
+   "texto": "Lei federal nº 7.716, de 5 de janeiro de 1989 (Define os crimes resultantes de preconceito de raça ou de cor).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.11",
+   "disciplina": "6",
+   "ordem": 11,
+   "nome": "Decreto federal nº 65.810, de 08 de dezembro de 1969 (Convenção internacional sobre a…",
+   "texto": "Decreto federal nº 65.810, de 08 de dezembro de 1969 (Convenção internacional sobre a eliminação de todas as formas de discriminação racial).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.12",
+   "disciplina": "6",
+   "ordem": 12,
+   "nome": "Decreto federal nº 4.377, de 13 de setembro de 2002 (Convenção sobre a eliminação de…",
+   "texto": "Decreto federal nº 4.377, de 13 de setembro de 2002 (Convenção sobre a eliminação de todas as formas de discriminação contra a mulher).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.13",
+   "disciplina": "6",
+   "ordem": 13,
+   "nome": "Lei federal nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha)",
+   "texto": "Lei federal nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.14",
+   "disciplina": "6",
+   "ordem": 14,
+   "nome": "Lei estadual nº 13.182, de 6 de junho de 2014 (Estatuto da Igualdade Racial e de…",
+   "texto": "Lei estadual nº 13.182, de 6 de junho de 2014 (Estatuto da Igualdade Racial e de Combate à Intolerância Religiosa do Estado da Bahia).",
+   "subitens": []
+  },
+  {
+   "codigo": "6.15",
+   "disciplina": "6",
+   "ordem": 15,
+   "nome": "Decreto federal nº 1.973, de 1º de agosto de 1996 (Convenção Interamericana para…",
+   "texto": "Decreto federal nº 1.973, de 1º de agosto de 1996 (Convenção Interamericana para Prevenir, Punir e Erradicar a Violência contra a Mulher).",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.1",
+   "disciplina": "7",
+   "ordem": 1,
+   "nome": "Macroeconomia › Contas Nacionais, agregados macroeconômicos, produto, renda e despesa, diferentes…",
+   "texto": "Contas Nacionais, agregados macroeconômicos, produto, renda e despesa, diferentes conceitos de produto, consumo, investimento, poupança.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.2",
+   "disciplina": "7",
+   "ordem": 2,
+   "nome": "Macroeconomia › Exportações e importações, balanço de pagamentos e taxas de câmbio",
+   "texto": "Exportações e importações, balanço de pagamentos e taxas de câmbio.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.3",
+   "disciplina": "7",
+   "ordem": 3,
+   "nome": "Macroeconomia › Inflação, índices de preços",
+   "texto": "Inflação, índices de preços.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.4",
+   "disciplina": "7",
+   "ordem": 4,
+   "nome": "Macroeconomia › Política monetária e taxas de juros",
+   "texto": "Política monetária e taxas de juros.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.5",
+   "disciplina": "7",
+   "ordem": 5,
+   "nome": "Macroeconomia › Política cambial",
+   "texto": "Política cambial.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.6",
+   "disciplina": "7",
+   "ordem": 6,
+   "nome": "Macroeconomia › Ciclos econômicos, estabilização econômica",
+   "texto": "Ciclos econômicos, estabilização econômica.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.1.7",
+   "disciplina": "7",
+   "ordem": 7,
+   "nome": "Macroeconomia › Globalização, Multilateralismo e o papel dos organismos internacionais na governança…",
+   "texto": "Globalização, Multilateralismo e o papel dos organismos internacionais na governança global.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.1",
+   "disciplina": "7",
+   "ordem": 8,
+   "nome": "Economia brasileira › Hiperinflação e o endividamento do estado nos anos 1980",
+   "texto": "Hiperinflação e o endividamento do estado nos anos 1980.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.2",
+   "disciplina": "7",
+   "ordem": 9,
+   "nome": "Economia brasileira › Transição do modelo intervencionista para o neoliberalismo nos anos 1990",
+   "texto": "Transição do modelo intervencionista para o neoliberalismo nos anos 1990.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.3",
+   "disciplina": "7",
+   "ordem": 10,
+   "nome": "Economia brasileira › O Plano Real e a reorganização do Estado brasileiro",
+   "texto": "O Plano Real e a reorganização do Estado brasileiro: o acompanhamento sistemático das políticas fiscal, monetária e cambial (Tripé macroeconômico).",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.4",
+   "disciplina": "7",
+   "ordem": 11,
+   "nome": "Economia brasileira › Planos nacionais de desenvolvimento versus planos de estabilização macroeconômica",
+   "texto": "Planos nacionais de desenvolvimento versus planos de estabilização macroeconômica.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.5",
+   "disciplina": "7",
+   "ordem": 12,
+   "nome": "Economia brasileira › Política fiscal",
+   "texto": "Política fiscal: tributos e gastos do governo.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.1.6",
+   "disciplina": "7",
+   "ordem": 13,
+   "nome": "Economia brasileira › Déficit orçamentário e dívida pública, teto de gastos",
+   "texto": "Déficit orçamentário e dívida pública, teto de gastos.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.1",
+   "disciplina": "7",
+   "ordem": 14,
+   "nome": "Economia Baiana › Ciclos econômicos da economia baiana nos séculos XX e XXI",
+   "texto": "Ciclos econômicos da economia baiana nos séculos XX e XXI: ascensão e queda do cacau; início da industrialização com a Petrobras, os distritos industriais do interior e o Polo Petroquímico de Camaçari.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.2",
+   "disciplina": "7",
+   "ordem": 15,
+   "nome": "Economia Baiana › O turismo como vetor de desenvolvimento regional",
+   "texto": "O turismo como vetor de desenvolvimento regional.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.3",
+   "disciplina": "7",
+   "ordem": 16,
+   "nome": "Economia Baiana › A economia criativa e o carnaval",
+   "texto": "A economia criativa e o carnaval.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.4",
+   "disciplina": "7",
+   "ordem": 17,
+   "nome": "Economia Baiana › As políticas de desenvolvimento industrial por indução fiscal",
+   "texto": "As políticas de desenvolvimento industrial por indução fiscal.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.5",
+   "disciplina": "7",
+   "ordem": 18,
+   "nome": "Economia Baiana › Problemas socioeconômicos e regionais",
+   "texto": "Problemas socioeconômicos e regionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "7.2.2.6",
+   "disciplina": "7",
+   "ordem": 19,
+   "nome": "Economia Baiana › Vetores para o desenvolvimento",
+   "texto": "Vetores para o desenvolvimento: a mineração, as energias limpas, as cadeias do agronegócio e da agricultura familiar e a reestruturação da indústria baiana.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.1",
+   "disciplina": "8",
+   "ordem": 1,
+   "nome": "Tipos de estrutura organizacional",
+   "texto": "Tipos de estrutura organizacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.2",
+   "disciplina": "8",
+   "ordem": 2,
+   "nome": "Critérios de departamentalização",
+   "texto": "Critérios de departamentalização.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.3",
+   "disciplina": "8",
+   "ordem": 3,
+   "nome": "A Organização como um sistema social",
+   "texto": "A Organização como um sistema social.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.4",
+   "disciplina": "8",
+   "ordem": 4,
+   "nome": "Atividades do gestor",
+   "texto": "Atividades do gestor: planejamento, coordenação, direção, comunicação e controle.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.5",
+   "disciplina": "8",
+   "ordem": 5,
+   "nome": "Processo decisório",
+   "texto": "Processo decisório. Tipos de decisão. Gestão de conflitos.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.6",
+   "disciplina": "8",
+   "ordem": 6,
+   "nome": "Processo de mudança organizacional",
+   "texto": "Processo de mudança organizacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.7",
+   "disciplina": "8",
+   "ordem": 7,
+   "nome": "Descentralização",
+   "texto": "Descentralização.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.8",
+   "disciplina": "8",
+   "ordem": 8,
+   "nome": "Delegação",
+   "texto": "Delegação.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.9",
+   "disciplina": "8",
+   "ordem": 9,
+   "nome": "Eficiência, eficácia e efetividade",
+   "texto": "Eficiência, eficácia e efetividade. Gestão da Qualidade. Excelência na Administração Pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.10",
+   "disciplina": "8",
+   "ordem": 10,
+   "nome": "Ênfase no cidadão",
+   "texto": "Ênfase no cidadão. A Teoria da Nova Gestão Pública versus a Teoria do Novo Serviço Público.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.11",
+   "disciplina": "8",
+   "ordem": 11,
+   "nome": "Impacto do ambiente nas organizações",
+   "texto": "Impacto do ambiente nas organizações: visão sistêmica.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.12",
+   "disciplina": "8",
+   "ordem": 12,
+   "nome": "Gestão de documentos",
+   "texto": "Gestão de documentos.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.1",
+   "disciplina": "8",
+   "ordem": 13,
+   "nome": "Gestão de Pessoas › Evolução e funções da gestão de pessoas",
+   "texto": "Evolução e funções da gestão de pessoas.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.2",
+   "disciplina": "8",
+   "ordem": 14,
+   "nome": "Gestão de Pessoas › Recrutamento e seleção",
+   "texto": "Recrutamento e seleção.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.3",
+   "disciplina": "8",
+   "ordem": 15,
+   "nome": "Gestão de Pessoas › Avaliação de desempenho e gestão do desempenho",
+   "texto": "Avaliação de desempenho e gestão do desempenho.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.4",
+   "disciplina": "8",
+   "ordem": 16,
+   "nome": "Gestão de Pessoas › Valorização, sistemas de recompensas e responsabilização",
+   "texto": "Valorização, sistemas de recompensas e responsabilização.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.5",
+   "disciplina": "8",
+   "ordem": 17,
+   "nome": "Gestão de Pessoas › Indicadores de gestão de pessoas",
+   "texto": "Indicadores de gestão de pessoas.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.6",
+   "disciplina": "8",
+   "ordem": 18,
+   "nome": "Gestão de Pessoas › Gestão por competências",
+   "texto": "Gestão por competências.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.7",
+   "disciplina": "8",
+   "ordem": 19,
+   "nome": "Gestão de Pessoas › Gestão de redes organizacionais",
+   "texto": "Gestão de redes organizacionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.8",
+   "disciplina": "8",
+   "ordem": 20,
+   "nome": "Gestão de Pessoas › Desenvolvimento gerencial",
+   "texto": "Desenvolvimento gerencial.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.9",
+   "disciplina": "8",
+   "ordem": 21,
+   "nome": "Gestão de Pessoas › Clima organizacional",
+   "texto": "Clima organizacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.10",
+   "disciplina": "8",
+   "ordem": 22,
+   "nome": "Gestão de Pessoas › Comportamento organizacional e cultura organizacional",
+   "texto": "Comportamento organizacional e cultura organizacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.11",
+   "disciplina": "8",
+   "ordem": 23,
+   "nome": "Gestão de Pessoas › Grupos e equipes de trabalho",
+   "texto": "Grupos e equipes de trabalho.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.12",
+   "disciplina": "8",
+   "ordem": 24,
+   "nome": "Gestão de Pessoas › Qualidade de vida no trabalho",
+   "texto": "Qualidade de vida no trabalho.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.13",
+   "disciplina": "8",
+   "ordem": 25,
+   "nome": "Gestão de Pessoas › Gestão da mudança",
+   "texto": "Gestão da mudança: mudanças sociais, científicas, culturais e organizacionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.14",
+   "disciplina": "8",
+   "ordem": 26,
+   "nome": "Gestão de Pessoas › Aprendizagem individual e aprendizagem organizacional",
+   "texto": "Aprendizagem individual e aprendizagem organizacional.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.15",
+   "disciplina": "8",
+   "ordem": 27,
+   "nome": "Gestão de Pessoas › Educação a distância",
+   "texto": "Educação a distância.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.16",
+   "disciplina": "8",
+   "ordem": 28,
+   "nome": "Gestão de Pessoas › Gestão do conhecimento",
+   "texto": "Gestão do conhecimento.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.17",
+   "disciplina": "8",
+   "ordem": 29,
+   "nome": "Gestão de Pessoas › Liderança; Estilos de liderança e situações de trabalho",
+   "texto": "Liderança; Estilos de liderança e situações de trabalho.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.18",
+   "disciplina": "8",
+   "ordem": 30,
+   "nome": "Gestão de Pessoas › Teorias da motivação",
+   "texto": "Teorias da motivação.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.19",
+   "disciplina": "8",
+   "ordem": 31,
+   "nome": "Gestão de Pessoas › Negociação e gestão de conflitos",
+   "texto": "Negociação e gestão de conflitos.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.20",
+   "disciplina": "8",
+   "ordem": 32,
+   "nome": "Gestão de Pessoas › Legislação de pessoal no serviço público (Estatuto dos Servidores Públicos do Estado da…",
+   "texto": "Legislação de pessoal no serviço público (Estatuto dos Servidores Públicos do Estado da Bahia).",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.21",
+   "disciplina": "8",
+   "ordem": 33,
+   "nome": "Gestão de Pessoas › Tendências do futuro do serviço público",
+   "texto": "Tendências do futuro do serviço público.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.22",
+   "disciplina": "8",
+   "ordem": 34,
+   "nome": "Gestão de Pessoas › Política Nacional de Desenvolvimento de Pessoas",
+   "texto": "Política Nacional de Desenvolvimento de Pessoas.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.13.23",
+   "disciplina": "8",
+   "ordem": 35,
+   "nome": "Gestão de Pessoas › Impacto da Inteligência Artificial nos processos de trabalho",
+   "texto": "Impacto da Inteligência Artificial nos processos de trabalho.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.1",
+   "disciplina": "8",
+   "ordem": 36,
+   "nome": "Gestão de Logística e Patrimônio › Conceituação de Material e Patrimônio",
+   "texto": "Conceituação de Material e Patrimônio.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.2",
+   "disciplina": "8",
+   "ordem": 37,
+   "nome": "Gestão de Logística e Patrimônio › O patrimônio das empresas e órgãos públicos",
+   "texto": "O patrimônio das empresas e órgãos públicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.3",
+   "disciplina": "8",
+   "ordem": 38,
+   "nome": "Gestão de Logística e Patrimônio › O patrimônio imobiliário",
+   "texto": "O patrimônio imobiliário.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.4",
+   "disciplina": "8",
+   "ordem": 39,
+   "nome": "Gestão de Logística e Patrimônio › O patrimônio mobiliário",
+   "texto": "O patrimônio mobiliário.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.5",
+   "disciplina": "8",
+   "ordem": 40,
+   "nome": "Gestão de Logística e Patrimônio › Organização e controle logístico",
+   "texto": "Organização e controle logístico.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.6",
+   "disciplina": "8",
+   "ordem": 41,
+   "nome": "Gestão de Logística e Patrimônio › Gestão de cadeia de suprimentos",
+   "texto": "Gestão de cadeia de suprimentos.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.7",
+   "disciplina": "8",
+   "ordem": 42,
+   "nome": "Gestão de Logística e Patrimônio › Logística reversa",
+   "texto": "Logística reversa.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.8",
+   "disciplina": "8",
+   "ordem": 43,
+   "nome": "Gestão de Logística e Patrimônio › Serviços de apoio e infraestrutura (protocolo, movimentação de arquivos, sistemas de…",
+   "texto": "Serviços de apoio e infraestrutura (protocolo, movimentação de arquivos, sistemas de informação, manutenção de equipamentos e manutenção de instalações físicas).",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.9",
+   "disciplina": "8",
+   "ordem": 44,
+   "nome": "Gestão de Logística e Patrimônio › Logística",
+   "texto": "Logística.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.14.10",
+   "disciplina": "8",
+   "ordem": 45,
+   "nome": "Gestão de Logística e Patrimônio › Sustentabilidade das compras públicas",
+   "texto": "Sustentabilidade das compras públicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.15.1",
+   "disciplina": "8",
+   "ordem": 46,
+   "nome": "Gestão de Serviços Públicos › Inovação na gestão pública",
+   "texto": "Inovação na gestão pública.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.15.2",
+   "disciplina": "8",
+   "ordem": 47,
+   "nome": "Gestão de Serviços Públicos › Transformação digital no serviço público",
+   "texto": "Transformação digital no serviço público.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.15.3",
+   "disciplina": "8",
+   "ordem": 48,
+   "nome": "Gestão de Serviços Públicos › Lei Geral de Proteção de Dados Pessoais – LGPD (Lei federal nº 13.709, de 14 de agosto…",
+   "texto": "Lei Geral de Proteção de Dados Pessoais – LGPD (Lei federal nº 13.709, de 14 de agosto de 2018): fundamentos e campo de aplicação, princípios e direitos do titular, responsabilidades dos agentes, aspectos internacionais, segurança e a Autoridade Nacional de Proteção de Dados.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.15.4",
+   "disciplina": "8",
+   "ordem": 49,
+   "nome": "Gestão de Serviços Públicos › A ética na produção de conteúdo com inteligência artificial generativa",
+   "texto": "A ética na produção de conteúdo com inteligência artificial generativa.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.16.1",
+   "disciplina": "8",
+   "ordem": 50,
+   "nome": "Planejamento e gestão estratégica organizacional",
+   "texto": "Planejamento e gestão estratégica organizacional: planejamento estratégico, tático e operacional. Conceitos, princípios, etapas, níveis, métodos e ferramentas: Balanced Scorecard (BSC); Matriz SWOT, estabelecimento de objetivos e metas organizacionais; métodos de desdobramento de objetivos e metas e elaboração de planos de ação e mapas estratégicos; implementação de estratégias; análise de cenários; metodologias para medição de desempenho; indicadores de desempenho: conceito, formulação e análise; detalhamento da ferramenta de avaliação de desempenho: OKR.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.16.2",
+   "disciplina": "8",
+   "ordem": 51,
+   "nome": "Gestão de projetos",
+   "texto": "Gestão de projetos: conceitos básicos; processos do PMBOK; gerenciamento da integração, do escopo, do tempo, de custos, da qualidade, de recursos humanos, de comunicações, de riscos, de aquisições, de partes interessadas; metodologias ágeis.",
+   "subitens": []
+  },
+  {
+   "codigo": "8.16.3",
+   "disciplina": "8",
+   "ordem": 52,
+   "nome": "Gestão de processos",
+   "texto": "Gestão de processos: conceitos da abordagem por processos; técnicas de mapeamento, análise e melhoria de processos; BPM; desenho de serviços públicos. Portais corporativos e colaborativos. Web services. BI - Business Intelligence: Conceitos de Data Warehouse, DataMart e Data Mining. Conceitos de Big Data.",
+   "subitens": []
+  },
+  {
+   "codigo": "9.1",
+   "disciplina": "9",
+   "ordem": 1,
+   "nome": "Retomada do Planejamento Estratégico de longo prazo",
+   "texto": "Retomada do Planejamento Estratégico de longo prazo.",
+   "subitens": []
+  },
+  {
+   "codigo": "9.2",
+   "disciplina": "9",
+   "ordem": 2,
+   "nome": "Instrumentos do Planejamento do Ciclo Quadrienal",
+   "texto": "Instrumentos do Planejamento do Ciclo Quadrienal: Plano Plurianual (PPA), Lei de Diretrizes Orçamentárias (LDO) e Lei Orçamentária Anual (LOA).",
+   "subitens": []
+  },
+  {
+   "codigo": "9.3",
+   "disciplina": "9",
+   "ordem": 3,
+   "nome": "Política de Desenvolvimento Territorial (Lei estadual nº 13.214, de 29 de dezembro de…",
+   "texto": "Política de Desenvolvimento Territorial (Lei estadual nº 13.214, de 29 de dezembro de 2014).",
+   "subitens": []
+  },
+  {
+   "codigo": "9.4",
+   "disciplina": "9",
+   "ordem": 4,
+   "nome": "Modelo de Governança do PPA 2024-2027",
+   "texto": "Modelo de Governança do PPA 2024-2027. Decreto estadual nº 22.770, de 17 de abril de 2024.",
+   "subitens": []
+  },
+  {
+   "codigo": "10.1",
+   "disciplina": "10",
+   "ordem": 1,
+   "nome": "As diferentes conceituações de políticas públicas",
+   "texto": "As diferentes conceituações de políticas públicas.",
+   "subitens": []
+  },
+  {
+   "codigo": "10.2",
+   "disciplina": "10",
+   "ordem": 2,
+   "nome": "O processo de elaboração de políticas",
+   "texto": "O processo de elaboração de políticas.",
+   "subitens": [
+    {
+     "codigo": "10.2.1",
+     "texto": "O papel do Estado."
+    },
+    {
+     "codigo": "10.2.2",
+     "texto": "A burocracia e o Estado."
+    },
+    {
+     "codigo": "10.2.3",
+     "texto": "Poder, racionalidade e tomada de decisões."
+    },
+    {
+     "codigo": "10.2.4",
+     "texto": "O papel da burocracia e a discricionariedade no processo de formulação e implementação de políticas públicas."
+    }
+   ]
+  },
+  {
+   "codigo": "10.3",
+   "disciplina": "10",
+   "ordem": 3,
+   "nome": "Teorias e modelos de análise contemporâneos de políticas públicas",
+   "texto": "Teorias e modelos de análise contemporâneos de políticas públicas: escolha racional institucional; teoria de redes de políticas públicas; teoria dos múltiplos fluxos; teoria do equilíbrio pontuado; teoria de coalizões de defesa.",
+   "subitens": []
+  },
+  {
+   "codigo": "10.4",
+   "disciplina": "10",
+   "ordem": 4,
+   "nome": "Implementação de políticas públicas",
+   "texto": "Implementação de políticas públicas: problemas, dilemas e desafios.",
+   "subitens": [
+    {
+     "codigo": "10.4.1",
+     "texto": "Arranjos institucionais para implementação de políticas públicas."
+    }
+   ]
+  },
+  {
+   "codigo": "10.5",
+   "disciplina": "10",
+   "ordem": 5,
+   "nome": "A diversidade e a inclusão nas políticas públicas",
+   "texto": "A diversidade e a inclusão nas políticas públicas.",
+   "subitens": [
+    {
+     "codigo": "10.5.1",
+     "texto": "Ações afirmativas. Intersetorialidade. Transversalidade. Interseccionalidade."
+    }
+   ]
+  },
+  {
+   "codigo": "10.6",
+   "disciplina": "10",
+   "ordem": 6,
+   "nome": "Participação e controle social nos processos de governança estatal",
+   "texto": "Participação e controle social nos processos de governança estatal: conselhos, conferências, escutas, audiências públicas e outros fóruns.",
+   "subitens": []
+  },
+  {
+   "codigo": "10.7",
+   "disciplina": "10",
+   "ordem": 7,
+   "nome": "Processos participativos de gestão pública",
+   "texto": "Processos participativos de gestão pública: conselhos de gestão, orçamento participativo.",
+   "subitens": [
+    {
+     "codigo": "10.7.1",
+     "texto": "Articulação versus a fragmentação de ações governamentais."
+    },
+    {
+     "codigo": "10.7.2",
+     "texto": "Dimensões da coordenação: intragovernamental, intergovernamental e governo-sociedade."
+    }
+   ]
+  },
+  {
+   "codigo": "10.8",
+   "disciplina": "10",
+   "ordem": 8,
+   "nome": "Avaliação de políticas públicas",
+   "texto": "Avaliação de políticas públicas.",
+   "subitens": [
+    {
+     "codigo": "10.8.1",
+     "texto": "Principais componentes do processo de avaliação."
+    },
+    {
+     "codigo": "10.8.2",
+     "texto": "Tipologia de avaliação."
+    },
+    {
+     "codigo": "10.8.3",
+     "texto": "Pesquisa avaliativa."
+    },
+    {
+     "codigo": "10.8.4",
+     "texto": "Estatística aplicada à avaliação de políticas públicas."
+    },
+    {
+     "codigo": "10.8.4.1",
+     "texto": "Noções de Amostragem: amostragem probabilística e não probabilística."
+    },
+    {
+     "codigo": "10.8.4.2",
+     "texto": "Noções de Inferência Estatística: população e amostra, seleção de amostra, estatística e parâmetro, distribuições amostrais."
+    },
+    {
+     "codigo": "10.8.4.3",
+     "texto": "Estatísticas de localização: média, mediana, moda."
+    }
+   ]
+  },
+  {
+   "codigo": "11.1",
+   "disciplina": "11",
+   "ordem": 1,
+   "nome": "Orçamento Público",
+   "texto": "Orçamento Público: conceitos, princípios orçamentários e características do orçamento tradicional, do orçamento de base zero, do orçamento de desempenho e do orçamento-programa.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.2",
+   "disciplina": "11",
+   "ordem": 2,
+   "nome": "Política fiscal e equilíbrio orçamentário",
+   "texto": "Política fiscal e equilíbrio orçamentário.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.3",
+   "disciplina": "11",
+   "ordem": 3,
+   "nome": "Conceito de déficit público",
+   "texto": "Conceito de déficit público: a dívida pública no Brasil (causas, consequências e evolução recente).",
+   "subitens": []
+  },
+  {
+   "codigo": "11.4",
+   "disciplina": "11",
+   "ordem": 4,
+   "nome": "Pacto Federativo e as políticas públicas",
+   "texto": "Pacto Federativo e as políticas públicas. Federalismo fiscal: políticas e critérios de distribuição de receitas e encargos entre as esferas do governo.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.5",
+   "disciplina": "11",
+   "ordem": 5,
+   "nome": "Classificação e execução da receita e da despesa orçamentária brasileira",
+   "texto": "Classificação e execução da receita e da despesa orçamentária brasileira. Estágios da Receita e da Despesa Orçamentária.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.6",
+   "disciplina": "11",
+   "ordem": 6,
+   "nome": "Estrutura programática adotada no setor público brasileiro",
+   "texto": "Estrutura programática adotada no setor público brasileiro. Ciclo Orçamentário. Créditos Adicionais. Programação Orçamentária e Financeira. Descentralização de Créditos Orçamentários e Recursos Financeiros. Elaboração da Programação Financeira. Contingenciamento. Limite de Empenho e de Movimentação Financeira.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.7",
+   "disciplina": "11",
+   "ordem": 7,
+   "nome": "Lei de Responsabilidade Fiscal (Lei Complementar federal nº 101, de 4 de maio de 2000)",
+   "texto": "Lei de Responsabilidade Fiscal (Lei Complementar federal nº 101, de 4 de maio de 2000): princípios, objetivos e efeitos no planejamento e no processo orçamentário, regra de ouro. Geração da despesa e despesa obrigatória de caráter continuado. Vedações. Instrumentos de transparência. Limites constitucionais e legais: educação, saúde, pessoal, dívida e operações de crédito, garantias. Transferências voluntárias. Lei Complementar federal nº 131, de 27 de maio de 2009, e a transparência na gestão pública. Vinculações de receitas e transferências intergovernamentais: principais transferências intergovernamentais, transferências legais, transferências voluntárias e Desvinculação de Recursos da União (DRU) e dos Estados (DRE).",
+   "subitens": []
+  },
+  {
+   "codigo": "11.8",
+   "disciplina": "11",
+   "ordem": 8,
+   "nome": "Emendas parlamentares ao Orçamento",
+   "texto": "Emendas parlamentares ao Orçamento.",
+   "subitens": []
+  },
+  {
+   "codigo": "11.9",
+   "disciplina": "11",
+   "ordem": 9,
+   "nome": "Previdência, precatórios",
+   "texto": "Previdência, precatórios.",
+   "subitens": []
+  }
+ ]
+}
