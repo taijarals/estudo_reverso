@@ -7,3 +7,6 @@ painel = components.declare_component("painel", path=str(Path(__file__).parent.p
 
 # Tela de login (Supabase Auth no navegador)
 login = components.declare_component("login", path=str(Path(__file__).parent.parent / "login"))
+
+# Resolver e Revisar, no mesmo estilo do painel
+questoes = components.declare_component("questoes", path=str(Path(__file__).parent.parent / "questoes"))

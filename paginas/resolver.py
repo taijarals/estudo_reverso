@@ -1,102 +1,69 @@
-"""Resolver: uma questão por vez, certo / errado / em branco. O gabarito só aparece na revisão."""
-import html
-import time
-
+"""Resolver: uma questão por vez, certo / errado / em branco. O gabarito só aparece na revisão.
+A tela é HTML (questoes/index.html), no estilo do painel; aqui só se buscam os dados e se gravam as ações."""
 import streamlit as st
 
 from lib import concurso_atual, db
+from lib.componente import questoes
 
 u = st.session_state["usuario"]
 uid = int(u["id"])
 c = concurso_atual.obter()
 cid = int(c["id"])
+chave = f"resolver_{c['slug']}"
+erro = None
 
-with st.container(key="pagina_resolver"):
-    if not db.usa_banco(cid):
-        st.html("<p class='er-kicker'>Resolver</p><h1 class='er-h2'>Este concurso ainda não usa o banco de questões</h1>")
-        st.write("As rodadas deste concurso continuam entrando pelo caminho de antes.")
-        st.stop()
+# ---------- ação vinda da tela (cada uma tem um seq único) ----------
+acao = st.session_state.get(chave)
+if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
+    st.session_state[f"{chave}_seq"] = acao.get("seq")
+    try:
+        if acao["acao"] == "comecar":
+            db.criar_rodada(uid, cid, int(acao["n"]))
+        elif acao["acao"] == "respostas":
+            rid = int(acao["rodada"])
+            ja = db.itens_rodada(rid)
+            ja = set(ja.loc[ja["resposta"].notna(), "questao_id"].astype(int))
+            faltam = None
+            for r in acao.get("respostas", []):
+                if int(r["qid"]) not in ja:
+                    faltam = db.responder(uid, rid, int(r["qid"]), r["resp"], r.get("tempo"))
+            if faltam == 0:
+                st.session_state["rodada_terminada"] = rid
+        elif acao["acao"] == "nova":
+            st.session_state.pop("rodada_terminada", None)
+        elif acao["acao"] == "ir":
+            st.switch_page("paginas/revisar.py" if acao.get("para") == "revisar" else "paginas/painel.py")
+    except Exception as e:
+        msg = str(e)
+        if "TRAVA_REVISAO" not in msg and "SEM_QUESTOES" not in msg:
+            erro = msg.splitlines()[0]
 
+# ---------- dados da tela ----------
+dados = {"modo": "resolver", "rotulo": c["rotulo"]}
+if not db.usa_banco(cid):
+    dados["tela"] = "sem_banco"
+else:
     sit = db.situacao(cid, uid)
     rod = sit["rodada"]
-
-    # ---------- resultado da rodada que acabou de terminar ----------
     terminada = st.session_state.get("rodada_terminada")
-    if terminada and not rod:
+    if rod:
+        itens = db.itens_rodada(int(rod["id"]))
+        dados.update(tela="rodada", rodada={"id": int(rod["id"]), "codigo": rod["codigo"]}, itens=[
+            {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
+             "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
+             "resposta": r.resposta if isinstance(r.resposta, str) else None}
+            for r in itens.itertuples()])
+    elif terminada:
         res = db.resultado_rodada(terminada)
         cont = res["resultado"].value_counts()
-        C, E, B = (int(cont.get(k, 0)) for k in ("Certo", "Errado", "Em branco"))
-        n = max(C + E + B, 1)
-        st.html(f"<p class='er-kicker'>{html.escape(c['rotulo'])} · rodada concluída</p>"
-                f"<h1 class='er-h2'>{C} certas, {E} erradas, {B} em branco</h1>"
-                f"<p class='er-lede'>Aproveitamento líquido de {(C - E) / n * 100:.0f}%. "
-                f"{'O gabarito e a explicação de cada erro estão na revisão.' if E + B else 'Nenhuma questão para revisar.'}</p>")
-        with st.container(horizontal=True, gap="medium", key="pos_rodada"):
-            if E + B:
-                st.page_link("paginas/revisar.py", label="Revisar agora →")
-            st.page_link("paginas/painel.py", label="Ver o painel")
-            st.button("Nova rodada", type="tertiary", on_click=lambda: st.session_state.pop("rodada_terminada", None))
-        st.stop()
+        cod = db.ler("select codigo from rodadas where id = %s", (terminada,))
+        dados.update(tela="resultado", codigo=cod.iloc[0]["codigo"] if not cod.empty else "Rodada",
+                     C=int(cont.get("Certo", 0)), E=int(cont.get("Errado", 0)), B=int(cont.get("Em branco", 0)),
+                     lista=[{"numero": int(r.numero), "codigo": r.codigo, "assunto": r.assunto, "resultado": r.resultado}
+                            for r in res.itertuples()])
+    else:
+        dados.update(tela="escolher", disponiveis=sit["disponiveis"], pendentes=sit["pendentes"], trava=sit["trava"])
 
-    # ---------- sem rodada em andamento: escolher o tamanho ----------
-    if not rod:
-        travado = sit["pendentes"] >= sit["trava"]
-        st.html(f"<p class='er-kicker'>{html.escape(c['rotulo'])} · resolver</p>"
-                f"<h1 class='er-h2'>Nova rodada</h1>"
-                f"<p class='er-lede'>{sit['disponiveis']} questões novas para você no banco · "
-                f"{sit['pendentes']} erradas ou em branco esperando revisão (limite {sit['trava']}).</p>")
-        if travado:
-            st.warning(f"Você tem {sit['pendentes']} questões para revisar. Para liberar questões novas, "
-                       f"revise até ficar abaixo de {sit['trava']}.")
-            if st.button("Ir para a revisão", type="primary", width="stretch"):
-                st.switch_page("paginas/revisar.py")
-            st.stop()
-        if sit["disponiveis"] == 0:
-            st.info("Não há questões novas no banco agora. Novas questões são cadastradas todos os dias.")
-            st.stop()
-        opcoes = [n for n in (10, 20, 50) if n <= sit["disponiveis"]] or [sit["disponiveis"]]
-        tamanho = st.segmented_control("Quantas questões?", opcoes, default=min(20, opcoes[-1]) if 20 in opcoes else opcoes[-1],
-                                       key="tamanho_rodada")
-        if st.button("Começar rodada", type="primary", width="stretch", disabled=not tamanho):
-            try:
-                db.criar_rodada(uid, cid, int(tamanho))
-            except Exception as e:
-                msg = str(e)
-                if "TRAVA_REVISAO" in msg:
-                    st.warning("Há revisão pendente demais. Revise antes de começar outra rodada.")
-                elif "SEM_QUESTOES" in msg:
-                    st.info("Não há questões novas no banco agora.")
-                else:
-                    st.error(f"Não consegui montar a rodada: {msg.splitlines()[0]}")
-                st.stop()
-            st.rerun()
-        st.stop()
-
-    # ---------- rodada em andamento: próxima questão sem resposta ----------
-    itens = db.itens_rodada(int(rod["id"]))
-    pendentes = itens[itens["resposta"].isna()]
-    if pendentes.empty:
-        st.session_state["rodada_terminada"] = int(rod["id"])
-        st.rerun()
-    q = pendentes.iloc[0]
-    total = len(itens)
-    feitas = total - len(pendentes)
-    chave_tempo = f"inicio_{q['questao_id']}"
-    st.session_state.setdefault(chave_tempo, time.time())
-
-    st.progress(feitas / total, text=f"{rod['codigo']} · questão {feitas + 1} de {total}")
-    st.html(f"<p class='er-kicker'>{html.escape(q['codigo'])} · {html.escape(q['disciplina'])} · "
-            f"{html.escape(q['assunto'])}</p>"
-            f"<p class='er-enunciado'>{html.escape(q['enunciado'])}</p>"
-            f"<p class='er-pergunta'>Certo, errado ou em branco?</p>")
-
-    def marcar(resp: str):
-        tempo = int(time.time() - st.session_state.pop(chave_tempo, time.time()))
-        faltam = db.responder(uid, int(rod["id"]), int(q["questao_id"]), resp, tempo)
-        if faltam == 0:
-            st.session_state["rodada_terminada"] = int(rod["id"])
-
-    with st.container(key="botoes_resposta", horizontal=True, gap="small"):
-        st.button("Certo", key="resp_C", on_click=marcar, args=("C",), width="stretch")
-        st.button("Errado", key="resp_E", on_click=marcar, args=("E",), width="stretch")
-        st.button("Em branco", key="resp_B", on_click=marcar, args=("B",), width="stretch")
+if erro:
+    st.error(f"Não consegui gravar: {erro}")
+questoes(dados=dados, key=chave, default=None)

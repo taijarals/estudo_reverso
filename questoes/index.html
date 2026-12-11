@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo Reverso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Mesmo sistema visual do painel: branco, preto, vermelho sinal para erro, um cinza; Archivo largo 800. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--soft:light-dark(#f3f3f3,#191919);--red:light-dark(#e4002b,#ff3b55);--gray:light-dark(#c9c9c9,#4a4a4a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:900px;margin:0 auto}
+.cont{padding-top:8px}
+.top{border-top:10px solid var(--ink)}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 8px}
+h1{font-variation-settings:"wdth" 112;font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-variation-settings:"wdth" 112;font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.lede{font-size:17px;max-width:66ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:2px solid var(--ink);margin-top:24px}
+.kpi{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-variation-settings:"wdth" 118;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.neg{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.seg-btn{display:inline-flex;border:2px solid var(--ink)}
+.seg-btn button{font:inherit;font-size:15px;background:var(--bg);color:var(--ink);border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg-btn button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,textarea{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 10px}
+textarea{width:100%;min-height:120px;padding:10px;resize:vertical}
+.cheio{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.cheio:disabled{opacity:.45;cursor:default}
+.ghost{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.warn{margin-top:18px;border-left:4px solid var(--red);padding:10px 14px;font-size:15px}
+.small{font-size:14px;color:var(--mute)}
+/* resolver */
+.prog{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+.prog s{display:block;width:14px;height:14px;background:var(--soft);border:1px solid var(--line);text-decoration:none}
+.prog s.f{background:var(--ink);border-color:var(--ink)}
+.prog s.a{background:var(--bg);border:2px solid var(--red)}
+.meta{font-size:14px;color:var(--mute);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.enun{font-size:clamp(18px,2.3vw,21px);line-height:1.6;margin:0;max-width:62ch}
+.resp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;border-top:2px solid var(--ink);padding-top:18px}
+.resp button{font:inherit;font-variation-settings:"wdth" 112;font-weight:800;font-size:20px;min-height:72px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.resp button small{font-weight:400;font-size:12px;color:var(--mute);font-variation-settings:normal}
+.resp button:hover{background:var(--ink);color:var(--bg)}.resp button:hover small{color:var(--bg)}
+.resp button.b{border-color:var(--gray)}
+.dica{font-size:13px;color:var(--mute);margin-top:10px}
+.lista{list-style:none;margin:8px 0 0;padding:0;border-top:2px solid var(--ink)}
+.lista li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lista .n{font-variation-settings:"wdth" 118;font-weight:800;color:var(--mute)}
+.r-Errado{color:var(--red);font-weight:700}.r-Em{color:var(--mute);font-weight:700}.r-Certo{font-weight:700}
+.pilha{display:flex;height:14px;margin-top:18px;background:var(--soft)}
+.pilha i{display:block;height:100%}.pilha .c{background:var(--ink)}.pilha .e{background:var(--red)}.pilha .b{background:var(--gray)}
+/* revisar */
+.qr{border-top:2px solid var(--ink);padding:16px 0 20px}
+.qr+.qr{margin-top:14px}
+.qr.feita{opacity:.6}
+.qr .enun{font-size:17px}
+.linha-res{margin:12px 0 0;font-size:15px}
+.linha-res b{font-weight:700}
+.pq{margin:12px 0 0;padding:12px 14px;background:var(--soft);font-size:15px;max-width:70ch}
+.pq b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.cc{margin:14px 0 0;font-size:15px;max-width:70ch}
+.cc>b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.cc dl{margin:0}.cc dt{font-weight:700;margin-top:6px}.cc dd{margin:0}
+.rod{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.marca{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.marca[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.marca[aria-pressed=true]::before{content:"✓ "}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1.5px solid currentColor;color:var(--mute)}
+.vazio{padding:28px 0;color:var(--mute);border-top:2px solid var(--ink)}
+dialog{border:0;padding:0;max-width:min(640px,94vw);width:100%;background:var(--bg);color:var(--ink);border-top:10px solid var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:22px clamp(16px,3vw,28px) 26px;max-height:82vh;overflow:auto}
+@media(max-width:560px){.resp small{display:none}.resp{grid-template-columns:1fr}.resp button{min-height:60px;flex-direction:row;gap:10px}.bar{display:grid;grid-template-columns:1fr}.seg-btn{display:flex}.seg-btn button{flex:1}.lista li{grid-template-columns:2.6em minmax(0,1fr)}.lista li .r{grid-column:2}}
+</style>
+</head>
+<body>
+<main id="app"><header class="band top"><p class="kicker">Estudo Reverso</p><h1>Carregando…</h1></header></main>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+<script src="ponte.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RESP = {C: 'Certo', E: 'Errado', B: 'Em branco'};
+const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+let A = null, ultimoTexto = '';
+
+// ---------------- Resolver ----------------
+// Respostas dadas nesta tela que o Streamlit ainda não confirmou. Sempre mandamos a lista inteira,
+// para nenhuma se perder se duas respostas saírem antes de o Streamlit terminar de gravar a primeira.
+const local = {}; let rodadaLocal = null, inicio = Date.now(), tamanho = null;
+
+function cabecalho(kicker, titulo, lede, extra) {
+  return `<header class="band top"><p class="kicker">${esc(kicker)}</p><h1>${esc(titulo)}</h1>` +
+         (lede ? `<p class="lede">${lede}</p>` : '') + (extra || '') + `</header>`;
+}
+const kpis = l => `<div class="kpis">${l.map(([v, t, neg]) => `<div class="kpi"><b class="${neg ? 'neg' : ''}">${v}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
+
+function resolver(a) {
+  const k = a.rotulo + ' · resolver';
+  if (a.tela === 'sem_banco') {
+    app.innerHTML = cabecalho(k, 'Este concurso ainda não usa o banco de questões',
+      'As rodadas deste concurso continuam entrando pelo caminho de antes. Os resultados aparecem no painel.');
+    return;
+  }
+  if (a.tela === 'resultado') return resultado(a);
+  if (a.tela === 'rodada') return questao(a);
+  // escolher o tamanho da rodada
+  const travado = a.pendentes >= a.trava, semQ = a.disponiveis === 0;
+  const opcoes = [10, 20, 50].filter(n => n <= a.disponiveis);
+  if (!opcoes.length && a.disponiveis) opcoes.push(a.disponiveis);
+  if (!opcoes.includes(tamanho)) tamanho = opcoes.includes(20) ? 20 : opcoes[opcoes.length - 1];
+  let corpo;
+  if (travado) {
+    corpo = `<div class="warn"><b>Revisão acumulada.</b> Você tem ${plural(a.pendentes, 'questão', 'questões')} erradas ou em branco sem revisar. Questões novas voltam a ser liberadas com menos de ${a.trava}.</div>
+      <div class="acoes"><button class="cheio" data-ir="revisar">Ir para a revisão</button></div>`;
+  } else if (semQ) {
+    corpo = `<div class="warn">Não há questões novas para você no banco agora. Novas questões são cadastradas todos os dias às 5h.</div>`;
+  } else {
+    corpo = `<h2>Quantas questões?</h2><p class="sub">As questões vêm do banco, misturando os grupos da prova. O gabarito só aparece na revisão.</p>
+      <div class="bar"><div class="seg-btn" role="group" aria-label="Tamanho da rodada">${opcoes.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === tamanho}">${n} questões</button>`).join('')}</div></div>
+      <div class="acoes"><button class="cheio" id="comecar">Começar rodada</button></div>`;
+  }
+  app.innerHTML = cabecalho(k, 'Nova rodada', 'Resolva sem consultar nada: o objetivo é descobrir o que você ainda não sabe.',
+      kpis([[a.disponiveis, 'questões novas para você'], [a.pendentes, 'esperando revisão', a.pendentes >= a.trava * .8], [a.trava, 'limite para liberar novas']])) +
+    `<section class="band cont">${corpo}</section>`;
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+    tamanho = +b.dataset.n;
+    app.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  const c = $('#comecar');
+  if (c) c.onclick = () => { c.disabled = true; c.textContent = 'Montando a rodada…'; ER.enviar({acao: 'comecar', n: tamanho}); };
+}
+
+function questao(a) {
+  if (rodadaLocal !== a.rodada.id) { rodadaLocal = a.rodada.id; for (const q in local) delete local[q]; inicio = Date.now(); }
+  // o que já está gravado não precisa mais ser reenviado
+  for (const it of a.itens) if (it.resposta && local[it.qid]) delete local[it.qid];
+  const respondida = it => it.resposta || local[it.qid];
+  const q = a.itens.find(it => !respondida(it));
+  const feitas = a.itens.filter(respondida).length, total = a.itens.length;
+  const prog = `<div class="prog" aria-label="${feitas} de ${total} respondidas">${a.itens.map(it => `<s class="${respondida(it) ? 'f' : it === q ? 'a' : ''}"></s>`).join('')}</div>`;
+  if (!q) {
+    app.innerHTML = cabecalho(`${a.rotulo} · ${a.rodada.codigo}`, 'Fechando a rodada…', 'Gravando as últimas respostas.', prog);
+    return;
+  }
+  app.innerHTML = `<section class="band top"><p class="kicker">${esc(a.rotulo)} · ${esc(a.rodada.codigo)} · questão ${feitas + 1} de ${total}</p>${prog}
+      <p class="meta" style="margin-top:32px"><span>${esc(q.prova)}</span><span>${esc(q.disciplina)}</span><span>${esc(q.codigo)} · ${esc(q.assunto)}</span></p>
+      <p class="enun">${esc(q.enunciado)}</p>
+      <div class="resp" role="group" aria-label="Sua resposta">
+        <button type="button" data-r="C">Certo<small>tecla C</small></button>
+        <button type="button" data-r="E">Errado<small>tecla E</small></button>
+        <button type="button" data-r="B" class="b">Em branco<small>tecla B</small></button>
+      </div>
+      <p class="dica">Em branco vale mais que um chute: no Cebraspe, cada erro anula um acerto.</p>
+    </section>`;
+  const responder = r => {
+    local[q.qid] = {qid: q.qid, resp: r, tempo: Math.round((Date.now() - inicio) / 1000)};
+    inicio = Date.now();
+    ER.enviar({acao: 'respostas', rodada: a.rodada.id, respostas: Object.values(local)});
+    questao(a);
+    try { window.frameElement.scrollIntoView({block: 'start'}); } catch {}
+  };
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => responder(b.dataset.r));
+  document.onkeydown = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const r = {c: 'C', e: 'E', b: 'B'}[e.key.toLowerCase()];
+    if (r && A && A.tela === 'rodada') { e.preventDefault(); responder(r); }
+  };
+}
+
+function resultado(a) {
+  document.onkeydown = null;
+  const {C, E, B} = a, n = Math.max(C + E + B, 1), liq = Math.round((C - E) / n * 100);
+  const rev = a.lista.filter(x => x.resultado !== 'Certo');
+  app.innerHTML = cabecalho(`${a.rotulo} · ${a.codigo} concluída`, `${C} certas, ${E} erradas, ${B} em branco`,
+      rev.length ? 'O gabarito, o porquê e os conceitos-chave de cada erro estão na revisão.' : 'Nenhuma questão para revisar nesta rodada.',
+      kpis([[C, 'certas'], [E, 'erradas', E > 0], [B, 'em branco'], [liq + '%', 'líquido (certas − erradas)', liq < 25]]) +
+      `<div class="pilha" aria-hidden="true"><i class="c" style="flex:${C}"></i><i class="e" style="flex:${E}"></i><i class="b" style="flex:${B}"></i></div>` +
+      `<div class="acoes">${rev.length ? '<button class="cheio" data-ir="revisar">Revisar agora</button>' : ''}<button class="ghost" data-ir="painel">Ver o painel</button><button class="ghost" id="nova">Nova rodada</button></div>`) +
+    (rev.length ? `<section class="band"><h2>Para revisar</h2><p class="sub">Erradas e em branco desta rodada.</p><ol class="lista">${rev.map(x =>
+      `<li><span class="n">${x.numero}</span><span>${esc(x.codigo)} · ${esc(x.assunto)}</span><span class="r r-${x.resultado.split(' ')[0]}">${esc(x.resultado)}</span></li>`).join('')}</ol></section>` : '');
+  $('#nova').onclick = () => ER.enviar({acao: 'nova'});
+}
+
+// ---------------- Revisar ----------------
+const marcas = {}, contestacoes = []; let modo = 'pend', filtro = '';
+
+function sincronizar() { ER.enviar({acao: 'sync', marcas, contestacoes}); }
+
+function revisar(a) {
+  const revisada = it => it.qid in marcas ? marcas[it.qid] : it.revisada;
+  const contestada = it => it.status === 'contestada' || contestacoes.some(c => c.qid === it.qid);
+  // na lista de pendentes, o que foi marcado agora continua visível (riscado) até sair da tela
+  const visiveis = a.itens.filter(it => (modo === 'todas' || !it.revisada || it.qid in marcas) && (!filtro || it.codigo === filtro));
+  const pend = a.itens.filter(it => !revisada(it)).length;
+  const assuntos = [...new Map(a.itens.map(it => [it.codigo, it.assunto])).entries()].sort((x, y) => x[0].localeCompare(y[0], 'pt-BR', {numeric: true}));
+  if (filtro && !assuntos.some(([c]) => c === filtro)) filtro = '';
+  const card = it => `<article class="qr${revisada(it) ? ' feita' : ''}" data-q="${it.qid}">
+      <p class="meta"><span>${esc(it.rodada)} · questão ${it.numero}</span><span>${esc(it.codigo)} · ${esc(it.assunto)}</span>${it.subitem ? `<span>subitem ${esc(it.subitem)}</span>` : ''}</p>
+      <p class="enun">${esc(it.enunciado)}</p>
+      <p class="linha-res"><b class="r-${it.resultado.split(' ')[0]}">${esc(it.resultado)}</b> · você marcou ${esc(RESP[it.resposta] || it.resposta)} · gabarito <b>${esc(RESP[it.gabarito])}</b></p>
+      ${it.justificativa ? `<div class="pq"><b>Por quê</b>${esc(it.justificativa)}</div>` : ''}
+      ${it.conceitos.length ? `<div class="cc"><b>Conceitos-chave</b><dl>${it.conceitos.map(c => `<dt>${esc(c.nome)}</dt><dd>${esc(c.explicacao)}</dd>`).join('')}</dl></div>` : ''}
+      <div class="rod"><button type="button" class="marca" data-marca="${it.qid}" aria-pressed="${revisada(it)}">${revisada(it) ? 'Revisada' : 'Marcar como revisada'}</button>
+      ${contestada(it) ? '<span class="tag">Contestada · em análise</span>' : `<button type="button" class="ghost" data-contestar="${it.qid}">Contestar</button>`}</div>
+    </article>`;
+  app.innerHTML = cabecalho(`${a.rotulo} · revisar`, pend ? `${plural(pend, 'questão', 'questões')} para revisar` : 'Revisão em dia',
+      'Erradas e em branco, das rodadas mais recentes para as mais antigas.' + (a.trava ? ` Questões novas são liberadas com menos de ${a.trava} pendentes.` : ''),
+      a.trava ? kpis([[pend, 'para revisar', pend >= a.trava], [a.trava, 'limite para liberar novas']]) : '') +
+    `<section class="band cont">
+      <div class="bar">
+        <div class="seg-btn" role="group" aria-label="O que mostrar"><button type="button" data-modo="pend" aria-pressed="${modo === 'pend'}">Para revisar</button><button type="button" data-modo="todas" aria-pressed="${modo === 'todas'}">Todas</button></div>
+        <select id="fAss" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option>${assuntos.map(([c, n]) => `<option value="${esc(c)}"${c === filtro ? ' selected' : ''}>${esc(c)} · ${esc(n)}</option>`).join('')}</select>
+      </div>
+      ${visiveis.length ? visiveis.map(card).join('') : `<p class="vazio">${a.itens.length ? 'Nada pendente aqui. Escolha “Todas” para rever as que você já revisou.' : 'Nenhuma questão errada ou em branco ainda. Quando houver, elas aparecem aqui.'}</p>`}
+    </section>`;
+  app.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { modo = b.dataset.modo; revisar(a); });
+  $('#fAss').onchange = e => { filtro = e.target.value; revisar(a); };
+  app.querySelectorAll('[data-marca]').forEach(b => b.onclick = () => {
+    const it = a.itens.find(x => x.qid === +b.dataset.marca);
+    marcas[it.qid] = !revisada(it);
+    sincronizar(); revisar(a);
+  });
+  app.querySelectorAll('[data-contestar]').forEach(b => b.onclick = () => contestar(a, +b.dataset.contestar));
+}
+
+function contestar(a, qid) {
+  const d = $('#dlg');
+  $('#dlgc').innerHTML = `<p class="kicker">Contestar questão</p><h2>O que está errado nesta questão?</h2>
+    <p class="sub">Gabarito trocado, enunciado ambíguo, lei desatualizada… A questão será analisada e mantida, corrigida ou retirada.</p>
+    <textarea id="motivo" aria-label="Motivo da contestação"></textarea>
+    <div class="acoes"><button class="cheio" id="enviarC">Enviar contestação</button><button class="ghost" id="cancelarC">Cancelar</button></div>`;
+  d.showModal();
+  $('#cancelarC').onclick = () => d.close();
+  $('#enviarC').onclick = () => {
+    contestacoes.push({id: Date.now() + '-' + qid, qid, motivo: $('#motivo').value.trim()});
+    sincronizar(); d.close(); revisar(a);
+  };
+}
+
+// ---------------- Navegação comum ----------------
+app.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) { b.disabled = true; ER.enviar({acao: 'ir', para: b.dataset.ir}); } });
+
+ER.aoReceberMarcas((_, args) => {
+  const a = args.dados || {};
+  // reruns do Streamlit sem mudança nos dados não redesenham a tela (evita perder foco e rolagem)
+  const t = JSON.stringify(a);
+  if (t === ultimoTexto) return;
+  ultimoTexto = t; A = a;
+  document.title = (a.rotulo ? a.rotulo + ' · ' : '') + (a.modo === 'revisar' ? 'Revisar' : 'Resolver') + ' · Estudo Reverso';
+  if (a.modo === 'revisar') { document.onkeydown = null; revisar(a); } else resolver(a);
+});
+}
+</script>
+</body>
+</html>
