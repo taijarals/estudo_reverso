@@ -180,8 +180,9 @@ def dados_painel(c: dict, usuario_id: int) -> dict:
     """Os três conjuntos que o painel lia dos CSVs, agora vindos do banco, e a estrutura da prova."""
     concurso_id = int(c["id"])
     assuntos = consulta(
-        "select codigo, prova, disciplina, ordem::text as item, assunto from v_assuntos "
-        "where concurso_id = %s order by prova, disciplina_codigo, ordem", (concurso_id,))
+        "select va.codigo, va.prova, va.disciplina, va.ordem::text as item, va.assunto, a.descricao "
+        "from v_assuntos va join assuntos a on a.id = va.assunto_id "
+        "where va.concurso_id = %s order by va.prova, va.disciplina_codigo, va.ordem", (concurso_id,))
     historico = consulta(
         "select rodada, coalesce(to_char(data, 'DD/MM/YYYY'), '') as data, numero::text as questao, "
         "codigo, coalesce(subitem, '') as subitem, prova, disciplina, assunto, coalesce(tema, '') as tema, "

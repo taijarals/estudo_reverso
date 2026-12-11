@@ -207,7 +207,7 @@ function csv(t){
 }
 const norm=x=>String(x||'').trim().toUpperCase();
 function montar(as,hs,si=[]){
-  const subjects=as.map(a=>({p:a.prova,disc:a.disciplina,item:a.item,assunto:a.assunto,cod:a.codigo||''}));
+  const subjects=as.map(a=>({p:a.prova,disc:a.disciplina,item:a.item,assunto:a.assunto,cod:a.codigo||'',desc:a.descricao||''}));
   const sitems={};for(const x of si)if(x.id&&x.codigo)(sitems[x.codigo]??=[]).push({id:x.id,num:x.subitem,txt:x.texto});
   const ok=new Set(subjects.map(s=>s.disc+'\u0001'+s.assunto)),vistos=new Set(),avisos=[],hist=[],dates={};
   hs.forEach((h,i)=>{
@@ -326,8 +326,8 @@ function render(){
   const pv=CFG.provas.map(p=>p.codigo).map(p=>{const ss=subs.filter(s=>s.p===p),t=soma(ss.map(s=>s.t)),c=ss.filter(s=>s.n).length,e=ED[p],l=liq(t),proj=l==null?null:l*e.itens*e.peso;return {p,ss,t,c,e,l,proj}});
   const tot=pv.reduce((a,o)=>a+(o.proj??0),0),falta=pv.some(o=>o.proj==null);
   const f1=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
-  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span> (mín. ${o.e.min})</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
-  `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
+  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span>${o.e.min!=null?` (mín. ${o.e.min})`:''}</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
+  `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${CFG.minimo_total!=null?' · mínimo '+f1(CFG.minimo_total).replace(',0',''):''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
   prioridade(subs,pv);
   const C=subs.reduce((a,s)=>(a.dom+=s.cov.dom,a.rev+=s.cov.rev,a.falta+=s.cov.falta,a.total+=s.cov.total,a),{dom:0,rev:0,falta:0,total:0});
   $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
@@ -379,7 +379,7 @@ function abrir(i){
   const s=M.subs[i];
   const qs=[...s.qs].sort((a,b)=>a.r.localeCompare(b.r)||(+a.n)-(+b.n));
   $('#dlgc').innerHTML=`<button type="button" class="x" id="fechar">Fechar</button><p class="kicker">${esc(s.p)} · ${esc(s.disc)}</p><h2>${esc(s.assunto)}</h2>
-  <p class="small">${s.n?`${s.n} questões · ${s.t[0]} certas, ${s.t[1]} erradas, ${s.t[2]} em branco · líquido ${pct(s.net)}`:'Ainda não caiu em nenhuma rodada.'}</p><p class="small">Prioridade: ${M.prio.indexOf(s)+1}º de ${M.prio.length} · ${s.risco.toLocaleString('pt-BR',{maximumFractionDigits:1})} pts em jogo na prova real</p>`+
+  <p class="small">${s.n?`${s.n} questões · ${s.t[0]} certas, ${s.t[1]} erradas, ${s.t[2]} em branco · líquido ${pct(s.net)}`:'Ainda não caiu em nenhuma rodada.'}</p><p class="small">Prioridade: ${M.prio.indexOf(s)+1}º de ${M.prio.length} · ${s.risco.toLocaleString('pt-BR',{maximumFractionDigits:1})} pts em jogo na prova real</p>${s.desc?`<details class="small" style="margin:0 0 12px"><summary style="cursor:pointer">O que o edital cobra neste tópico</summary><p style="margin:8px 0 0">${esc(s.cod)} — ${esc(s.desc)}</p></details>`:''}`+
   qs.map(q=>`<div class="q"><div class="meta"><span>${esc(q.r)} · questão ${esc(q.n)}</span><span>Gabarito ${esc(q.gab)} · você ${esc(q.resp)}</span><span class="res-${esc(String(q.res).split(' ')[0])}">${esc(q.res)}</span>${q.tema?`<span>${esc(q.tema)}</span>`:''}${q.sub?`<span>subitem ${esc(q.sub)}</span>`:''}</div><p>${esc(q.enun)}</p>${q.obs?`<p class="small">${esc(q.obs)}</p>`:''}</div>`).join('');
   $('#fechar').onclick=()=>$('#dlg').close();
   $('#dlg').showModal();
