@@ -113,7 +113,9 @@
       }
     }
   }
-  const tudo = () => { dialogo(); lista(); };
+  // Avisa o painel (tabela de assuntos) para recalcular os subitens revisados.
+  const avisar = () => { if (estado === 'ok') window.dispatchEvent(new CustomEvent('revisoes', { detail: [...marks.keys()] })); };
+  const tudo = () => { dialogo(); lista(); avisar(); };
 
   document.addEventListener('change', async e => {
     const i = e.target;

@@ -64,6 +64,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th{font-weight:600;font-size:13px;color:var(--mute);text-align:left;padding:8px 8px;border-bottom:2px solid var(--ink);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr.disc td{background:var(--soft);font-weight:700;border-bottom:1px solid var(--ink)}
+tr.disc{cursor:pointer}tr.disc:hover td{background:var(--line)}
+.tgg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px 6px -4px -4px;cursor:pointer;color:var(--ink);vertical-align:middle}
+.tgg::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}
+.tgg[aria-expanded=true]::before{transform:rotate(90deg)}.tgg:focus-visible{outline:3px solid var(--red)}
+.dres{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}.dres .neg{font-weight:700}
+.grp{display:inline-flex;gap:8px;flex-wrap:wrap}.grp[hidden]{display:none}
+@media(max-width:600px){.bar .grp{grid-column:1/-1}.grp .ghost{flex:1}}
 tr.sub{cursor:pointer}tr.sub:hover td{background:var(--soft)}
 tr.sub:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .lq{display:grid;grid-template-columns:3.4em 70px;gap:8px;align-items:center}
@@ -116,7 +123,10 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .tog0{display:inline-block;width:30px;margin:0 4px 0 -6px}
 .cov{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:var(--mute);flex-wrap:wrap}
 .covb{display:flex;width:84px;height:7px;background:var(--soft);outline:1px solid var(--line)}
-.covb i{display:block;height:100%}.covb .cd{background:var(--ink)}.covb .cr{background:var(--red)}
+.covb i{display:block;height:100%}.covb .cd{background:var(--ink)}.covb .cg{background:var(--gray)}.covb .cr{background:var(--red)}
+.t-rvd{color:var(--mute);border-style:dashed}
+.falta{border-top:2px solid var(--ink);margin:6px 0 16px;padding-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:4px 24px}
+.falta div{padding:4px 0}.falta b{display:block;font-variation-settings:"wdth" 118;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1}.falta b.neg{color:var(--red)}.falta span{font-size:14px;color:var(--mute)}
 tr.si td{font-size:14px;background:var(--bg);border-bottom:1px dashed var(--line)}
 tr.si td:first-child{padding-left:40px}
 .sin{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
@@ -155,7 +165,8 @@ tr.si td:first-child{padding-left:40px}
 
 <section class="band" id="edital">
   <h2>Todos os assuntos do edital</h2>
-  <p class="sub">Clique em um assunto para ver as questões que você já fez dele; a setinha abre os subitens do edital. Os quadradinhos são as rodadas em ordem: preto = líquido ≥ 60%, cinza = entre 25% e 60%, vermelho = abaixo de 25%, vazio = não caiu. A barrinha sob cada assunto conta os subitens: preto = dominado (acertou a última questão do subitem), vermelho = a revisar (errou ou deixou em branco a última), vazio = falta ver (nunca caiu).</p>
+  <div class="falta" id="falta" hidden></div>
+  <p class="sub">Clique em um assunto para ver as questões que você já fez dele; a setinha abre os subitens do edital. Os quadradinhos são as rodadas em ordem: preto = líquido ≥ 60%, cinza = entre 25% e 60%, vermelho = abaixo de 25%, vazio = não caiu. A barrinha sob cada assunto conta os subitens: preto = dominado (acertou a última questão do subitem), <span id="lgrev">cinza = revisado (errou ou deixou em branco a última, e você já marcou essas questões como revisadas), </span>vermelho = a revisar (errou ou deixou em branco a última<span id="lgrev2"> e ainda não marcou como revisada</span>), vazio = falta ver (nunca caiu). Clique na linha de uma disciplina para abrir ou fechar seus assuntos.</p>
   <p class="sub" id="covtot"></p>
   <div class="bar">
     <div class="seg-btn" id="fProva" role="group" aria-label="Filtrar por prova">
@@ -168,6 +179,7 @@ tr.si td:first-child{padding-left:40px}
       <option value="ed">Ordem do edital</option><option value="prio">Prioridade de estudo</option><option value="pior">Pior líquido primeiro</option><option value="vol">Mais questões primeiro</option>
     </select>
     <input type="search" id="fBusca" placeholder="Buscar assunto ou disciplina" aria-label="Buscar">
+    <span class="grp" id="grp"><button type="button" class="ghost" id="gAbrir">Abrir todas as disciplinas</button><button type="button" class="ghost" id="gFechar">Fechar todas</button></span>
   </div>
   <div class="scroll"><table id="tab"><thead><tr><th>Assunto</th><th class="num hide-xs">Q</th><th class="num hide-s">C · E · B</th><th>Líquido</th><th class="cst">Rodadas</th><th>Tendência</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
 </section>
@@ -267,13 +279,23 @@ function modelo(d){
   return {rounds:d.rounds,subs};
 }
 const ordQ=(a,b)=>a.r.localeCompare(b.r)||(+a.n)-(+b.n);
+// Marcações de "revisada" (revisao.js, vindas do banco). null = ainda não chegaram.
+let REV=null;
+const rkey=(r,n)=>(r+'-'+n).replace(/[^A-Za-z0-9_.~:@+-]/g,'_');
+const revisada=q=>!!REV&&REV.has(rkey(q.r,q.n));
+window.addEventListener('revisoes',e=>{const novo=new Set(e.detail||[]);if(REV&&novo.size===REV.size&&[...novo].every(k=>REV.has(k)))return;REV=novo;if(D)render()});
 function subitens(lista,qs,ids){
   const sis=lista.map(x=>{
     const q=qs.filter(h=>h.sub===x.id).sort(ordQ),per=ids.map(id=>{const r=q.filter(h=>h.r===id);return r.length?[r.filter(h=>h.res==='Certo').length,r.filter(h=>h.res==='Errado').length,r.filter(h=>h.res==='Em branco').length]:null});
     const t=soma(per),u=q[q.length-1];
-    return {...x,per,t,n:q.length,net:liq(t),ult:u||null,est:!u?'falta':u.res==='Certo'?'dom':'rev'};
+    let est=!u?'falta':u.res==='Certo'?'dom':'rev';
+    const lc=q.map(h=>h.res).lastIndexOf('Certo'),pend=q.slice(lc+1);
+    if(est==='rev'&&REV&&pend.every(revisada))est='rvd';
+    return {...x,per,t,n:q.length,net:liq(t),ult:u||null,est,pend};
   });
-  const cov={dom:sis.filter(x=>x.est==='dom').length,rev:sis.filter(x=>x.est==='rev').length,falta:sis.filter(x=>x.est==='falta').length,total:sis.length};
+  const c=k=>sis.filter(x=>x.est===k).length;
+  const cov={dom:c('dom'),rvd:c('rvd'),rev:c('rev'),falta:c('falta'),total:sis.length,
+    qrev:REV?qs.filter(h=>h.res!=='Certo'&&!revisada(h)).length:null};
   return {sis,cov};
 }
 function soma(list){const t=[0,0,0];for(const x of list)if(x){t[0]+=x[0];t[1]+=x[1];t[2]+=x[2]}return t}
@@ -329,8 +351,15 @@ function render(){
   $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o líquido acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span>${o.e.min!=null?` (mín. ${o.e.min})`:''}</span></span><span class="num${o.l!=null&&o.l<.25?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
   `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${CFG.minimo_total!=null?' · mínimo '+f1(CFG.minimo_total).replace(',0',''):''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
   prioridade(subs,pv);
-  const C=subs.reduce((a,s)=>(a.dom+=s.cov.dom,a.rev+=s.cov.rev,a.falta+=s.cov.falta,a.total+=s.cov.total,a),{dom:0,rev:0,falta:0,total:0});
-  $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
+  const C=subs.reduce((a,s)=>{for(const k of ['dom','rvd','rev','falta','total'])a[k]+=s.cov[k];a.q+=s.cov.qrev||0;if(s.cov.rev)a.arev++;if(s.cov.falta)a.afal++;return a},{dom:0,rvd:0,rev:0,falta:0,total:0,q:0,arev:0,afal:0});
+  $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados${REV?` · ${C.rvd} revisados`:''} · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
+  $('#lgrev').hidden=$('#lgrev2').hidden=!REV;
+  const F=$('#falta');F.hidden=!C.total;
+  if(C.total){const pc=Math.round((C.dom+C.rvd)/C.total*100);
+    F.innerHTML=`<div><b class="${C.rev?'neg':''}">${C.rev}</b><span>subitens a revisar, em ${C.arev} ${C.arev===1?'assunto':'assuntos'} (filtro “Com subitens a revisar”)</span></div>`+
+    (REV?`<div><b class="${C.q?'neg':''}">${C.q}</b><span>${C.q===1?'questão errada ou em branco ainda sem marcar':'questões erradas ou em branco ainda sem marcar'} como revisada${C.q===1?'':'s'}</span></div>`:'')+
+    `<div><b>${C.falta}</b><span>subitens que nunca caíram, em ${C.afal} ${C.afal===1?'assunto':'assuntos'}</span></div>`+
+    `<div><b>${pc}%</b><span>dos ${C.total} subitens já dominados${REV?' ou revisados':''}</span></div>`}
   tabela();
 }
 let PTS={};
@@ -356,8 +385,13 @@ function desenhaPrio(){
   $('#pmais').textContent=pLim<30?'Ver os 20 seguintes':'Ver todos';
 }
 const abertos=new Set();
-const SILAB={dom:'Dominado',rev:'A revisar',falta:'Falta ver'},SICLS={dom:'t-dom',rev:'t-rev',falta:'t-nt'};
-function covHtml(c){if(!c.total)return '';const w=x=>x/c.total*100;return `<span class="cov"><span class="covb" aria-hidden="true"><i class="cd" style="width:${w(c.dom)}%"></i><i class="cr" style="width:${w(c.rev)}%"></i></span><span>${c.dom} ${c.dom===1?'dominado':'dominados'} · ${c.rev} a revisar · ${c.falta} ${c.falta===1?'falta':'faltam'} ver</span></span>`}
+// Disciplinas abertas (fechadas por padrão); lembradas neste navegador, por concurso.
+const gChave=()=>'er-disc-abertas-'+(CFG.rotulo||'');
+let gAbertos=new Set(),gDe=null;
+const carregaG=()=>{if(gDe===gChave())return;gDe=gChave();try{gAbertos=new Set(JSON.parse(localStorage.getItem(gDe)||'[]'))}catch{gAbertos=new Set()}};
+const salvaG=()=>{try{localStorage.setItem(gChave(),JSON.stringify([...gAbertos]))}catch{}};
+const SILAB={dom:'Dominado',rvd:'Revisado',rev:'A revisar',falta:'Falta ver'},SICLS={dom:'t-dom',rvd:'t-rvd',rev:'t-rev',falta:'t-nt'};
+function covHtml(c){if(!c.total)return '';const w=x=>x/c.total*100;return `<span class="cov"><span class="covb" aria-hidden="true"><i class="cd" style="width:${w(c.dom)}%"></i><i class="cg" style="width:${w(c.rvd)}%"></i><i class="cr" style="width:${w(c.rev)}%"></i></span><span>${c.dom} ${c.dom===1?'dominado':'dominados'}${REV?` · ${c.rvd} ${c.rvd===1?'revisado':'revisados'}`:''} · ${c.rev} a revisar · ${c.falta} ${c.falta===1?'falta':'faltam'} ver${c.qrev?` · ${c.qrev} ${c.qrev===1?'questão':'questões'} por revisar`:''}</span></span>`}
 function curto(t){t=String(t||'');const i=t.search(/[;.]/);t=i>0?t.slice(0,i):t;return t.length>80?t.slice(0,78).replace(/\s+\S*$/,'')+'…':t}
 function siRow(x){return `<tr class="si"><td title="${esc(x.txt)}"><span class="sin">${esc(x.num)}</span>${esc(curto(x.txt))}</td><td class="num hide-xs">${x.n||''}</td><td class="num hide-s">${x.n?x.t.join(' · '):''}</td><td>${lqHtml(x.net)}</td><td class="cst">${stripHtml(x.per)}</td><td>${x.ult?`<span class="ult">última: ${esc(x.ult.res.toLowerCase())} (${esc(x.ult.r)})</span>`:'<span class="ult">nunca caiu</span>'}</td><td><span class="tag ${SICLS[x.est]}">${SILAB[x.est]}</span></td></tr>`}
 function tabela(){
@@ -366,9 +400,16 @@ function tabela(){
   let ls=subs.filter(s=>(!st.prova||s.p===st.prova)&&fs(s)&&(!b||(s.assunto+' '+s.disc).toLowerCase().includes(b)));
   const row=s=>`<tr class="sub" tabindex="0" data-i="${subs.indexOf(s)}"><td>${s.sis.length>1?`<button type="button" class="tog" data-c="${esc(s.cod)}" aria-expanded="${abertos.has(s.cod)}" aria-label="${abertos.has(s.cod)?'Fechar':'Abrir'} subitens de ${esc(s.assunto)}"></button>`:'<span class="tog0"></span>'}${esc(s.assunto)}${st.ord!=='ed'?`<span class="few">${esc(s.p)} · ${esc(s.disc)}</span>`:''}${s.n>0&&s.n<3?'<span class="few">poucas questões</span>':''}${covHtml(s.cov)}</td><td class="num hide-xs">${s.n||''}</td><td class="num hide-s">${s.n?s.t.join(' · '):''}</td><td>${lqHtml(s.net)}</td><td class="cst">${stripHtml(s.per)}</td><td>${trendHtml(s)}</td><td><span class="tag ${SCLS[s.status]}">${SLAB[s.status]}</span></td></tr>`+(abertos.has(s.cod)&&s.sis.length>1?s.sis.map(siRow).join(''):'');
   let html='';
+  carregaG();
+  $('#grp').hidden=st.ord!=='ed';
   if(st.ord==='ed'){
+    // Busca ou filtro de situação abrem tudo, para o resultado aparecer.
+    const forca=!!(b||st.status);
     const g=[];for(const s of ls){const k=s.p+' · '+s.disc;let x=g.find(y=>y.k===k);if(!x)g.push(x={k,l:[]});x.l.push(s)}
-    html=g.map(x=>{const t=soma(x.l.map(s=>s.t)),c=x.l.filter(s=>s.n).length;return `<tr class="disc"><td colspan="3" class="dc">${esc(x.k)}<span class="few">${c} de ${x.l.length} assuntos treinados</span></td><td colspan="4">${lqHtml(liq(t))}</td></tr>`+x.l.map(row).join('')}).join('');
+    html=g.map(x=>{const t=soma(x.l.map(s=>s.t)),c=x.l.filter(s=>s.n).length,ab=forca||gAbertos.has(x.k);
+      const rv=x.l.reduce((a,s)=>a+s.cov.rev,0),fv=x.l.reduce((a,s)=>a+s.cov.falta,0),tot=x.l.reduce((a,s)=>a+s.cov.total,0),dm=x.l.reduce((a,s)=>a+s.cov.dom+(s.cov.rvd||0),0);
+      const res=tot?`<span class="dres">${dm} de ${tot} subitens ${REV?'dominados ou revisados':'dominados'}${rv?` · <span class="neg">${rv} a revisar</span>`:''}${fv?` · ${fv} ${fv===1?'falta':'faltam'} ver`:''}</span>`:'';
+      return `<tr class="disc" data-g="${esc(x.k)}"><td colspan="3" class="dc">${forca?'':`<button type="button" class="tgg" data-g="${esc(x.k)}" aria-expanded="${ab}" aria-label="${ab?'Fechar':'Abrir'} ${esc(x.k)}"></button>`}${esc(x.k)}<span class="few">${c} de ${x.l.length} assuntos treinados</span>${res}</td><td colspan="4">${lqHtml(liq(t))}</td></tr>`+(ab?x.l.map(row).join(''):'')}).join('');
   }else{
     ls=[...ls].sort(st.ord==='prio'?(a,b)=>b.risco-a.risco:st.ord==='pior'?(a,b)=>(a.net??9)-(b.net??9)||b.n-a.n:(a,b)=>b.n-a.n);
     html=ls.map(row).join('');
@@ -384,6 +425,9 @@ function abrir(i){
   $('#fechar').onclick=()=>$('#dlg').close();
   $('#dlg').showModal();
 }
+document.addEventListener('click',e=>{const r=e.target.closest('#tab tr.disc[data-g]');if(!r||e.target.closest('.tog'))return;const k=r.dataset.g;if(!r.querySelector('.tgg'))return;gAbertos.has(k)?gAbertos.delete(k):gAbertos.add(k);salvaG();tabela();document.querySelector(`.tgg[data-g="${CSS.escape(k)}"]`)?.focus()});
+$('#gAbrir').onclick=()=>{for(const s of M.subs)gAbertos.add(s.p+' · '+s.disc);salvaG();tabela()};
+$('#gFechar').onclick=()=>{gAbertos.clear();salvaG();tabela()};
 document.addEventListener('click',e=>{const g=e.target.closest('.tog');if(g){e.stopPropagation();const c=g.dataset.c;abertos.has(c)?abertos.delete(c):abertos.add(c);tabela();document.querySelector(`.tog[data-c="${CSS.escape(c)}"]`)?.focus();return}},true);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t&&(t.closest('#tab')||t.closest('#plist')))abrir(+t.dataset.i)});
 $('#tab').addEventListener('keydown',e=>{if(e.target.closest('.tog'))return;const t=e.target.closest('tr.sub');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(+t.dataset.i)}});

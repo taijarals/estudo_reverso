@@ -21,10 +21,13 @@ window.ER = (() => {
   // e quem rola é a página do Streamlit.
   let alturaAtual = 0;
   const ajustarAltura = () => {
-    const h = Math.ceil(document.documentElement.scrollHeight);
+    // mede o conteúdo (body), não o documento: o documento nunca fica menor que o próprio iframe
+    const h = Math.ceil(document.body ? document.body.scrollHeight : document.documentElement.scrollHeight);
     if (Math.abs(h - alturaAtual) > 1) { alturaAtual = h; post('streamlit:setFrameHeight', { height: h }); }
   };
-  new ResizeObserver(ajustarAltura).observe(document.documentElement);
+  const ro = new ResizeObserver(ajustarAltura);
+  ro.observe(document.documentElement);
+  if (document.body) ro.observe(document.body); else window.addEventListener('DOMContentLoaded', () => ro.observe(document.body));
   window.addEventListener('load', ajustarAltura);
   setInterval(ajustarAltura, 1000);
 
