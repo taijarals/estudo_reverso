@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Estudo Reverso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--mute:#6b6b6b;--line:#dcdcdc;--soft:#f3f3f3;--red:#e4002b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Archivo,system-ui,sans-serif}
+.top{border-top:10px solid var(--ink)}
+main{max-width:440px;margin:0 auto;padding:12vh 20px 48px}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 8px}
+h1{font-variation-settings:"wdth" 112;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+p.lede{margin:0 0 26px;color:var(--mute)}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+input:focus{outline:3px solid var(--line);outline-offset:0}
+button.primario{margin-top:22px;width:100%;font:inherit;font-weight:700;min-height:48px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+button.primario[disabled]{opacity:.5;cursor:default}
+.links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.links a{color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.aviso{margin-top:18px;padding:12px 14px;font-size:14px;background:var(--soft);border-left:4px solid var(--ink)}
+.aviso.erro{border-left-color:var(--red)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top" id="tela" hidden>
+<main>
+  <p class="kicker">Estudo Reverso</p>
+  <h1 id="titulo">Entrar</h1>
+  <p class="lede" id="lede">Use o e-mail e a senha da sua conta.</p>
+
+  <form id="f" autocomplete="on" novalidate>
+    <div id="campo-email">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email" required>
+    </div>
+    <div id="campo-senha">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+    </div>
+    <div id="campo-senha2" hidden>
+      <label for="senha2">Repita a senha</label>
+      <input id="senha2" type="password" autocomplete="new-password">
+    </div>
+    <button class="primario" id="enviar" type="submit">Entrar</button>
+  </form>
+
+  <div class="links" id="links">
+    <a data-modo="esqueci">Esqueci minha senha</a>
+    <a data-modo="criar">Primeiro acesso</a>
+  </div>
+  <div class="links" id="voltar" hidden><a data-modo="entrar">Voltar para entrar</a></div>
+  <div class="links" id="sair-box" hidden><a id="sair">Sair e entrar com outra conta</a></div>
+  <div class="aviso" id="aviso" hidden></div>
+</main>
+</div>
+
+<script src="supabase.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const post = (type, extra) =>
+    window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, extra || {}), '*');
+  let altura = -1;
+  const ajustar = () => {
+    const h = $('#tela').hidden ? 0 : Math.ceil(document.documentElement.scrollHeight);
+    if (h !== altura) { altura = h; post('streamlit:setFrameHeight', { height: h }); }
+  };
+  new ResizeObserver(ajustar).observe(document.documentElement);
+
+  let sb = null, args = {}, ultimoEnvio, sairVisto = 0, modo = 'entrar';
+
+  const enviar = (token, email) => {
+    const chave = token || '';
+    if (chave === ultimoEnvio) return;
+    ultimoEnvio = chave;
+    post('streamlit:setComponentValue', {
+      value: { token: token || null, email: email || null, seq: Date.now() }, dataType: 'json'
+    });
+  };
+  const aviso = (txt, erro) => {
+    const a = $('#aviso'); a.hidden = !txt; a.textContent = txt || ''; a.classList.toggle('erro', !!erro);
+    ajustar();
+  };
+  const mostrar = vis => { $('#tela').hidden = !vis; ajustar(); };
+
+  const MODOS = {
+    entrar:   { t: 'Entrar', l: 'Use o e-mail e a senha da sua conta.', b: 'Entrar', email: 1, senha: 1, senha2: 0 },
+    esqueci:  { t: 'Esqueci minha senha', l: 'Mandamos um link para você criar uma senha nova.', b: 'Enviar link', email: 1, senha: 0, senha2: 0 },
+    criar:    { t: 'Primeiro acesso', l: 'Crie uma senha para o e-mail que foi liberado para você.', b: 'Criar conta', email: 1, senha: 1, senha2: 1 },
+    novasenha:{ t: 'Nova senha', l: 'Escolha a sua nova senha.', b: 'Salvar senha', email: 0, senha: 1, senha2: 1 },
+  };
+  const irPara = m => {
+    modo = m; const c = MODOS[m];
+    $('#titulo').textContent = c.t; $('#lede').textContent = c.l; $('#enviar').textContent = c.b;
+    $('#campo-email').hidden = !c.email; $('#campo-senha').hidden = !c.senha; $('#campo-senha2').hidden = !c.senha2;
+    $('#senha').autocomplete = c.senha2 ? 'new-password' : 'current-password';
+    $('#links').hidden = m !== 'entrar'; $('#voltar').hidden = m === 'entrar' || m === 'novasenha';
+    $('#f').hidden = false; $('#sair-box').hidden = true;
+    aviso('');
+  };
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-modo]'); if (m) irPara(m.dataset.modo);
+  });
+
+  const traduzir = msg => {
+    const m = String(msg || '');
+    if (/invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/email not confirmed/i.test(m)) return 'Confirme o seu e-mail pelo link que enviamos antes de entrar.';
+    if (/already registered|already been registered/i.test(m)) return 'Este e-mail já tem conta. Use “Entrar” ou “Esqueci minha senha”.';
+    if (/password should be at least|weak/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+    if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
+    if (/fetch|network/i.test(m)) return 'Sem conexão com o servidor de login. Tente de novo.';
+    return m || 'Não deu certo. Tente de novo.';
+  };
+  const urlDoApp = () => {
+    try { return window.top.location.origin + '/'; } catch { return args.app_url || undefined; }
+  };
+
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('#email').value.trim().toLowerCase(), senha = $('#senha').value, senha2 = $('#senha2').value;
+    const c = MODOS[modo];
+    if (c.email && !/^\S+@\S+\.\S+$/.test(email)) return aviso('Digite um e-mail válido.', true);
+    if (c.senha2 && senha !== senha2) return aviso('As duas senhas não são iguais.', true);
+    if (c.senha && !senha) return aviso('Digite a senha.', true);
+    $('#enviar').disabled = true; aviso('');
+    try {
+      if (modo === 'entrar') {
+        const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+        if (error) throw error;
+        aviso('Entrando…');
+      } else if (modo === 'esqueci') {
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: urlDoApp() });
+        if (error) throw error;
+        aviso('Se este e-mail tiver conta, o link chega em alguns minutos. Confira também o spam.');
+      } else if (modo === 'criar') {
+        const { data, error } = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: urlDoApp() } });
+        if (error) throw error;
+        if (!data.session) aviso('Conta criada. Abra o link que mandamos para o seu e-mail para confirmar e entrar.');
+        else aviso('Conta criada. Entrando…');
+      } else if (modo === 'novasenha') {
+        const { error } = await sb.auth.updateUser({ password: senha });
+        if (error) throw error;
+        aviso('Senha alterada. Entrando…');
+        const { data } = await sb.auth.getSession();
+        if (data.session) enviar(data.session.access_token, data.session.user.email);
+      }
+    } catch (err) { aviso(traduzir(err.message), true); }
+    finally { $('#enviar').disabled = false; }
+  });
+  $('#sair').addEventListener('click', async () => { await sb.auth.signOut(); irPara('entrar'); });
+
+  // Link de e-mail (recuperar senha, confirmar conta): os tokens chegam no endereço do app.
+  const lerLinkDoEmail = async () => {
+    let topo; try { topo = window.top.location; } catch { return null; }
+    const h = new URLSearchParams((topo.hash || '').replace(/^#/, ''));
+    if (h.get('error_description')) {
+      try { window.top.history.replaceState(null, '', topo.pathname + topo.search); } catch {}
+      return { erro: h.get('error_description').replace(/\+/g, ' ') };
+    }
+    if (!h.get('access_token') || !h.get('refresh_token')) return null;
+    try { window.top.history.replaceState(null, '', topo.pathname + topo.search); } catch {}
+    const { error } = await sb.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') });
+    return error ? { erro: error.message } : { tipo: h.get('type') };
+  };
+
+  const iniciar = async () => {
+    if (!window.supabase || !args.url || !args.chave) { mostrar(true); return aviso('Login não configurado.', true); }
+    sb = window.supabase.createClient(args.url, args.chave, {
+      auth: { flowType: 'implicit', detectSessionInUrl: false, persistSession: true,
+              autoRefreshToken: true, storageKey: 'estudo-reverso-login' }
+    });
+    const link = await lerLinkDoEmail();
+    sb.auth.onAuthStateChange((evt, s) => {
+      if (evt === 'PASSWORD_RECOVERY') return;
+      if (s && evt !== 'SIGNED_OUT') { if (modo !== 'novasenha') enviar(s.access_token, s.user && s.user.email); }
+      else enviar(null);
+    });
+    if (link && link.tipo === 'recovery') { mostrar(true); irPara('novasenha'); return; }
+    const { data } = await sb.auth.getSession();
+    if (data.session) { enviar(data.session.access_token, data.session.user.email); }
+    else { enviar(null); }
+    atualizarTela();
+    if (link && link.erro) { irPara('entrar'); aviso(traduzir(link.erro), true); }
+  };
+
+  const atualizarTela = () => {
+    if (modo === 'novasenha') return mostrar(true);
+    if (args.estado === 'ok') return mostrar(false);
+    mostrar(true);
+    if (args.estado === 'negado') {
+      $('#titulo').textContent = 'Este e-mail não tem acesso';
+      $('#lede').textContent = `Você entrou como ${args.email || ''}. Peça a quem administra o Estudo Reverso para liberar este e-mail.`;
+      $('#f').hidden = true; $('#links').hidden = true; $('#voltar').hidden = true; $('#sair-box').hidden = false;
+      aviso(''); return;
+    }
+    if (args.estado === 'login' && $('#f').hidden) irPara('entrar');
+    if (args.mensagem) aviso(args.mensagem, true);
+  };
+
+  let iniciado = false;
+  window.addEventListener('message', async e => {
+    const d = e.data; if (!d || d.type !== 'streamlit:render') return;
+    args = d.args || {};
+    if (!iniciado) { iniciado = true; await iniciar(); return; }
+    if ((args.sair || 0) > sairVisto) {
+      sairVisto = args.sair;
+      if (sb) await sb.auth.signOut();
+      irPara('entrar');
+    }
+    atualizarTela();
+  });
+  post('streamlit:componentReady', { apiVersion: 1 });
+  ajustar();
+})();
+</script>
+</body>
+</html>

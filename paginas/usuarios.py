@@ -10,13 +10,13 @@ if not eu.get("admin"):
     st.stop()
 
 with st.container(key="pagina_usuarios"):
-    st.markdown("## Usuários\nSó entra quem estiver nesta lista, com a conta Google do e-mail cadastrado. "
+    st.markdown("## Usuários\nSó entra quem estiver nesta lista. A pessoa cria a senha em **Primeiro acesso**, na tela de login. "
                 "Cada pessoa vê apenas as próprias rodadas, revisões e frases.")
 
     with st.form("novo", clear_on_submit=True, border=True):
         st.markdown("**Liberar um e-mail**")
         c1, c2 = st.columns([3, 2])
-        email = c1.text_input("E-mail da conta Google", placeholder="nome@gmail.com")
+        email = c1.text_input("E-mail", placeholder="nome@exemplo.com")
         nome = c2.text_input("Nome (opcional)")
         if st.form_submit_button("Liberar acesso", type="primary"):
             email = email.strip().lower()

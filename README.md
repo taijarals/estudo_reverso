@@ -18,7 +18,8 @@ O que mudou é a origem dos dados:
 
 ## Login e usuários
 
-- Entrada com **conta Google** (`st.login`). Só entra quem está na tabela `usuarios` com `ativo = true`.
+- Entrada com **e-mail e senha do Supabase Auth** (tela em `login/`, que guarda a sessão no navegador). Só entra quem está na tabela `usuarios` com `ativo = true`.
+- Na tela de login há "Esqueci minha senha" e "Primeiro acesso". Para os links de e-mail voltarem ao app, inclua `https://estudoreverso.streamlit.app` em Supabase → Authentication → URL Configuration → Redirect URLs.
 - O e-mail em `admin_email` (secrets) vira o admin no primeiro login e fica com os dados que já existiam.
 - O admin libera e bloqueia e-mails na página **Usuários** (link no topo do painel).
 - Cada pessoa vê só as próprias rodadas, questões, respostas, revisões e frases. O edital é compartilhado.

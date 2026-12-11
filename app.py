@@ -1,4 +1,4 @@
-"""Estudo Reverso — o painel de sempre, com login Google e dados de cada usuário."""
+"""Estudo Reverso — o painel de sempre, com login (Supabase Auth) e dados de cada usuário."""
 import streamlit as st
 
 from lib import acesso
@@ -18,8 +18,6 @@ iframe {display: block; width: 100% !important; border: 0;}
 .st-key-barra {padding: 6px clamp(16px, 4vw, 64px); border-bottom: 1px solid rgba(128,128,128,.2);
                min-height: 40px;}
 .st-key-barra p, .st-key-barra a, .st-key-barra a span, .st-key-barra button p {font-size: 13px !important; margin: 0 !important;}
-.st-key-tela_acesso {max-width: 420px; margin: 14vh auto 0; padding: 0 20px;}
-.st-key-tela_acesso [data-testid="stVerticalBlock"] {gap: 12px !important;}
 .st-key-pagina_usuarios {max-width: 880px; margin: 0 auto; padding: 24px 20px 48px;}
 .st-key-pagina_usuarios [data-testid="stVerticalBlock"] {gap: 14px !important;}
 </style>
