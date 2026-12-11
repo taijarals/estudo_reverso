@@ -6,9 +6,11 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
 - Projeto Supabase: `ghrzodhebrxgpxkdfznn` (banco_estudo), schema `estudo_reverso`.
 - Use só a ferramenta de SQL do Supabase (`execute_sql`). Não crie tabelas, não altere estrutura,
   não apague nada e não mexa em `geracao_config`.
-- Concursos no modelo de banco de questões: **`dpe-rn-2026`** (DPE RN-26). Para saber se há outros, rode
-  `select c.slug from estudo_reverso.geracao_config g join estudo_reverso.concursos c on c.id = g.concurso_id where g.ativo;`
-  e repita os passos 1 a 6 para cada um.
+- Concursos no modelo de banco de questões: hoje **`dpe-rn-2026`** (DPE RN-26) e **`saeb-2026`** (SAEB 26).
+  Confirme a lista em cada execução com
+  `select c.slug, c.banca from estudo_reverso.geracao_config g join estudo_reverso.concursos c on c.id = g.concurso_id where g.ativo;`
+  e repita os passos 1 a 6 para cada um. Nas consultas abaixo, troque `'dpe-rn-2026'` pelo slug da vez.
+- Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
 ## O método (por que as questões existem)
 
@@ -54,8 +56,11 @@ order by coalesce(b.no_banco, 0), va.prova, va.codigo;
 
 Critérios, nesta ordem:
 
-1. **Equilíbrio entre os grupos da prova** (G1, G2, G3, G4 — 25 questões cada na prova real): distribua as
-   questões do dia igualmente entre os grupos, alternando.
+1. **Equilíbrio entre as provas do concurso, proporcional ao que cada uma vale** (itens × peso, na tabela
+   `estudo_reverso.provas`). Na DPE RN-26 os grupos G1 a G4 valem o mesmo: divida igualmente. No SAEB 26 cada
+   disciplina é uma prova (LP, DC, DA, AP, EIP, DCD, EC valem 5 a 10 pontos; GG, PGE, PP, FP valem 30 cada):
+   numa execução de 20, faça cerca de 3 de cada uma das quatro de Conhecimentos Específicos (12) e espalhe
+   as outras 8 pelas de Conhecimentos Gerais, alternando entre execuções para todas aparecerem.
 2. **Cobertura**: dentro de cada grupo, escolha primeiro os tópicos com **menos questões no banco** (os que
    têm 0 vêm antes de todos). Em empate, varie as disciplinas do grupo.
 3. **Erros dos usuários**: depois que todos os tópicos do grupo tiverem pelo menos 1 questão, dê preferência
@@ -108,8 +113,14 @@ order by 1;
   certos, e itens errados também são escritos sem elas.
 - Equilibre: cerca de metade certas e metade erradas em cada execução.
 - Dificuldade: cerca de 30% fáceis (1), 50% médias (2) e 20% difíceis (3).
-- Base segura: lei vigente, Constituição, súmulas e teses consolidadas do STF/STJ. **Se não tiver certeza do
+- Base segura: lei vigente, Constituição, súmulas e teses consolidadas do STF/STJ; nas disciplinas não
+  jurídicas (Administração Pública, Gestão, Políticas Públicas, Economia, Finanças Públicas, Português),
+  conceitos consagrados nos manuais da área e nas normas citadas no edital. **Se não tiver certeza do
   gabarito, descarte a questão** — é melhor cadastrar menos do que cadastrar errado.
+- Normas estaduais (Bahia, Rio Grande do Norte) e decretos recentes citados no edital: só escreva sobre o
+  que você conhece com segurança. Se o tópico depende de norma que você não domina, escolha outro tópico.
+- O estilo é sempre Certo/Errado, mesmo quando a banca real for outra (o SAEB é Cesgranrio, múltipla
+  escolha): o método do Estudo Reverso é julgar afirmações.
 - Até 90 palavras. Sem "assinale", sem alternativas.
 
 **Justificativa (o "Por quê" da revisão)** — no estilo das revisões feitas no chat: curta e didática.
