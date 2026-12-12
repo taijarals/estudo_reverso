@@ -1,5 +1,7 @@
 """Resolver: uma questão por vez, certo / errado / em branco. O gabarito só aparece na revisão.
 A tela é HTML (questoes/index.html), no estilo do painel; aqui só se buscam os dados e se gravam as ações."""
+import json
+
 import streamlit as st
 
 from lib import concurso_atual, db
@@ -18,7 +20,7 @@ if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
     st.session_state[f"{chave}_seq"] = acao.get("seq")
     try:
         if acao["acao"] == "comecar":
-            db.criar_rodada(uid, cid, int(acao["n"]))
+            db.criar_rodada(uid, cid, int(acao["n"]), acao.get("correcao") or "final")
         elif acao["acao"] == "respostas":
             rid = int(acao["rodada"])
             ja = db.itens_rodada(rid)
@@ -48,11 +50,22 @@ else:
     terminada = st.session_state.get("rodada_terminada")
     if rod:
         itens = db.itens_rodada(int(rod["id"]))
-        dados.update(tela="rodada", rodada={"id": int(rod["id"]), "codigo": rod["codigo"]}, itens=[
-            {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
-             "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
-             "resposta": r.resposta if isinstance(r.resposta, str) else None}
-            for r in itens.itertuples()])
+        correcao = rod.get("correcao") or "final"
+
+        def item(r):
+            it = {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
+                  "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
+                  "resposta": r.resposta if isinstance(r.resposta, str) else None}
+            # o gabarito só vai para a tela se a pessoa escolheu ver a correção durante a rodada
+            if correcao in ("gabarito", "completa"):
+                it["gabarito"] = r.gabarito
+            if correcao == "completa":
+                it["justificativa"] = r.justificativa if isinstance(r.justificativa, str) else ""
+                it["conceitos"] = r.conceitos if isinstance(r.conceitos, list) else json.loads(r.conceitos or "[]")
+            return it
+
+        dados.update(tela="rodada", correcao=correcao, rodada={"id": int(rod["id"]), "codigo": rod["codigo"]},
+                     itens=[item(r) for r in itens.itertuples()])
     elif terminada:
         res = db.resultado_rodada(terminada)
         cont = res["resultado"].value_counts()

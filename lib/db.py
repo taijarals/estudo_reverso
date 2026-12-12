@@ -244,7 +244,7 @@ def usa_banco(concurso_id: int) -> bool:
 
 def situacao(concurso_id: int, usuario_id: int) -> dict:
     """Rodada em andamento, questões inéditas para a pessoa e revisão pendente (com a trava)."""
-    em_and = ler("select r.id, r.codigo, count(ri.*) as total, count(re.*) as respondidas "
+    em_and = ler("select r.id, r.codigo, r.correcao, count(ri.*) as total, count(re.*) as respondidas "
                  "from rodadas r join rodada_itens ri on ri.rodada_id = r.id "
                  "left join respostas re on re.rodada_id = ri.rodada_id and re.questao_id = ri.questao_id "
                  "where r.usuario_id = %s and r.concurso_id = %s and r.status = 'em_andamento' "
@@ -262,15 +262,21 @@ def situacao(concurso_id: int, usuario_id: int) -> dict:
     }
 
 
-def criar_rodada(usuario_id: int, concurso_id: int, n: int) -> int:
+def criar_rodada(usuario_id: int, concurso_id: int, n: int, correcao: str = "final") -> int:
     rid = _executar("select criar_rodada(%s, %s::smallint, %s)", (usuario_id, concurso_id, n)).fetchone()[0]
+    if correcao in ("gabarito", "completa"):
+        _executar("update rodadas set correcao = %s where id = %s and usuario_id = %s", (correcao, rid, usuario_id))
     consulta.clear()
     return int(rid)
 
 
 def itens_rodada(rodada_id: int) -> pd.DataFrame:
     return ler("select ri.numero, q.id as questao_id, q.enunciado, va.prova, va.disciplina, va.codigo, va.assunto, "
-               "re.resposta from rodada_itens ri join rodadas r on r.id = ri.rodada_id "
+               "re.resposta, q.gabarito, q.justificativa, "
+               "coalesce((select json_agg(json_build_object('nome', c.nome, 'explicacao', coalesce(qc.explicacao, c.explicacao)) "
+               "          order by c.nome) from questao_conceitos qc join conceitos c on c.id = qc.conceito_id "
+               "          where qc.questao_id = q.id), '[]'::json) as conceitos "
+               "from rodada_itens ri join rodadas r on r.id = ri.rodada_id "
                "join questoes q on q.id = ri.questao_id "
                "join lateral (select qe.assunto_id from questao_edital qe join v_assuntos v2 on v2.assunto_id = qe.assunto_id "
                "              where qe.questao_id = q.id and v2.concurso_id = r.concurso_id limit 1) qe on true "

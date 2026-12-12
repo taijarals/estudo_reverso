@@ -58,6 +58,16 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .r-Errado{color:var(--red);font-weight:700}.r-Em{color:var(--mute);font-weight:700}.r-Certo{font-weight:700}
 .pilha{display:flex;height:14px;margin-top:18px;background:var(--soft)}
 .pilha i{display:block;height:100%}.pilha .c{background:var(--ink)}.pilha .e{background:var(--red)}.pilha .b{background:var(--gray)}
+/* correção durante a rodada */
+.opcoes{display:grid;gap:10px;margin:16px 0 4px}
+.opcao{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);padding:12px 14px;cursor:pointer}
+.opcao:has(input:checked){border-color:var(--ink)}
+.opcao input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+.opcao b{display:block;font-weight:700}.opcao span{font-size:14px;color:var(--mute)}
+.fb{margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}
+.fb .veredito{font-variation-settings:"wdth" 112;font-weight:800;font-size:24px;margin:0}
+.fb .veredito.ok{color:var(--ink)}.fb .veredito.erro{color:var(--red)}.fb .veredito.branco{color:var(--mute)}
+.fb .linha-res{margin-top:4px}
 /* revisar */
 .qr{border-top:2px solid var(--ink);padding:16px 0 20px}
 .qr+.qr{margin-top:14px}
@@ -99,6 +109,29 @@ let A = null, ultimoTexto = '';
 // Respostas dadas nesta tela que o Streamlit ainda não confirmou. Sempre mandamos a lista inteira,
 // para nenhuma se perder se duas respostas saírem antes de o Streamlit terminar de gravar a primeira.
 const local = {}; let rodadaLocal = null, inicio = Date.now(), tamanho = null;
+// Correção durante a rodada: questão cujo resultado está na tela (null = nenhuma) e a última rodada recebida.
+let mostrando = null, ultRod = null;
+const MODOS = [
+  ['final', 'Tudo oculto até o fim', 'Você responde todas e vê o resultado só no final. É o mais parecido com a prova.'],
+  ['gabarito', 'Mostrar o gabarito', 'Depois de cada resposta, aparece se você acertou e qual era o gabarito.'],
+  ['completa', 'Mostrar o gabarito e a explicação', 'Depois de cada resposta, aparecem o gabarito, o porquê e os conceitos-chave.']];
+const modoSalvo = () => { try { const m = localStorage.getItem('er-correcao'); return MODOS.some(x => x[0] === m) ? m : 'final'; } catch { return 'final'; } };
+function perguntarModo(n, botao) {
+  const d = $('#dlg'), atual = modoSalvo();
+  $('#dlgc').innerHTML = `<p class="kicker">Antes de começar · ${plural(n, 'questão', 'questões')}</p><h2>Como você quer ver a correção?</h2>
+    <p class="sub">Em qualquer opção, o resultado completo da rodada aparece no final.</p>
+    <div class="opcoes" role="radiogroup">${MODOS.map(([v, t, e]) => `<label class="opcao"><input type="radio" name="modo" value="${v}"${v === atual ? ' checked' : ''}><span><b>${t}</b><span>${e}</span></span></label>`).join('')}</div>
+    <div class="acoes"><button class="cheio" id="confirmarModo">Começar</button><button class="ghost" id="cancelarModo">Voltar</button></div>`;
+  d.showModal();
+  $('#cancelarModo').onclick = () => d.close();
+  $('#confirmarModo').onclick = () => {
+    const m = d.querySelector('input[name=modo]:checked')?.value || 'final';
+    try { localStorage.setItem('er-correcao', m); } catch {}
+    d.close();
+    botao.disabled = true; botao.textContent = 'Montando a rodada…';
+    ER.enviar({acao: 'comecar', n, correcao: m});
+  };
+}
 
 function cabecalho(kicker, titulo, lede, extra) {
   return `<header class="band top"><p class="kicker">${esc(kicker)}</p><h1>${esc(titulo)}</h1>` +
@@ -113,6 +146,8 @@ function resolver(a) {
       'As rodadas deste concurso continuam entrando pelo caminho de antes. Os resultados aparecem no painel.');
     return;
   }
+  // se a correção da última questão ainda está na tela, ela fica até a pessoa seguir
+  if (mostrando && ultRod && a.tela !== 'rodada') return questao(ultRod);
   if (a.tela === 'resultado') return resultado(a);
   if (a.tela === 'rodada') return questao(a);
   // escolher o tamanho da rodada
@@ -139,21 +174,25 @@ function resolver(a) {
     app.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   const c = $('#comecar');
-  if (c) c.onclick = () => { c.disabled = true; c.textContent = 'Montando a rodada…'; ER.enviar({acao: 'comecar', n: tamanho}); };
+  if (c) c.onclick = () => perguntarModo(tamanho, c);
 }
 
 function questao(a) {
-  if (rodadaLocal !== a.rodada.id) { rodadaLocal = a.rodada.id; for (const q in local) delete local[q]; inicio = Date.now(); }
+  ultRod = a;
+  if (rodadaLocal !== a.rodada.id) { rodadaLocal = a.rodada.id; for (const q in local) delete local[q]; inicio = Date.now(); mostrando = null; }
   // o que já está gravado não precisa mais ser reenviado
   for (const it of a.itens) if (it.resposta && local[it.qid]) delete local[it.qid];
   const respondida = it => it.resposta || local[it.qid];
-  const q = a.itens.find(it => !respondida(it));
+  const emCorrecao = mostrando ? a.itens.find(it => it.qid === mostrando) : null;
+  if (mostrando && !emCorrecao) mostrando = null;
+  const q = emCorrecao || a.itens.find(it => !respondida(it));
   const feitas = a.itens.filter(respondida).length, total = a.itens.length;
   const prog = `<div class="prog" aria-label="${feitas} de ${total} respondidas">${a.itens.map(it => `<s class="${respondida(it) ? 'f' : it === q ? 'a' : ''}"></s>`).join('')}</div>`;
   if (!q) {
     app.innerHTML = cabecalho(`${a.rotulo} · ${a.rodada.codigo}`, 'Fechando a rodada…', 'Gravando as últimas respostas.', prog);
     return;
   }
+  if (emCorrecao) return correcao(a, q, prog, a.itens.indexOf(q) + 1, total);
   app.innerHTML = `<section class="band top"><p class="kicker">${esc(a.rotulo)} · ${esc(a.rodada.codigo)} · questão ${feitas + 1} de ${total}</p>${prog}
       <p class="meta" style="margin-top:32px"><span>${esc(q.prova)}</span><span>${esc(q.disciplina)}</span><span>${esc(q.codigo)} · ${esc(q.assunto)}</span></p>
       <p class="enun">${esc(q.enunciado)}</p>
@@ -168,6 +207,7 @@ function questao(a) {
     local[q.qid] = {qid: q.qid, resp: r, tempo: Math.round((Date.now() - inicio) / 1000)};
     inicio = Date.now();
     ER.enviar({acao: 'respostas', rodada: a.rodada.id, respostas: Object.values(local)});
+    if (a.correcao && a.correcao !== 'final') mostrando = q.qid;
     questao(a);
     try { window.frameElement.scrollIntoView({block: 'start'}); } catch {}
   };
@@ -177,6 +217,34 @@ function questao(a) {
     const r = {c: 'C', e: 'E', b: 'B'}[e.key.toLowerCase()];
     if (r && A && A.tela === 'rodada') { e.preventDefault(); responder(r); }
   };
+}
+
+// Resultado de uma questão logo depois da resposta (só quando a pessoa escolheu ver a correção).
+function correcao(a, q, prog, num, total) {
+  const resp = (local[q.qid] && local[q.qid].resp) || q.resposta;
+  const res = resp === 'B' ? 'branco' : resp === q.gabarito ? 'ok' : 'erro';
+  const ultima = !a.itens.some(it => it !== q && !(it.resposta || local[it.qid]));
+  const veredito = {ok: 'Você acertou', erro: 'Você errou', branco: 'Em branco'}[res];
+  app.innerHTML = `<section class="band top"><p class="kicker">${esc(a.rotulo)} · ${esc(a.rodada.codigo)} · questão ${num} de ${total}</p>${prog}
+      <p class="meta" style="margin-top:32px"><span>${esc(q.prova)}</span><span>${esc(q.disciplina)}</span><span>${esc(q.codigo)} · ${esc(q.assunto)}</span></p>
+      <p class="enun">${esc(q.enunciado)}</p>
+      <div class="fb" role="status">
+        <p class="veredito ${res}">${veredito}</p>
+        <p class="linha-res">Você marcou ${esc(RESP[resp] || resp)} · gabarito <b>${esc(RESP[q.gabarito] || '—')}</b></p>
+        ${q.justificativa ? `<div class="pq"><b>Por quê</b>${esc(q.justificativa)}</div>` : ''}
+        ${q.conceitos && q.conceitos.length ? `<div class="cc"><b>Conceitos-chave</b><dl>${q.conceitos.map(c => `<dt>${esc(c.nome)}</dt><dd>${esc(c.explicacao)}</dd>`).join('')}</dl></div>` : ''}
+        <div class="acoes"><button class="cheio" id="proxima">${ultima ? 'Ver o resultado da rodada' : 'Próxima questão'}</button></div>
+        <p class="dica">Tecla Enter também avança.</p>
+      </div>
+    </section>`;
+  const seguir = () => {
+    mostrando = null; inicio = Date.now(); document.onkeydown = null;
+    resolver(A);
+    try { window.frameElement.scrollIntoView({block: 'start'}); } catch {}
+  };
+  $('#proxima').onclick = seguir;
+  $('#proxima').focus({preventScroll: true});
+  document.onkeydown = e => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); seguir(); } };
 }
 
 function resultado(a) {
