@@ -37,6 +37,9 @@ header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecor
 [data-testid="stAppViewContainer"] > .main, section.main {padding: 0 !important;}
 [data-testid="stVerticalBlock"] {gap: 0 !important;}
 iframe {display: block; width: 100% !important; border: 0;}
+/* Enquanto a página recalcula (ex.: depois de cada resposta), o Streamlit esmaece tudo; aqui não. */
+[data-stale="true"], [data-stale="true"] * {opacity: 1 !important; transition: none !important;}
+[data-testid="stStatusWidget"] {display: none !important;}
 .st-key-barra {padding: 6px clamp(16px, 4vw, 64px); border-bottom: 1px solid rgba(128,128,128,.2);
                min-height: 40px;}
 .st-key-barra p, .st-key-barra a, .st-key-barra a span, .st-key-barra button p {font-size: 13px !important; margin: 0 !important;}

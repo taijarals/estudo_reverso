@@ -191,9 +191,32 @@ button.primario[disabled]{opacity:.5;cursor:default}
     if (link && link.erro) { irPara('entrar'); aviso(traduzir(link.erro), true); }
   };
 
+  // Python avisou que o token venceu: tenta renovar em silêncio antes de mostrar o formulário.
+  let renovando = false, tentativas = [];
+  const renovar = async () => {
+    if (renovando || !sb) return;
+    // proteção contra repetição: no máximo 2 renovações por minuto; depois, formulário
+    const agora = Date.now(); tentativas = tentativas.filter(t => agora - t < 60000);
+    if (tentativas.length >= 2) { mostrar(true); irPara('entrar'); aviso('Sua sessão expirou. Entre de novo.', true); return; }
+    tentativas.push(agora);
+    renovando = true;
+    mostrar(false);
+    try {
+      const { data, error } = await sb.auth.refreshSession();
+      if (!error && data && data.session) {
+        ultimoEnvio = undefined;
+        enviar(data.session.access_token, data.session.user && data.session.user.email);
+        return;
+      }
+    } catch {}
+    finally { renovando = false; }
+    mostrar(true); irPara('entrar'); aviso('Sua sessão expirou. Entre de novo.', true);
+  };
+
   const atualizarTela = () => {
     if (modo === 'novasenha') return mostrar(true);
     if (args.estado === 'ok') return mostrar(false);
+    if (args.estado === 'renovar') return renovar();
     mostrar(true);
     if (args.estado === 'negado') {
       $('#titulo').textContent = 'Este e-mail não tem acesso';

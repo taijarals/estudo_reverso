@@ -47,16 +47,25 @@ def _config_supabase() -> tuple[str, str] | None:
     return None
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+class _FalhaTemporaria(Exception):
+    """O servidor de login não respondeu direito (rede, limite, erro 5xx): não é sessão vencida."""
+
+
+@st.cache_data(ttl=600, show_spinner=False)
 def _email_do_token(url: str, chave: str, token: str) -> str | None:
-    """Pergunta ao Supabase a quem pertence o token. Token inválido ou vencido devolve None."""
+    """Pergunta ao Supabase a quem pertence o token. Token inválido ou vencido devolve None;
+    falha de rede ou do servidor levanta _FalhaTemporaria (e não fica em cache)."""
     req = urllib.request.Request(f"{url}/auth/v1/user",
                                  headers={"apikey": chave, "Authorization": f"Bearer {token}"})
     try:
-        with urllib.request.urlopen(req, timeout=10) as r:
+        with urllib.request.urlopen(req, timeout=8) as r:
             dados = json.load(r)
-    except urllib.error.HTTPError:
-        return None
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return None
+        raise _FalhaTemporaria(str(e))
+    except Exception as e:
+        raise _FalhaTemporaria(str(e))
     email = dados.get("email")
     return str(email).lower() if email else None
 
@@ -101,11 +110,20 @@ def exigir_usuario() -> dict:
             st.stop()
         try:
             email = _email_do_token(*cfg, token)
-        except Exception:
-            _componente(cfg, "login", mensagem="Não consegui falar com o servidor de login. Tente de novo.")
-            st.stop()
+            if email:
+                st.session_state["email_validado"] = email
+        except _FalhaTemporaria:
+            # rede instável no meio de uma rodada não pode derrubar ninguém: vale o último e-mail já
+            # confirmado nesta sessão; a conferência volta a ser feita na próxima página
+            email = st.session_state.get("email_validado")
+            if not email:
+                _componente(cfg, "login", mensagem="Não consegui falar com o servidor de login. Tente de novo.")
+                st.stop()
         if not email:
-            _componente(cfg, "login", mensagem="Sua sessão expirou. Entre de novo.")
+            # token vencido (expira a cada hora, ou o celular dormiu): o navegador renova a sessão
+            # sozinho e manda o token novo; o formulário só aparece se a renovação falhar
+            st.session_state.pop("token", None)
+            _componente(cfg, "renovar")
             st.stop()
 
     u = db.usuario_por_email(email)

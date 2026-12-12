@@ -288,8 +288,15 @@ def itens_rodada(rodada_id: int) -> pd.DataFrame:
 def responder(usuario_id: int, rodada_id: int, questao_id: int, resposta: str, tempo: int | None) -> int:
     faltam = _executar("select responder(%s, %s, %s, %s, %s)",
                        (usuario_id, rodada_id, questao_id, resposta, tempo)).fetchone()[0]
-    consulta.clear()
+    if faltam == 0:
+        consulta.clear()  # rodada fechada: painel e listas precisam ver o resultado novo
     return int(faltam)
+
+
+def respostas_rodada(rodada_id: int) -> dict[int, str]:
+    """Só as respostas já gravadas na rodada (consulta leve, usada a cada resposta)."""
+    cur = _executar("select questao_id, resposta from respostas where rodada_id = %s", (rodada_id,))
+    return {int(q): r for q, r in cur.fetchall()}
 
 
 def resultado_rodada(rodada_id: int) -> pd.DataFrame:

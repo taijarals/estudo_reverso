@@ -1,5 +1,9 @@
-"""Resolver: uma questão por vez, certo / errado / em branco. O gabarito só aparece na revisão.
-A tela é HTML (questoes/index.html), no estilo do painel; aqui só se buscam os dados e se gravam as ações."""
+"""Resolver: uma questão por vez, certo / errado / em branco.
+A tela é HTML (questoes/index.html), no estilo do painel; aqui só se buscam os dados e se gravam as ações.
+
+Desempenho: cada resposta faz o Streamlit rodar esta página de novo. Para isso ser rápido, a rodada em
+andamento (enunciados, gabaritos, explicações) fica guardada na sessão quando é aberta, e a cada resposta
+só se gravam as respostas novas, com uma consulta leve. Nada é gerado na hora: tudo já está no banco."""
 import json
 
 import streamlit as st
@@ -12,7 +16,26 @@ uid = int(u["id"])
 c = concurso_atual.obter()
 cid = int(c["id"])
 chave = f"resolver_{c['slug']}"
+ch_rod = f"{chave}_rodada"          # rodada em andamento guardada na sessão
 erro = None
+
+
+def _carregar_rodada(rod: dict) -> dict:
+    """Busca uma vez os itens da rodada e monta o que vai para a tela (gabarito só se a pessoa escolheu ver)."""
+    correcao = rod.get("correcao") or "final"
+    itens = []
+    for r in db.itens_rodada(int(rod["id"])).itertuples():
+        it = {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
+              "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
+              "resposta": r.resposta if isinstance(r.resposta, str) else None}
+        if correcao in ("gabarito", "completa"):
+            it["gabarito"] = r.gabarito
+        if correcao == "completa":
+            it["justificativa"] = r.justificativa if isinstance(r.justificativa, str) else ""
+            it["conceitos"] = r.conceitos if isinstance(r.conceitos, list) else json.loads(r.conceitos or "[]")
+        itens.append(it)
+    return {"id": int(rod["id"]), "codigo": rod["codigo"], "correcao": correcao, "itens": itens}
+
 
 # ---------- ação vinda da tela (cada uma tem um seq único) ----------
 acao = st.session_state.get(chave)
@@ -20,52 +43,53 @@ if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
     st.session_state[f"{chave}_seq"] = acao.get("seq")
     try:
         if acao["acao"] == "comecar":
+            st.session_state.pop(ch_rod, None)
             db.criar_rodada(uid, cid, int(acao["n"]), acao.get("correcao") or "final")
         elif acao["acao"] == "respostas":
             rid = int(acao["rodada"])
-            ja = db.itens_rodada(rid)
-            ja = set(ja.loc[ja["resposta"].notna(), "questao_id"].astype(int))
+            ja = db.respostas_rodada(rid)
             faltam = None
             for r in acao.get("respostas", []):
-                if int(r["qid"]) not in ja:
-                    faltam = db.responder(uid, rid, int(r["qid"]), r["resp"], r.get("tempo"))
+                q = int(r["qid"])
+                if q not in ja:
+                    faltam = db.responder(uid, rid, q, r["resp"], r.get("tempo"))
+                    ja[q] = r["resp"].upper()
+            rod = st.session_state.get(ch_rod)
+            if rod and rod["id"] == rid:
+                for it in rod["itens"]:
+                    it["resposta"] = ja.get(it["qid"], it["resposta"])
+                if all(it["resposta"] for it in rod["itens"]):
+                    faltam = 0
             if faltam == 0:
                 st.session_state["rodada_terminada"] = rid
+                st.session_state.pop(ch_rod, None)
         elif acao["acao"] == "nova":
             st.session_state.pop("rodada_terminada", None)
         elif acao["acao"] == "ir":
             st.switch_page("paginas/revisar.py" if acao.get("para") == "revisar" else "paginas/painel.py")
     except Exception as e:
         msg = str(e)
+        st.session_state.pop(ch_rod, None)  # na dúvida, relê a rodada do banco
         if "TRAVA_REVISAO" not in msg and "SEM_QUESTOES" not in msg:
             erro = msg.splitlines()[0]
 
 # ---------- dados da tela ----------
 dados = {"modo": "resolver", "rotulo": c["rotulo"]}
-if not db.usa_banco(cid):
+rod = st.session_state.get(ch_rod)
+if rod:
+    # caminho rápido: rodada já carregada nesta sessão, nenhuma consulta extra
+    dados.update(tela="rodada", correcao=rod["correcao"], rodada={"id": rod["id"], "codigo": rod["codigo"]},
+                 itens=rod["itens"])
+elif not db.usa_banco(cid):
     dados["tela"] = "sem_banco"
 else:
     sit = db.situacao(cid, uid)
-    rod = sit["rodada"]
     terminada = st.session_state.get("rodada_terminada")
-    if rod:
-        itens = db.itens_rodada(int(rod["id"]))
-        correcao = rod.get("correcao") or "final"
-
-        def item(r):
-            it = {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
-                  "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
-                  "resposta": r.resposta if isinstance(r.resposta, str) else None}
-            # o gabarito só vai para a tela se a pessoa escolheu ver a correção durante a rodada
-            if correcao in ("gabarito", "completa"):
-                it["gabarito"] = r.gabarito
-            if correcao == "completa":
-                it["justificativa"] = r.justificativa if isinstance(r.justificativa, str) else ""
-                it["conceitos"] = r.conceitos if isinstance(r.conceitos, list) else json.loads(r.conceitos or "[]")
-            return it
-
-        dados.update(tela="rodada", correcao=correcao, rodada={"id": int(rod["id"]), "codigo": rod["codigo"]},
-                     itens=[item(r) for r in itens.itertuples()])
+    if sit["rodada"]:
+        rod = _carregar_rodada(sit["rodada"])
+        st.session_state[ch_rod] = rod
+        dados.update(tela="rodada", correcao=rod["correcao"], rodada={"id": rod["id"], "codigo": rod["codigo"]},
+                     itens=rod["itens"])
     elif terminada:
         res = db.resultado_rodada(terminada)
         cont = res["resultado"].value_counts()
