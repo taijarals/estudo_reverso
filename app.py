@@ -1,7 +1,28 @@
 """Estudo Reverso — o painel de sempre, com login (Supabase Auth) e dados de cada usuário."""
+import importlib
+import os
+import sys
+
 import streamlit as st
 
 from lib import acesso
+
+
+def _recarregar_lib():
+    """O Streamlit Cloud atualiza os arquivos a cada push, mas mantém na memória os módulos de lib/ já
+    importados, e as páginas novas passavam a chamar funções antigas. Aqui cada módulo é recarregado
+    quando o arquivo dele muda (ou na primeira vez que esta checagem roda num processo já aberto)."""
+    for nome in ("lib.db", "lib.concurso_atual", "lib.acesso"):
+        m = sys.modules.get(nome)
+        if not m or not getattr(m, "__file__", None):
+            continue
+        t = os.path.getmtime(m.__file__)
+        if getattr(m, "_carregado_em", None) != t:
+            importlib.reload(m)
+            m._carregado_em = t
+
+
+_recarregar_lib()
 
 st.set_page_config(page_title="Estudo Reverso", page_icon="🔁", layout="wide",
                    initial_sidebar_state="collapsed")
