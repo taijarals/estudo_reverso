@@ -143,7 +143,7 @@ def atualizar_usuario(usuario_id: int, nome: str | None, ativo: bool, admin: boo
 
 def concurso(slug: str) -> dict | None:
     df = consulta("select id, slug, nome, coalesce(rotulo, nome) as rotulo, cargo, banca, data_prova, "
-                  "pontos_total, minimo_total from concursos where slug = %s and ativo", (slug,))
+                  "pontos_total, minimo_total, penaliza_erro from concursos where slug = %s and ativo", (slug,))
     return None if df.empty else df.iloc[0].to_dict()
 
 
@@ -155,8 +155,10 @@ def concursos_do_usuario(usuario_id: int) -> pd.DataFrame:
         "(select count(distinct r.id) from rodadas r where r.concurso_id = c.id and r.usuario_id = %s) as rodadas, "
         "(select count(*) from v_questoes q where q.concurso_id = c.id and q.usuario_id = %s "
         "  and q.resultado is not null) as questoes, "
-        "(select avg(case q.resultado when 'Certo' then 1 when 'Errado' then -1 else 0 end) "
-        "   from v_questoes q where q.concurso_id = c.id and q.usuario_id = %s and q.resultado is not null) as liquido "
+        "(select avg(case q.resultado when 'Certo' then 1 when 'Errado' then case when c.penaliza_erro then -1 else 0 end "
+        "            else 0 end) "
+        "   from v_questoes q where q.concurso_id = c.id and q.usuario_id = %s and q.resultado is not null) as liquido, "
+        "c.penaliza_erro "
         "from concursos c where c.ativo order by c.ordem, c.nome", (usuario_id, usuario_id, usuario_id))
 
 
@@ -171,6 +173,7 @@ def config_concurso(c: dict) -> dict:
         "cargo": c.get("cargo"),
         "pontos_total": num(c.get("pontos_total")),
         "minimo_total": num(c.get("minimo_total")),
+        "penaliza": bool(c.get("penaliza_erro", True)),
         "provas": [{k: (None if (isinstance(v, float) and v != v) else v) for k, v in r.items()}
                    for r in provas.to_dict("records")],
     }
@@ -186,7 +189,15 @@ def dados_painel(c: dict, usuario_id: int) -> dict:
     historico = consulta(
         "select rodada, coalesce(to_char(data, 'DD/MM/YYYY'), '') as data, numero::text as questao, "
         "codigo, coalesce(subitem, '') as subitem, prova, disciplina, assunto, coalesce(tema, '') as tema, "
-        "enunciado, gabarito, resposta, coalesce(observacao, '') as observacao "
+        "enunciado, "
+        # nas de múltipla escolha, o painel recebe o resultado como C/E/B (as contas são as mesmas)
+        # e as letras de verdade à parte, só para mostrar
+        "case when tipo = 'me' then 'C' else gabarito end as gabarito, "
+        "case when tipo = 'me' then case resultado when 'Certo' then 'C' when 'Errado' then 'E' else 'B' end "
+        "     else resposta end as resposta, "
+        "case when tipo = 'me' then gabarito else '' end as letra_gab, "
+        "case when tipo = 'me' then resposta else '' end as letra_resp, "
+        "coalesce(observacao, '') as observacao "
         "from v_questoes where concurso_id = %s and usuario_id = %s and resposta is not null "
         "order by rodada, numero", (concurso_id, usuario_id))
     subitens = consulta(
@@ -244,26 +255,31 @@ def usa_banco(concurso_id: int) -> bool:
 
 def situacao(concurso_id: int, usuario_id: int) -> dict:
     """Rodada em andamento, questões inéditas para a pessoa e revisão pendente (com a trava)."""
-    em_and = ler("select r.id, r.codigo, r.correcao, count(ri.*) as total, count(re.*) as respondidas "
+    em_and = ler("select r.id, r.codigo, r.correcao, r.tipo, count(ri.*) as total, count(re.*) as respondidas "
                  "from rodadas r join rodada_itens ri on ri.rodada_id = r.id "
                  "left join respostas re on re.rodada_id = ri.rodada_id and re.questao_id = ri.questao_id "
                  "where r.usuario_id = %s and r.concurso_id = %s and r.status = 'em_andamento' "
                  "group by r.id order by r.id desc limit 1", (usuario_id, concurso_id))
-    disp = ler("select count(distinct b.questao_id) as n from v_banco b where b.concurso_id = %s and b.status = 'ativa' "
+    disp = ler("select q.tipo, count(distinct b.questao_id) as n from v_banco b join questoes q on q.id = b.questao_id "
+               "where b.concurso_id = %s and b.status = 'ativa' "
                "and not exists (select 1 from respostas re join rodadas r on r.id = re.rodada_id "
-               "                where r.usuario_id = %s and re.questao_id = b.questao_id)", (concurso_id, usuario_id))
+               "                where r.usuario_id = %s and re.questao_id = b.questao_id) group by q.tipo",
+               (concurso_id, usuario_id))
+    por_tipo = {r["tipo"]: int(r["n"]) for r in disp.to_dict("records")}
     cfg = ler("select trava_revisao from geracao_config where concurso_id = %s", (concurso_id,))
     pend = _executar("select pendencias_revisao(%s, %s::smallint)", (usuario_id, concurso_id)).fetchone()[0]
     return {
         "rodada": None if em_and.empty else em_and.iloc[0].to_dict(),
-        "disponiveis": int(disp.iloc[0]["n"]),
+        "disponiveis": por_tipo.get("ce", 0),
+        "disponiveis_me": por_tipo.get("me", 0),
         "pendentes": int(pend),
         "trava": int(cfg.iloc[0]["trava_revisao"]) if not cfg.empty else 30,
     }
 
 
-def criar_rodada(usuario_id: int, concurso_id: int, n: int, correcao: str = "final") -> int:
-    rid = _executar("select criar_rodada(%s, %s::smallint, %s)", (usuario_id, concurso_id, n)).fetchone()[0]
+def criar_rodada(usuario_id: int, concurso_id: int, n: int, correcao: str = "final", tipo: str = "ce") -> int:
+    tipo = tipo if tipo in ("ce", "me") else "ce"
+    rid = _executar("select criar_rodada(%s, %s::smallint, %s, %s)", (usuario_id, concurso_id, n, tipo)).fetchone()[0]
     if correcao in ("gabarito", "completa"):
         _executar("update rodadas set correcao = %s where id = %s and usuario_id = %s", (correcao, rid, usuario_id))
     consulta.clear()
@@ -272,7 +288,9 @@ def criar_rodada(usuario_id: int, concurso_id: int, n: int, correcao: str = "fin
 
 def itens_rodada(rodada_id: int) -> pd.DataFrame:
     return ler("select ri.numero, q.id as questao_id, q.enunciado, va.prova, va.disciplina, va.codigo, va.assunto, "
-               "re.resposta, q.gabarito, q.justificativa, "
+               "re.resposta, q.gabarito, q.justificativa, q.tipo, "
+               "coalesce((select json_agg(json_build_object('letra', a.letra, 'texto', a.texto, 'explicacao', a.explicacao) "
+               "          order by a.letra) from alternativas a where a.questao_id = q.id), '[]'::json) as alternativas, "
                "coalesce((select json_agg(json_build_object('nome', c.nome, 'explicacao', coalesce(qc.explicacao, c.explicacao)) "
                "          order by c.nome) from questao_conceitos qc join conceitos c on c.id = qc.conceito_id "
                "          where qc.questao_id = q.id), '[]'::json) as conceitos "
@@ -309,7 +327,9 @@ def para_revisar(concurso_id: int, usuario_id: int, incluir_revisadas: bool) -> 
     return ler(
         "select v.questao_id, v.rodada, v.numero, v.codigo, v.assunto, v.disciplina, v.prova, v.subitem, v.tema, "
         "v.enunciado, v.gabarito, v.resposta, v.resultado, v.justificativa, v.revisada, v.rodada_id, "
-        "q.status as questao_status, "
+        "q.status as questao_status, q.tipo, "
+        "coalesce((select json_agg(json_build_object('letra', a.letra, 'texto', a.texto, 'explicacao', a.explicacao) "
+        "          order by a.letra) from alternativas a where a.questao_id = q.id), '[]'::json) as alternativas, "
         "coalesce((select json_agg(json_build_object('nome', c.nome, 'explicacao', coalesce(qc.explicacao, c.explicacao)) "
         "          order by c.nome) from questao_conceitos qc join conceitos c on c.id = qc.conceito_id "
         "          where qc.questao_id = v.questao_id), '[]'::json) as conceitos "

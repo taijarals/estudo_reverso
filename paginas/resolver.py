@@ -23,18 +23,25 @@ erro = None
 def _carregar_rodada(rod: dict) -> dict:
     """Busca uma vez os itens da rodada e monta o que vai para a tela (gabarito só se a pessoa escolheu ver)."""
     correcao = rod.get("correcao") or "final"
+    tipo = rod.get("tipo") or "ce"
     itens = []
     for r in db.itens_rodada(int(rod["id"])).itertuples():
         it = {"qid": int(r.questao_id), "numero": int(r.numero), "enunciado": r.enunciado, "prova": r.prova,
               "disciplina": r.disciplina, "codigo": r.codigo, "assunto": r.assunto,
-              "resposta": r.resposta if isinstance(r.resposta, str) else None}
+              "resposta": r.resposta if isinstance(r.resposta, str) else None, "tipo": r.tipo}
+        if r.tipo == "me":
+            alts = r.alternativas if isinstance(r.alternativas, list) else json.loads(r.alternativas or "[]")
+            # o texto das alternativas sempre vai; a explicação de cada uma só no modo "completa"
+            it["alternativas"] = [{"letra": a["letra"], "texto": a["texto"],
+                                   **({"explicacao": a.get("explicacao") or ""} if correcao == "completa" else {})}
+                                  for a in alts]
         if correcao in ("gabarito", "completa"):
             it["gabarito"] = r.gabarito
         if correcao == "completa":
             it["justificativa"] = r.justificativa if isinstance(r.justificativa, str) else ""
             it["conceitos"] = r.conceitos if isinstance(r.conceitos, list) else json.loads(r.conceitos or "[]")
         itens.append(it)
-    return {"id": int(rod["id"]), "codigo": rod["codigo"], "correcao": correcao, "itens": itens}
+    return {"id": int(rod["id"]), "codigo": rod["codigo"], "correcao": correcao, "tipo": tipo, "itens": itens}
 
 
 # ---------- ação vinda da tela (cada uma tem um seq único) ----------
@@ -44,7 +51,7 @@ if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
     try:
         if acao["acao"] == "comecar":
             st.session_state.pop(ch_rod, None)
-            db.criar_rodada(uid, cid, int(acao["n"]), acao.get("correcao") or "final")
+            db.criar_rodada(uid, cid, int(acao["n"]), acao.get("correcao") or "final", acao.get("tipo") or "ce")
         elif acao["acao"] == "respostas":
             rid = int(acao["rodada"])
             ja = db.respostas_rodada(rid)
@@ -74,7 +81,8 @@ if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
             erro = msg.splitlines()[0]
 
 # ---------- dados da tela ----------
-dados = {"modo": "resolver", "rotulo": c["rotulo"]}
+penaliza = bool(c.get("penaliza_erro", True))
+dados = {"modo": "resolver", "rotulo": c["rotulo"], "penaliza": penaliza, "banca": c.get("banca") or ""}
 rod = st.session_state.get(ch_rod)
 if rod:
     # caminho rápido: rodada já carregada nesta sessão, nenhuma consulta extra
@@ -99,7 +107,8 @@ else:
                      lista=[{"numero": int(r.numero), "codigo": r.codigo, "assunto": r.assunto, "resultado": r.resultado}
                             for r in res.itertuples()])
     else:
-        dados.update(tela="escolher", disponiveis=sit["disponiveis"], pendentes=sit["pendentes"], trava=sit["trava"])
+        dados.update(tela="escolher", disponiveis=sit["disponiveis"], disponiveis_me=sit.get("disponiveis_me", 0),
+                     pendentes=sit["pendentes"], trava=sit["trava"])
 
 if erro:
     st.error(f"Não consegui gravar: {erro}")

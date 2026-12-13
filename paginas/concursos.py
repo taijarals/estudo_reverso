@@ -28,7 +28,7 @@ def resumo(r) -> str:
     else:
         partes.append(f"{int(r.rodadas)} rodada{'s' if r.rodadas != 1 else ''} · {int(r.questoes)} questões")
         if r.liquido is not None and r.liquido == r.liquido:
-            partes.append(f"{float(r.liquido) * 100:.0f}% líquido")
+            partes.append(f"{float(r.liquido) * 100:.0f}% " + ("líquido" if r.penaliza_erro else "de acerto"))
     if r.data_prova is not None and r.data_prova == r.data_prova:
         dias = (r.data_prova - dt.date.today()).days
         if dias > 0:

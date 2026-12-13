@@ -50,13 +50,14 @@ def _conceitos(v):
 
 
 dados = {
-    "modo": "revisar", "rotulo": c["rotulo"], "trava": sit["trava"] if sit else None,
+    "modo": "revisar", "rotulo": c["rotulo"], "penaliza": bool(c.get("penaliza_erro", True)), "trava": sit["trava"] if sit else None,
     "itens": [{
         "qid": int(r.questao_id), "rodada": r.rodada, "numero": int(r.numero), "codigo": r.codigo,
         "assunto": r.assunto, "subitem": r.subitem if isinstance(r.subitem, str) else None,
         "enunciado": r.enunciado, "gabarito": r.gabarito, "resposta": r.resposta, "resultado": r.resultado,
         "justificativa": r.justificativa if isinstance(r.justificativa, str) else "",
         "conceitos": _conceitos(r.conceitos), "revisada": bool(r.revisada), "status": r.questao_status,
+        "tipo": r.tipo, "alternativas": _conceitos(r.alternativas),
     } for r in df.itertuples()],
 }
 if erro:
