@@ -265,6 +265,8 @@ Para cada uma, analise a questão e o motivo e decida:
   e acrescente à justificativa uma frase respondendo ao motivo da contestação.
 - **corrigida** (dá para consertar): ajuste `enunciado`, `gabarito` e(ou) `justificativa` e volte o status
   para `'ativa'`. Se o gabarito mudar, deixe isso claro no início da justificativa.
+  Numa questão de múltipla escolha (`tipo = 'me'`), a correção pode incluir as alternativas:
+  `update estudo_reverso.alternativas set texto = …, explicacao = … where questao_id = … and letra = '…';`
 - **retirada** (não tem conserto): `update estudo_reverso.questoes set status = 'retirada' where id = …;`
 
 Depois: `update estudo_reverso.contestacoes set resolvida_em = now(), decisao = '…' where id = …;`
