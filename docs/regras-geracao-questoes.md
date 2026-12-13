@@ -15,9 +15,49 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
 ## O método (por que as questões existem)
 
 Estudo reverso: a pessoa faz questões para descobrir o que estudar. Acerto = domina; erro = precisa
-recalibrar; em branco = lacuna. As questões são **Certo/Errado no estilo Cebraspe**, mesmo que a prova real
-seja de outra banca. Cada questão precisa ensinar algo na revisão: por isso a justificativa e os
-conceitos-chave são tão importantes quanto o enunciado.
+recalibrar; em branco ("não sei") = lacuna. Cada questão precisa ensinar algo na revisão: por isso a
+justificativa e os conceitos-chave são tão importantes quanto o enunciado.
+
+Há dois tipos de questão, e os dois devem soar como a **banca real** do concurso (veja "Perfil de cada
+banca", abaixo):
+
+- **Certo/Errado (`"tipo": "ce"`) — o diagnóstico.** Uma afirmação, um ponto do edital. É o tipo principal,
+  porque mostra com precisão o que a pessoa não domina. Mesmo quando a prova real é de múltipla escolha,
+  escreva cada item **como se fosse uma alternativa daquela banca**: mesmo tipo de pegadinha, mesmo grau de
+  literalidade, mesmos temas preferidos.
+- **Múltipla escolha (`"tipo": "me"`) — o simulado no formato da prova.** Cinco alternativas (A a E), uma
+  correta, no estilo da banca. Serve para treinar leitura, eliminação e ritmo. Só para concursos cuja prova
+  real é de múltipla escolha (hoje: DPE RN-26 e SAEB 26). Na CGU (Cebraspe C/E), só `ce`.
+
+## Perfil de cada banca
+
+Consulte `select slug, banca, penaliza_erro from estudo_reverso.concursos;`. `penaliza_erro = false` quer dizer
+que na prova real errar não desconta.
+
+**DPE RN-26 — Cebraspe, múltipla escolha (5 opções, uma correta, erro não desconta; 100 questões em 4 grupos).**
+O padrão das provas de Defensor do Cebraspe (DPE AC 2024, DPE RO 2022, DPE PE e DPE AL 2017):
+- Muita **"Situação hipotética"**: um caso curto com nomes (João procurou a Defensoria…) seguido de "Nessa
+  situação hipotética, à luz da jurisprudência do STF/STJ, assinale a opção correta" ou "…a modalidade de
+  intervenção é".
+- Peso forte de **jurisprudência** (STF, STJ, repetitivos, repercussão geral), além da lei seca.
+- Perspectiva **institucional e crítica** da Defensoria: prerrogativas, autonomia, atuação coletiva e
+  estratégica, vulnerabilidades, criminologia crítica, garantismo.
+- Alternativas longas e próximas entre si; as erradas costumam trocar um requisito, um prazo, a competência
+  ou o entendimento do tribunal (STF × STJ, tese superada × atual).
+
+**SAEB 26 — Cesgranrio, múltipla escolha (5 opções, erro não desconta; 40 gerais × 1 + 60 específicas × 2).**
+Padrões medidos na prova do CNU 2024, Bloco 7 (Gestão Governamental, também Cesgranrio):
+- Cerca de 40% das questões são de **literalidade de lei** (artigo, prazo, número exato); os distratores
+  trocam só o número, o prazo ou o marco (ex.: posse × publicação).
+- Cerca de 35% são **conceituais/de autor** (Chiavenato, Kingdon, Secchi, Weber, Bresser-Pereira, Ipea):
+  "qual conceito corresponde à descrição".
+- Cerca de 20% têm **comando negativo** ("exceto", "incorreta"): lista de afirmações certas com uma trocada.
+- Também aparecem: **I, II e III** ("está correto o que se afirma em"), **casos curtos** com um ator e uma
+  regra a aplicar, **termo × definição** (BSC × OKR, tipos de accountability) e, em específicas, **contas
+  simples** com tabela (média, mediana, percentual).
+- Distratores plausíveis: **ator ou instituição trocada** (Congresso × Tribunal de Contas), princípio vizinho,
+  palavras absolutas ("sempre", "apenas", "independentemente").
+- Enunciados objetivos e curtos; pouca jurisprudência; Português centrado em interpretação de texto.
 
 ## Passo 1 — Quantas questões posso cadastrar hoje
 
@@ -103,7 +143,10 @@ order by 1;
 
 ## Passo 4 — Escrever as questões
 
-**Enunciado (Certo/Errado, estilo Cebraspe)**
+**Divisão por tipo em cada execução** (concursos de múltipla escolha): cerca de **70% `ce`** e **30% `me`**
+(numa execução de 20: 14 + 6). Na CGU, 100% `ce`.
+
+**Enunciado Certo/Errado (`ce`)** — no estilo da banca do concurso (veja o perfil)
 - Uma afirmação para julgar como certa ou errada. Prefira **situações concretas** (casos práticos de
   atuação da Defensoria, do processo, da administração pública) a definições soltas.
 - O conteúdo tem de estar **dentro do texto do tópico** (ou do subitem) do edital.
@@ -119,9 +162,24 @@ order by 1;
   gabarito, descarte a questão** — é melhor cadastrar menos do que cadastrar errado.
 - Normas estaduais (Bahia, Rio Grande do Norte) e decretos recentes citados no edital: só escreva sobre o
   que você conhece com segurança. Se o tópico depende de norma que você não domina, escolha outro tópico.
-- O estilo é sempre Certo/Errado, mesmo quando a banca real for outra (o SAEB é Cesgranrio, múltipla
-  escolha): o método do Estudo Reverso é julgar afirmações.
+- Na DPE, prefira itens em forma de situação hipotética e jurisprudência; no SAEB, itens com a cara de uma
+  alternativa da Cesgranrio (literalidade, número trocado, ator trocado, conceito de autor).
 - Até 90 palavras. Sem "assinale", sem alternativas.
+
+**Questão de múltipla escolha (`me`)** — o simulado no formato da prova
+- Comando no padrão da banca: "assinale a opção correta", "…é correto afirmar que", "…exceto", "está correto o
+  que se afirma em" (com itens I, II e III no enunciado) ou uma situação hipotética seguida do comando.
+- **Um tópico do edital por questão** (o `assunto`), para o diagnóstico continuar preciso. As cinco
+  alternativas giram em torno dele.
+- Exatamente **uma** alternativa correta; as outras quatro erradas por **um** motivo cada, claro e
+  verificável (nada de alternativa "meio certa"). Distribua o gabarito entre A e E ao longo das execuções.
+- Até 120 palavras no enunciado; alternativas de uma a três linhas, com tamanhos parecidos (a certa não pode
+  ser a mais longa por hábito).
+- `justificativa`: comece com **"Gabarito X."** e explique em 2 a 4 frases por que ela é a certa.
+- `alternativas`: as cinco, cada uma com `explicacao` de uma frase: na certa, por que está certa; nas
+  erradas, **o que está trocado** e qual seria o correto. É essa explicação que aparece na revisão quando a
+  pessoa marca a alternativa errada.
+- Cerca de 20% com comando negativo ("exceto"/"incorreta"), como na banca.
 
 **Justificativa (o "Por quê" da revisão)** — no estilo das revisões feitas no chat: curta e didática.
 - Comece com **"Certo."** ou **"Errado."**.
@@ -164,8 +222,31 @@ select estudo_reverso.cadastrar_questoes('dpe-rn-2026', $json$[
 ]$json$::json);
 ```
 
+Questão de múltipla escolha, no mesmo array:
+
+```json
+  {
+    "tipo": "me",
+    "assunto": "9.2", "subitem": null,
+    "classificacao": {"disciplina": "Administração Financeira e Orçamentária", "assunto": "Planejamento e orçamento", "subassunto": "Lei de diretrizes orçamentárias"},
+    "tema": "Conteúdo da LDO", "dificuldade": 2,
+    "enunciado": "De acordo com a Constituição Federal, a lei de diretrizes orçamentárias",
+    "gabarito": "C",
+    "justificativa": "Gabarito C. …",
+    "alternativas": [
+      {"letra": "A", "texto": "…", "explicacao": "Errada: … (isso é do PPA)."},
+      {"letra": "B", "texto": "…", "explicacao": "Errada: …"},
+      {"letra": "C", "texto": "…", "explicacao": "Correta: art. 165, § 2º, da CF."},
+      {"letra": "D", "texto": "…", "explicacao": "Errada: …"},
+      {"letra": "E", "texto": "…", "explicacao": "Errada: …"}
+    ],
+    "conceitos": [{"nome": "Lei de diretrizes orçamentárias", "explicacao": "…"}]
+  }
+```
+
+- `tipo` = `"ce"` (padrão, pode omitir) ou `"me"`.
 - `assunto` = código do tópico (ex.: `G2.1.9`); `subitem` = código do subitem (ex.: `G3.3.1.5`) ou `null`.
-- `gabarito` = `"C"` ou `"E"`.
+- `gabarito` = `"C"` ou `"E"` nas `ce`; `"A"` a `"E"` nas `me` (e `alternativas` com as cinco letras).
 - A função devolve `cadastradas`, `ignoradas` e os motivos (limite, assunto inexistente, campos
   obrigatórios, enunciado repetido). Se algo for ignorado por erro seu, corrija e mande **só** as
   corrigidas (respeitando o que ainda couber em `pode_cadastrar`).
