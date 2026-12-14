@@ -10,6 +10,9 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
   Confirme a lista em cada execução com
   `select c.slug, c.banca from estudo_reverso.geracao_config g join estudo_reverso.concursos c on c.id = g.concurso_id where g.ativo;`
   e repita os passos 1 a 6 para cada um. Nas consultas abaixo, troque `'dpe-rn-2026'` pelo slug da vez.
+  **Exceção: cada concurso pode ter a sua própria tarefa agendada.** Se o prompt da tarefa disser quais
+  concursos ela gera (ex.: "só `dpe-rn-2026`" ou "só `saeb-2026`"), gere apenas esses. Hoje o SAEB 26 tem
+  tarefa própria (projeto EPPGG_Estudo_reverso) e a tarefa "Gerar questões DPE RN-26" cuida só da DPE.
 - Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
 ## O método (por que as questões existem)
@@ -66,7 +69,7 @@ Padrões medidos na prova do CNU 2024, Bloco 7 (Gestão Governamental, também C
 select estudo_reverso.status_banco('dpe-rn-2026');
 ```
 
-- `pode_cadastrar` = quantas questões cabem agora. Ele já respeita o limite diário (`por_dia`, hoje 20) e o
+- `pode_cadastrar` = quantas questões cabem agora. Ele já respeita o limite diário (`por_dia`, hoje 40 na DPE RN-26 e no SAEB 26) e o
   limite de **200 inéditas** (questões que nenhum usuário resolveu).
 - Se `pode_cadastrar` for 0, **não gere nada**: vá direto ao Passo 6 (contestações) e encerre.
 - Nunca tente cadastrar mais do que `pode_cadastrar`. A função de cadastro recusa o excedente.
@@ -99,17 +102,17 @@ Critérios, nesta ordem:
 
 1. **Equilíbrio entre as provas do concurso, proporcional ao que cada uma vale** (itens × peso, na tabela
    `estudo_reverso.provas`). Na DPE RN-26 os grupos G1 a G4 valem o mesmo: divida igualmente.
-   **No SAEB 26 cada execução de 20 é um bloco exato da prova real (1/5 dela)**, porque o app monta as rodadas
-   do SAEB nessa mesma proporção (`criador_rodada = 'proporcional'`) e só consegue montá-las se todas as
-   disciplinas tiverem questões novas:
+   **No SAEB 26 cada execução é feita de blocos exatos da prova real (1 bloco = 20 questões = 1/5 da prova)**,
+   porque o app monta as rodadas do SAEB nessa mesma proporção (`criador_rodada = 'proporcional'`) e só
+   consegue montá-las se todas as disciplinas tiverem questões novas. Com `pode_cadastrar` = 40, são 2 blocos:
 
-   | Prova | Questões por execução de 20 |
-   | --- | --- |
-   | LP (Língua Portuguesa) | 2 |
-   | DC, DA, AP, EIP, DCD, EC (cada) | 1 |
-   | GG, PGE, PP, FP (cada) | 3 |
+   | Prova | Por bloco de 20 | Numa execução de 40 |
+   | --- | --- | --- |
+   | LP (Língua Portuguesa) | 2 | 4 |
+   | DC, DA, AP, EIP, DCD, EC (cada) | 1 | 2 |
+   | GG, PGE, PP, FP (cada) | 3 | 6 |
 
-   Se `pode_cadastrar` for menor que 20, mantenha a mesma ordem de prioridade: primeiro complete as provas
+   Se `pode_cadastrar` não for múltiplo de 20, mantenha a mesma ordem de prioridade: primeiro complete as provas
    com **menos questões inéditas** em relação à cota (consulte
    `select * from estudo_reverso.disponiveis_por_prova(1, (select id from estudo_reverso.concursos where slug = 'saeb-2026'), 'ce');`),
    começando por LP, que tem cota 2.
