@@ -365,3 +365,11 @@ def contestar(usuario_id: int, questao_id: int, motivo: str) -> None:
     escrever("insert into contestacoes (questao_id, usuario_id, motivo) values (%s, %s, %s)",
              (questao_id, usuario_id, motivo.strip() or None))
     escrever("update questoes set status = 'contestada' where id = %s and status = 'ativa'", (questao_id,))
+
+
+# ---------- relatórios de desempenho (a cada 5 dias, feitos pela tarefa agendada) ----------
+
+def relatorios(concurso_id: int, usuario_id: int) -> pd.DataFrame:
+    return ler("select id, periodo_inicio, periodo_fim, respostas, certas, erradas, brancos, conteudo "
+               "from relatorios where concurso_id = %s and usuario_id = %s order by periodo_fim desc",
+               (concurso_id, usuario_id))

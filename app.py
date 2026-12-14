@@ -64,6 +64,9 @@ iframe {display: block; width: 100% !important; border: 0;}
 [class*="st-key-abrir_"] button:hover p {color: #fff;}
 .er-resumo {font-family: Archivo, system-ui, sans-serif; font-size: 13px; color: #6b6b6b; margin: 8px 2px 0;}
 @media (max-width: 560px) {.er-quem {display: none;}}
+.st-key-pagina_relatorios {max-width: 820px; margin: 0 auto; padding: 24px 20px 48px;
+  font-family: Archivo, system-ui, sans-serif;}
+.st-key-pagina_relatorios [data-testid="stVerticalBlock"] {gap: 10px !important;}
 .st-key-pagina_usuarios {max-width: 880px; margin: 0 auto; padding: 24px 20px 48px;}
 .st-key-pagina_usuarios [data-testid="stVerticalBlock"] {gap: 14px !important;}
 </style>
@@ -74,13 +77,14 @@ pg_concursos = st.Page("paginas/concursos.py", title="Concursos", default=True)
 pg_painel = st.Page("paginas/painel.py", title="Painel", url_path="painel")
 pg_resolver = st.Page("paginas/resolver.py", title="Resolver", url_path="resolver")
 pg_revisar = st.Page("paginas/revisar.py", title="Revisar", url_path="revisar")
+pg_relatorios = st.Page("paginas/relatorios.py", title="Relatórios", url_path="relatorios")
 pg_usuarios = st.Page("paginas/usuarios.py", title="Usuários", url_path="usuarios")  # a página confere se é admin
-nav = st.navigation([pg_concursos, pg_painel, pg_resolver, pg_revisar, pg_usuarios], position="hidden")
+nav = st.navigation([pg_concursos, pg_painel, pg_resolver, pg_revisar, pg_relatorios, pg_usuarios], position="hidden")
 
 usuario = acesso.exigir_usuario()
 st.session_state["usuario"] = usuario
 
-if nav.title in ("Painel", "Resolver", "Revisar"):
+if nav.title in ("Painel", "Resolver", "Revisar", "Relatórios"):
     from lib import db
     _slug = st.query_params.get("c") or st.session_state.get("concurso")
     _c = db.concurso(_slug) if _slug else None
@@ -88,5 +92,6 @@ if nav.title in ("Painel", "Resolver", "Revisar"):
     st.session_state["concurso_banco"] = bool(_c and db.usa_banco(int(_c["id"])))
 
 acesso.barra(usuario, atual=nav.title, pg_concursos=pg_concursos, pg_usuarios=pg_usuarios,
-             paginas_concurso={"Painel": pg_painel, "Resolver": pg_resolver, "Revisar": pg_revisar})
+             paginas_concurso={"Painel": pg_painel, "Resolver": pg_resolver, "Revisar": pg_revisar,
+                               "Relatórios": pg_relatorios})
 nav.run()

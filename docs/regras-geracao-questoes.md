@@ -357,9 +357,46 @@ Depois: `update estudo_reverso.contestacoes set resolvida_em = now(), decisao = 
 
 ## Passo 7 — Relato final
 
+Faça o Passo 8 (relatórios) antes de escrever este relato.
+
 Na DPE, inclua quantas questões de jurisprudência recente entraram (e quantas foram descartadas por falta de
 conferência).
 
 Termine com um resumo curto: quantas questões foram cadastradas por grupo, quais tópicos, quantas foram
 descartadas por dúvida no gabarito, e as contestações resolvidas (com a decisão). Se `pode_cadastrar` era 0,
 diga só isso e o estado do banco (inéditas, contestadas).
+
+## Passo 8 — Relatório de desempenho (a cada 5 dias, por usuário e concurso)
+
+Vale para **todo concurso que a tarefa gera** (DPE RN-26, SAEB 26 e os que vierem). O relatório tem **formato
+padrão**: as seções e os números são montados pelo banco, sempre iguais para qualquer usuário e concurso. A tarefa
+só escreve o comentário final. Faça este passo **depois** do Passo 6 e **antes** de escrever o relato do Passo 7.
+
+1. Veja quem precisa de relatório hoje:
+   ```sql
+   select * from estudo_reverso.relatorios_pendentes('dpe-rn-2026');
+   ```
+   Cada linha é um usuário com respostas novas e 5 dias desde o último relatório (ou desde a primeira resposta,
+   se ainda não teve nenhum). Se não vier nenhuma linha, pule este passo.
+2. Para cada linha, monte o relatório padrão, usando o `desde` e o `ate` que vieram na consulta:
+   ```sql
+   select estudo_reverso.montar_relatorio('dpe-rn-2026', <usuario_id>, '<desde>', '<ate>');
+   ```
+   Ele traz, em markdown: 1. Desempenho (período e acumulado), 2. Por disciplina (com Forte/Atenção/Fraco),
+   3. Pontos fortes, 4. A melhorar, 5. Conhecimentos faltantes (conceitos que derrubaram questões e assuntos do
+   edital que ainda não apareceram), 6. Jurisprudência recente (se houver) e, no fim, o marcador
+   `<!-- leitura -->`.
+3. Troque o marcador `<!-- leitura -->` por **um comentário seu de até 120 palavras**, só com base no que está no
+   relatório:
+   - um parágrafo curto com a leitura do período (o que melhorou, o que piorou, onde está o risco para a prova);
+   - **3 focos para os próximos 5 dias**, em lista, cada um com um assunto ou conceito concreto do relatório.
+   Não mude nada nas outras seções e não invente números. O relatório inteiro deve caber em uma página.
+   Escreva para a pessoa ("você"), sem citar o nome.
+4. Grave (o texto vai entre `$rel$ ... $rel$`):
+   ```sql
+   select estudo_reverso.salvar_relatorio('dpe-rn-2026', <usuario_id>, '<desde>', '<ate>', $rel$ ... $rel$);
+   ```
+   O relatório aparece no app, na página **Relatórios** do concurso, só para aquele usuário.
+5. Use o relatório também na geração do **próximo** dia: os focos e as disciplinas "Fraco" entram no critério 3
+   do Passo 2 (erros dos usuários).
+6. No relato do Passo 7, diga para quem saíram relatórios (só o nome e o acerto do período).
