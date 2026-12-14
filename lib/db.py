@@ -355,8 +355,10 @@ def para_revisar(concurso_id: int, usuario_id: int, incluir_revisadas: bool) -> 
         "          order by c.nome) from questao_conceitos qc join conceitos c on c.id = qc.conceito_id "
         "          where qc.questao_id = v.questao_id), '[]'::json) as conceitos "
         "from v_questoes v join questoes q on q.id = v.questao_id "
+        "left join assunto_incidencia ai on ai.assunto_id = v.assunto_id "
         f"where v.concurso_id = %s and v.usuario_id = %s and v.resultado in ('Errado', 'Em branco') {filtro} "
-        "order by v.rodada_id desc, v.numero", (concurso_id, usuario_id))
+        # assuntos que a banca mais cobra primeiro (concurso sem incidência: ordem de sempre)
+        "order by coalesce(ai.nivel, 2) desc, v.rodada_id desc, v.numero", (concurso_id, usuario_id))
 
 
 def contestar(usuario_id: int, questao_id: int, motivo: str) -> None:

@@ -50,7 +50,22 @@ O padrão das provas de Defensor do Cebraspe (DPE AC 2024, DPE RO 2022, DPE PE e
   ou o entendimento do tribunal (STF × STJ, tese superada × atual).
 
 **SAEB 26 — Cesgranrio, múltipla escolha (5 opções, erro não desconta; 40 gerais × 1 + 60 específicas × 2).**
-Padrões medidos na prova do CNU 2024, Bloco 7 (Gestão Governamental, também Cesgranrio):
+Leitura das 70 questões do CNU 2024, Bloco 7 (Cesgranrio, manhã 20 + tarde 50), feita em 13/12/2026:
+- Na **tarde** (específicas), predominam questões **conceituais** (cerca de 55%: "qual conceito corresponde
+  à descrição", tipologias, funções), seguidas de **casos práticos curtos** (cerca de 20%: um órgão, um
+  gestor, uma situação e a ferramenta ou regra certa), **literalidade de norma** (cerca de 12%) e **cálculo**
+  (cerca de 8%: estatística com histograma/amostragem e contas de orçamento). Negativa ("NÃO") e associação
+  de colunas (I a IV) aparecem pouco.
+- Na **manhã** (gerais), a **literalidade** pesa mais (cerca de 40%: LAI, DL 200, LDO, governo digital,
+  texto da CF), com conceito e interpretação de dados.
+- Temas que mais apareceram: orçamento e finanças (10, contando a manhã), políticas públicas (tipologias,
+  atores, múltiplos fluxos, racionalidade), gestão documental/arquivística, gestão de riscos, logística e
+  patrimônio, liderança, governo digital e IA, estatística aplicada, planejamento estratégico/OKR. Esses
+  sinais estão em `assunto_incidencia`.
+- Ao escrever um item C/E do SAEB, imite essas formas: o item certo descreve o conceito como a alternativa
+  correta faria; o item errado troca o conceito vizinho, o ator, o número ou o marco.
+
+Padrões gerais da Cesgranrio:
 - Cerca de 40% das questões são de **literalidade de lei** (artigo, prazo, número exato); os distratores
   trocam só o número, o prazo ou o marco (ex.: posse × publicação).
 - Cerca de 35% são **conceituais/de autor** (Chiavenato, Kingdon, Secchi, Weber, Bresser-Pereira, Ipea):
@@ -111,6 +126,13 @@ Critérios, nesta ordem:
    | LP (Língua Portuguesa) | 2 | 4 |
    | DC, DA, AP, EIP, DCD, EC (cada) | 1 | 2 |
    | GG, PGE, PP, FP (cada) | 3 | 6 |
+
+   **Dentro de cada prova do SAEB, comece pelo que a banca mais cobra** (`estudo_reverso.assunto_incidencia`,
+   nível 3 = alta, 2 = média, 1 = baixa, com o motivo de cada um). Numa execução, distribua as questões de
+   cada prova em cerca de **60% de assuntos nível 3, 30% nível 2 e 10% nível 1**. Assim os temas fortes
+   aparecem primeiro e com mais variedade de pegadinhas, e o resto do edital não fica descoberto. Dentro de
+   cada nível, vem primeiro o assunto com menos questões no banco. Consulta:
+   `select va.prova, va.codigo, va.assunto, ai.nivel, ai.motivo from estudo_reverso.v_assuntos va join estudo_reverso.assunto_incidencia ai on ai.assunto_id = va.assunto_id where va.concurso_id = (select id from estudo_reverso.concursos where slug = 'saeb-2026') order by va.prova, ai.nivel desc;`
 
    Se `pode_cadastrar` não for múltiplo de 20, mantenha a mesma ordem de prioridade: primeiro complete as provas
    com **menos questões inéditas** em relação à cota (consulte
