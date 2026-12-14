@@ -27,7 +27,8 @@ banca", abaixo):
   literalidade, mesmos temas preferidos.
 - **Múltipla escolha (`"tipo": "me"`) — o simulado no formato da prova.** Cinco alternativas (A a E), uma
   correta, no estilo da banca. Serve para treinar leitura, eliminação e ritmo. Só para concursos cuja prova
-  real é de múltipla escolha (hoje: DPE RN-26 e SAEB 26). Na CGU (Cebraspe C/E), só `ce`.
+  real é de múltipla escolha (hoje: DPE RN-26). Na CGU (Cebraspe C/E), só `ce`. **No SAEB 26, por decisão do
+  usuário, por enquanto só `ce`**, escritas como alternativas da Cesgranrio.
 
 ## Perfil de cada banca
 
@@ -97,10 +98,21 @@ order by coalesce(b.no_banco, 0), va.prova, va.codigo;
 Critérios, nesta ordem:
 
 1. **Equilíbrio entre as provas do concurso, proporcional ao que cada uma vale** (itens × peso, na tabela
-   `estudo_reverso.provas`). Na DPE RN-26 os grupos G1 a G4 valem o mesmo: divida igualmente. No SAEB 26 cada
-   disciplina é uma prova (LP, DC, DA, AP, EIP, DCD, EC valem 5 a 10 pontos; GG, PGE, PP, FP valem 30 cada):
-   numa execução de 20, faça cerca de 3 de cada uma das quatro de Conhecimentos Específicos (12) e espalhe
-   as outras 8 pelas de Conhecimentos Gerais, alternando entre execuções para todas aparecerem.
+   `estudo_reverso.provas`). Na DPE RN-26 os grupos G1 a G4 valem o mesmo: divida igualmente.
+   **No SAEB 26 cada execução de 20 é um bloco exato da prova real (1/5 dela)**, porque o app monta as rodadas
+   do SAEB nessa mesma proporção (`criador_rodada = 'proporcional'`) e só consegue montá-las se todas as
+   disciplinas tiverem questões novas:
+
+   | Prova | Questões por execução de 20 |
+   | --- | --- |
+   | LP (Língua Portuguesa) | 2 |
+   | DC, DA, AP, EIP, DCD, EC (cada) | 1 |
+   | GG, PGE, PP, FP (cada) | 3 |
+
+   Se `pode_cadastrar` for menor que 20, mantenha a mesma ordem de prioridade: primeiro complete as provas
+   com **menos questões inéditas** em relação à cota (consulte
+   `select * from estudo_reverso.disponiveis_por_prova(1, (select id from estudo_reverso.concursos where slug = 'saeb-2026'), 'ce');`),
+   começando por LP, que tem cota 2.
 2. **Cobertura**: dentro de cada grupo, escolha primeiro os tópicos com **menos questões no banco** (os que
    têm 0 vêm antes de todos). Em empate, varie as disciplinas do grupo.
 3. **Erros dos usuários**: depois que todos os tópicos do grupo tiverem pelo menos 1 questão, dê preferência
@@ -144,7 +156,7 @@ order by 1;
 ## Passo 4 — Escrever as questões
 
 **Divisão por tipo em cada execução** (concursos de múltipla escolha): cerca de **70% `ce`** e **30% `me`**
-(numa execução de 20: 14 + 6). Na CGU, 100% `ce`.
+(numa execução de 20: 14 + 6). Na CGU e, por enquanto, no SAEB 26: 100% `ce`.
 
 **Enunciado Certo/Errado (`ce`)** — no estilo da banca do concurso (veja o perfil)
 - Uma afirmação para julgar como certa ou errada. Prefira **situações concretas** (casos práticos de

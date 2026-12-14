@@ -32,6 +32,9 @@ Os scripts estão em `sql/` e já foram aplicados no projeto `banco_estudo`:
   e já está pronto para responder rodadas dentro do app (`rodadas.origem/status`, `respostas` separadas de `questoes`).
 - `002_views.sql`: `v_questoes`, `v_prioridades` (mesma conta de "pontos em jogo" do painel antigo) e `v_subitens`.
 - `004_usuarios.sql`: tabela `usuarios`, `usuario_id` em `rodadas` e `frases`, views por usuário.
+- `012_rodada_por_concurso.sql`: cada concurso tem o seu criador de rodada (`concursos.criador_rodada`).
+  `padrao` é o sorteio de sempre (CGU, DPE RN, SEFAZ); `proporcional` monta a rodada na proporção da prova real
+  (SAEB: blocos de 20 com LP 2, as outras Gerais 1 cada e as Específicas 3 cada). `criar_rodada` só encaminha.
 - `003_importacao.sql`: função `importar_cgu_questoes()`, que busca no GitHub o edital, o histórico e as frases do
   repositório `taijarals/cgu_questoes` e atualiza o banco sem duplicar nada e sem apagar as revisões.
 

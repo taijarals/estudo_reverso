@@ -77,12 +77,16 @@ if acao and acao.get("seq") != st.session_state.get(f"{chave}_seq"):
     except Exception as e:
         msg = str(e)
         st.session_state.pop(ch_rod, None)  # na dúvida, relê a rodada do banco
-        if "TRAVA_REVISAO" not in msg and "SEM_QUESTOES" not in msg:
+        if "SEM_QUESTOES_PROVA" in msg or "TAMANHO_INVALIDO" in msg:
+            erro = "faltam questões novas em alguma disciplina para esse tamanho de rodada. Escolha um tamanho menor."
+        elif "TRAVA_REVISAO" not in msg and "SEM_QUESTOES" not in msg:
             erro = msg.splitlines()[0]
 
 # ---------- dados da tela ----------
 penaliza = bool(c.get("penaliza_erro", True))
-dados = {"modo": "resolver", "rotulo": c["rotulo"], "penaliza": penaliza, "banca": c.get("banca") or ""}
+proporcional = c.get("criador_rodada") == "proporcional"
+dados = {"modo": "resolver", "rotulo": c["rotulo"], "penaliza": penaliza, "banca": c.get("banca") or "",
+         "liquido": proporcional}
 rod = st.session_state.get(ch_rod)
 if rod:
     # caminho rápido: rodada já carregada nesta sessão, nenhuma consulta extra
@@ -106,9 +110,20 @@ else:
                      C=int(cont.get("Certo", 0)), E=int(cont.get("Errado", 0)), B=int(cont.get("Em branco", 0)),
                      lista=[{"numero": int(r.numero), "codigo": r.codigo, "assunto": r.assunto, "resultado": r.resultado}
                             for r in res.itertuples()])
+        if proporcional and not res.empty:
+            # pontos com o peso da prova real e líquido (certas − erradas) por disciplina
+            por = []
+            for (ordem, prova, nome, peso), g in res.groupby(["ordem", "prova", "prova_nome", "peso"], sort=True):
+                cc = g["resultado"].value_counts()
+                C, E, B = int(cc.get("Certo", 0)), int(cc.get("Errado", 0)), int(cc.get("Em branco", 0))
+                por.append({"prova": prova, "nome": nome.split(" (")[0], "peso": float(peso), "C": C, "E": E, "B": B,
+                            "pontos": C * float(peso), "max": len(g) * float(peso)})
+            dados.update(por_prova=por, pontos=sum(x["pontos"] for x in por), pontos_max=sum(x["max"] for x in por))
     else:
         dados.update(tela="escolher", disponiveis=sit["disponiveis"], disponiveis_me=sit.get("disponiveis_me", 0),
                      pendentes=sit["pendentes"], trava=sit["trava"])
+        if sit.get("proporcional"):
+            dados["proporcional"] = sit["proporcional"]
 
 if erro:
     st.error(f"Não consegui gravar: {erro}")

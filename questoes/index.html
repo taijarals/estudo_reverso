@@ -52,6 +52,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .resp button:hover{background:var(--ink);color:var(--bg)}.resp button:hover small{color:var(--bg)}
 .resp button.b{border-color:var(--gray)}
 .dica{font-size:13px;color:var(--mute);margin-top:10px}
+.disc{width:100%;border-collapse:collapse;margin-top:8px;border-top:2px solid var(--ink);font-size:15px}.disc th,.disc td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.disc th:first-child,.disc td:first-child{text-align:left}.disc th{color:var(--mute);font-weight:600}
 .lista{list-style:none;margin:8px 0 0;padding:0;border-top:2px solid var(--ink)}
 .lista li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .lista .n{font-variation-settings:"wdth" 118;font-weight:800;color:var(--mute)}
@@ -122,9 +123,10 @@ const dicaBanca = (a, tipo) => a.penaliza
       : 'Na prova, errar não desconta: na dúvida, chute. Aqui, “Não sei” serve só para marcar o que você ainda não estudou.');
 // Altura do topo: taxa de acerto quando a banca não desconta, líquido quando desconta
 const metrica = (a, C, E, B) => { const n = Math.max(C + E + B, 1);
-  return a.penaliza ? {v: Math.round((C - E) / n * 100), t: 'líquido (certas − erradas)', lim: 25}
+  return a.penaliza || a.liquido ? {v: Math.round((C - E) / n * 100), t: 'líquido (certas − erradas)', lim: 25}
                     : {v: Math.round(C / n * 100), t: 'de acerto (errar não desconta)', lim: 50}; };
 let formato = null;
+const fmt = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR');
 const plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
 let A = null, ultimoTexto = '';
 
@@ -178,19 +180,23 @@ function resolver(a) {
   if (!formato || (formato === 'me' && !temME)) formato = 'ce';
   const disp = formato === 'me' ? a.disponiveis_me : a.disponiveis;
   const travado = a.pendentes >= a.trava, semQ = disp === 0;
-  const opcoes = [10, 20, 50].filter(n => n <= disp);
-  if (!opcoes.length && disp) opcoes.push(disp);
+  // concurso com criador proporcional: só tamanhos que mantêm a proporção da prova real
+  const prop = a.proporcional ? a.proporcional[formato] : null;
+  const opcoes = prop ? [...prop.tamanhos] : [10, 20, 50].filter(n => n <= disp);
+  if (!prop && !opcoes.length && disp) opcoes.push(disp);
   if (!opcoes.includes(tamanho)) tamanho = opcoes.includes(20) ? 20 : opcoes[opcoes.length - 1];
   let corpo;
   if (travado) {
     corpo = `<div class="warn"><b>Revisão acumulada.</b> Você tem ${plural(a.pendentes, 'questão', 'questões')} erradas ou em branco sem revisar. Questões novas voltam a ser liberadas com menos de ${a.trava}.</div>
       <div class="acoes"><button class="cheio" data-ir="revisar">Ir para a revisão</button></div>`;
+  } else if (prop && !opcoes.length) {
+    corpo = `<div class="warn">Ainda não dá para montar uma rodada na proporção da prova. Faltam questões novas em: <b>${esc(prop.faltam.join(', '))}</b>. Novas questões são cadastradas todos os dias às 5h.</div>`;
   } else if (semQ) {
     corpo = `<div class="warn">Não há questões novas para você no banco agora. Novas questões são cadastradas todos os dias às 5h.</div>`;
   } else {
     corpo = (temME ? `<h2>Que tipo de questão?</h2><p class="sub">Certo ou errado aponta com precisão o que você não domina, um ponto por questão. A múltipla escolha treina o formato da prova real: ler cinco alternativas, eliminar e escolher.</p>
       <div class="bar"><div class="seg-btn" role="group" aria-label="Tipo de questão"><button type="button" data-f="ce" aria-pressed="${formato === 'ce'}">Certo ou errado · ${a.disponiveis}</button><button type="button" data-f="me" aria-pressed="${formato === 'me'}">Múltipla escolha · ${a.disponiveis_me}</button></div></div>` : '') +
-      `<h2${temME ? ' style="margin-top:22px"' : ''}>Quantas questões?</h2><p class="sub">As questões vêm do banco, misturando as disciplinas da prova.</p>
+      `<h2${temME ? ' style="margin-top:22px"' : ''}>Quantas questões?</h2><p class="sub">${prop ? 'Na proporção da prova real. A cada ' + prop.bloco + ' questões: ' + esc(prop.cotas.map(x => x.cota + ' de ' + x.nome).join(', ')) + '.' : 'As questões vêm do banco, misturando as disciplinas da prova.'}</p>
       <div class="bar"><div class="seg-btn" role="group" aria-label="Tamanho da rodada">${opcoes.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === tamanho}">${n} questões</button>`).join('')}</div></div>
       <div class="acoes"><button class="cheio" id="comecar">Começar rodada</button></div>`;
   }
@@ -295,9 +301,14 @@ function resultado(a) {
   const rev = a.lista.filter(x => x.resultado !== 'Certo');
   app.innerHTML = cabecalho(`${a.rotulo} · ${a.codigo} concluída`, `${C} certas, ${E} erradas, ${B} ${a.penaliza ? 'em branco' : '“não sei”'}`,
       rev.length ? 'O gabarito, o porquê e os conceitos-chave de cada erro estão na revisão.' : 'Nenhuma questão para revisar nesta rodada.',
-      kpis([[C, 'certas'], [E, 'erradas', E > 0], [B, a.penaliza ? 'em branco' : '“não sei”'], [m.v + '%', m.t, m.v < m.lim]]) +
+      kpis([[C, 'certas'], [E, 'erradas', E > 0], [B, a.penaliza ? 'em branco' : '“não sei”'], [m.v + '%', m.t, m.v < m.lim]]
+           .concat(a.por_prova ? [[fmt(a.pontos) + ' de ' + fmt(a.pontos_max), 'pontos com o peso da prova']] : [])) +
       `<div class="pilha" aria-hidden="true"><i class="c" style="flex:${C}"></i><i class="e" style="flex:${E}"></i><i class="b" style="flex:${B}"></i></div>` +
       `<div class="acoes">${rev.length ? '<button class="cheio" data-ir="revisar">Revisar agora</button>' : ''}<button class="ghost" data-ir="painel">Ver o painel</button><button class="ghost" id="nova">Nova rodada</button></div>`) +
+    (a.por_prova ? `<section class="band"><h2>Por disciplina</h2><p class="sub">Líquido = (certas − erradas) ÷ questões. Pontos com o peso da prova real (Gerais 1, Específicos 2).</p>
+      <table class="disc"><thead><tr><th>Disciplina</th><th>C</th><th>E</th><th>?</th><th>Líquido</th><th>Pontos</th></tr></thead><tbody>${a.por_prova.map(x => {
+        const n = Math.max(x.C + x.E + x.B, 1);
+        return `<tr><td>${esc(x.nome)}</td><td>${x.C}</td><td>${x.E}</td><td>${x.B}</td><td>${Math.round((x.C - x.E) / n * 100)}%</td><td>${fmt(x.pontos)}/${fmt(x.max)}</td></tr>`; }).join('')}</tbody></table></section>` : '') +
     (rev.length ? `<section class="band"><h2>Para revisar</h2><p class="sub">Erradas e em branco desta rodada.</p><ol class="lista">${rev.map(x =>
       `<li><span class="n">${x.numero}</span><span>${esc(x.codigo)} · ${esc(x.assunto)}</span><span class="r r-${x.resultado.split(' ')[0]}">${esc(x.resultado)}</span></li>`).join('')}</ol></section>` : '');
   $('#nova').onclick = () => ER.enviar({acao: 'nova'});

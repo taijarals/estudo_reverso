@@ -143,7 +143,7 @@ def atualizar_usuario(usuario_id: int, nome: str | None, ativo: bool, admin: boo
 
 def concurso(slug: str) -> dict | None:
     df = consulta("select id, slug, nome, coalesce(rotulo, nome) as rotulo, cargo, banca, data_prova, "
-                  "pontos_total, minimo_total, penaliza_erro from concursos where slug = %s and ativo", (slug,))
+                  "pontos_total, minimo_total, penaliza_erro, criador_rodada from concursos where slug = %s and ativo", (slug,))
     return None if df.empty else df.iloc[0].to_dict()
 
 
@@ -268,13 +268,33 @@ def situacao(concurso_id: int, usuario_id: int) -> dict:
     por_tipo = {r["tipo"]: int(r["n"]) for r in disp.to_dict("records")}
     cfg = ler("select trava_revisao from geracao_config where concurso_id = %s", (concurso_id,))
     pend = _executar("select pendencias_revisao(%s, %s::smallint)", (usuario_id, concurso_id)).fetchone()[0]
-    return {
+    sit = {
         "rodada": None if em_and.empty else em_and.iloc[0].to_dict(),
         "disponiveis": por_tipo.get("ce", 0),
         "disponiveis_me": por_tipo.get("me", 0),
         "pendentes": int(pend),
         "trava": int(cfg.iloc[0]["trava_revisao"]) if not cfg.empty else 30,
     }
+    crit = ler("select criador_rodada from concursos where id = %s", (concurso_id,))
+    if not crit.empty and crit.iloc[0]["criador_rodada"] == "proporcional":
+        sit["proporcional"] = {t: _tamanhos_proporcionais(concurso_id, usuario_id, t) for t in ("ce", "me")}
+    return sit
+
+
+def _tamanhos_proporcionais(concurso_id: int, usuario_id: int, tipo: str) -> dict:
+    """Concursos com criador proporcional: tamanhos de rodada possíveis (múltiplos do bloco mínimo, até 100)
+    e as provas (disciplinas) sem questões novas suficientes para um bloco."""
+    df = ler("select prova, nome, cota_bloco, disponiveis from disponiveis_por_prova(%s, %s::smallint, %s)",
+             (usuario_id, concurso_id, tipo))
+    if df.empty or int(df["cota_bloco"].sum()) == 0:
+        return {"bloco": 0, "tamanhos": [], "faltam": [], "cotas": []}
+    bloco = int(df["cota_bloco"].sum())
+    blocos = int(min(int(r.disponiveis) // int(r.cota_bloco) for r in df.itertuples() if int(r.cota_bloco) > 0))
+    tamanhos = [bloco * k for k in (1, 2, 3, 5) if k <= blocos and bloco * k <= 100]
+    nome = lambda n: n.split(" (")[0]
+    return {"bloco": bloco, "tamanhos": tamanhos,
+            "faltam": [nome(r.nome) for r in df.itertuples() if int(r.disponiveis) < int(r.cota_bloco)],
+            "cotas": [{"prova": r.prova, "nome": nome(r.nome), "cota": int(r.cota_bloco)} for r in df.itertuples()]}
 
 
 def criar_rodada(usuario_id: int, concurso_id: int, n: int, correcao: str = "final", tipo: str = "ce") -> int:
@@ -318,8 +338,9 @@ def respostas_rodada(rodada_id: int) -> dict[int, str]:
 
 
 def resultado_rodada(rodada_id: int) -> pd.DataFrame:
-    return ler("select numero, codigo, assunto, resultado, revisada from v_questoes where rodada_id = %s "
-               "order by numero", (rodada_id,))
+    return ler("select v.numero, v.codigo, v.assunto, v.resultado, v.revisada, v.prova, p.nome as prova_nome, "
+               "p.peso, p.ordem from v_questoes v join provas p on p.concurso_id = v.concurso_id and p.codigo = v.prova "
+               "where v.rodada_id = %s order by v.numero", (rodada_id,))
 
 
 def para_revisar(concurso_id: int, usuario_id: int, incluir_revisadas: bool) -> pd.DataFrame:
