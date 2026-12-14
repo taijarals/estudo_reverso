@@ -101,6 +101,17 @@ dialog{border:0;padding:0;max-width:min(640px,94vw);width:100%;background:var(--
 dialog::backdrop{background:rgb(0 0 0/.45)}
 .dlg{padding:22px clamp(16px,3vw,28px) 26px;max-height:82vh;overflow:auto}
 @media(max-width:560px){.resp small{display:none}.resp{grid-template-columns:1fr}.resp button{min-height:60px;flex-direction:row;gap:10px}.bar{display:grid;grid-template-columns:1fr}.seg-btn{display:flex}.seg-btn button{flex:1}.lista li{grid-template-columns:2.6em minmax(0,1fr)}.lista li .r{grid-column:2}}
+/* Celular: botões de tamanho da rodada sem espremer o texto; tabela por disciplina rola de lado */
+@media(max-width:560px){.seg-btn button{padding:6px 6px;font-size:14px;line-height:1.2}.disc{display:block;overflow-x:auto}
+  .band{padding-left:16px;padding-right:16px}}
+/* Telas de toque não têm "passar o mouse": sem isso o botão tocado fica preto e parece marcado
+   na questão seguinte. O retorno do toque vem do :active. */
+@media(hover:none){
+  .resp button:hover{background:var(--bg);color:var(--ink)}.resp button:hover small{color:var(--mute)}
+  .resp button:active{background:var(--ink);color:var(--bg)}
+  .alt:hover{border-color:var(--line)}.alt.certa:hover{border-color:var(--ink)}.alt.marcada-errada:hover{border-color:var(--red)}
+  button.alt:active{border-color:var(--ink);background:var(--soft)}
+}
 </style>
 </head>
 <body>

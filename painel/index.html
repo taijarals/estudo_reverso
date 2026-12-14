@@ -133,6 +133,12 @@ tr.si td:first-child{padding-left:40px}
 .t-dom{color:var(--ink)}.t-rev{color:var(--bg);background:var(--red);border-color:var(--red)}
 .ult{font-size:13px;color:var(--mute);white-space:nowrap}
 @media(max-width:600px){#tab tr.si{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a a a" "l t s";gap:6px 12px;padding:10px 2px 10px 18px;border-bottom:1px dashed var(--line);background:var(--soft)}#tab tr.si td{border:0;padding:0;background:transparent}#tab tr.si td:nth-child(1){grid-area:a;padding-left:0}#tab tr.si td:nth-child(4){grid-area:l}#tab tr.si td:nth-child(6){grid-area:t}#tab tr.si td:nth-child(7){grid-area:s;text-align:right}#tab tr.si td:nth-child(2),#tab tr.si td:nth-child(3),#tab tr.si td:nth-child(5){display:none}}
+/* Celular: o filtro por prova tem muitos botões; em vez de espremer as siglas, ele rola de lado */
+@media(max-width:600px){#fProva{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #fProva::-webkit-scrollbar{display:none}#fProva button{flex:1 0 auto;padding:0 12px;min-height:44px}}
+/* Telas de toque: sem o realce de "passar o mouse" grudado depois do toque */
+@media(hover:none){tr.disc:hover td{background:var(--soft)}tr.sub:hover td{background:transparent}
+  tr.disc:active td,tr.sub:active td{background:var(--line)}}
 </style>
 </head>
 <body>
