@@ -48,6 +48,52 @@ O padrão das provas de Defensor do Cebraspe (DPE AC 2024, DPE RO 2022, DPE PE e
   estratégica, vulnerabilidades, criminologia crítica, garantismo.
 - Alternativas longas e próximas entre si; as erradas costumam trocar um requisito, um prazo, a competência
   ou o entendimento do tribunal (STF × STJ, tese superada × atual).
+- **Jurisprudência recente tem caído muito** (julgados dos últimos 2 anos, informativos, teses novas de
+  repetitivos e de repercussão geral, viradas de entendimento). Veja a seção "Jurisprudência recente", abaixo.
+
+## Jurisprudência recente (DPE RN-26 e outros concursos jurídicos)
+
+Vale para concursos com `banca = 'Cebraspe'` e disciplinas jurídicas. Hoje, só para a DPE RN-26.
+
+**Quando usar.** Use sempre que fizer sentido, isto é, quando o tópico escolhido no Passo 2 tem um julgado
+recente relevante: uma tese nova, uma mudança de entendimento ou um ponto que a Defensoria discute (execução
+penal, prisão e cautelares, nulidades, provas, tráfico e insignificância, ANPP, família e alimentos, saúde,
+moradia, consumidor, ECA, custos vulnerabilis, prerrogativas da Defensoria). Não force: se o tópico é de lei
+seca ou de conceito, escreva a questão normal.
+
+**Meta por execução:** cerca de **30% das questões da DPE** (por exemplo, 12 de 40) baseadas em jurisprudência
+recente, espalhadas pelos 4 grupos. Dê preferência aos tópicos em que os usuários mais erram (Passo 2, critério 3).
+A questão continua ligada ao **tópico específico** do edital (ex.: "Dos regimes", "Nulidades"), e não ao tópico
+genérico "Jurisprudência do STJ e STF sobre a matéria", que segue com o limite do Passo 2.
+
+**"Recente"** = julgado ou tese **de 2025 em diante**. Teses mais antigas ainda vigentes continuam valendo como
+jurisprudência comum.
+
+**Confira na web antes de escrever (obrigatório).** Seu conhecimento pode estar desatualizado, e jurisprudência
+muda. Para cada questão de jurisprudência recente:
+1. Procure o julgado em fonte oficial: informativos do STF (portal.stf.jus.br) e do STJ
+   (processo.stj.jus.br/jurisprudencia/externo/informativo, scon.stj.jus.br), páginas de temas de repercussão
+   geral e de repetitivos, e notícias dos próprios tribunais (stf.jus.br, stj.jus.br). Sites de resumo (como Dizer
+   o Direito) servem para achar o julgado, mas o gabarito se confere na fonte oficial.
+2. Confirme: tribunal, órgão julgador (Plenário, Turma, Seção), número do processo ou do tema, data do julgamento,
+   número do informativo e a **tese exata**.
+3. Verifique se **não foi superada** depois e se o julgamento terminou: voto isolado, pedido de vista, julgamento
+   suspenso ou embargos com efeito modificativo pendentes **não** servem de base para o gabarito.
+4. Se não conseguir conferir tudo isso, **descarte** a questão e escreva outra (do mesmo tópico, sem a parte recente,
+   ou de outro tópico).
+
+**Como escrever.**
+- Situação hipotética com nomes, no estilo do Cebraspe, terminando em "à luz da jurisprudência do STF/STJ".
+- As erradas trocam exatamente o que a banca troca: **tese superada × tese atual**, STF × STJ, requisito ou
+  marco temporal da tese, alcance da modulação de efeitos, regra × exceção fixada no julgado.
+- `justificativa`: depois de "Certo."/"Errado." (ou "Gabarito X."), cite o julgado assim:
+  **"(STJ, 3ª Seção, REsp 1.234.567/SP, Tema 1.234, j. 10/4/2026, Info 850)"**. Se houve virada de entendimento,
+  diga qual era a posição antiga e qual é a atual.
+- `tema`: comece com **"Juris recente:"** (ex.: "Juris recente: falta grave e prescrição"), para dar para
+  filtrar e revisar depois.
+- Inclua entre os conceitos-chave o nome canônico da tese (ex.: "Tema 1.141 do STJ").
+- No relato do Passo 7, diga quantas questões de jurisprudência recente entraram e quantas foram descartadas por
+  não ter sido possível conferir o julgado.
 
 **SAEB 26 — Cesgranrio, múltipla escolha (5 opções, erro não desconta; 40 gerais × 1 + 60 específicas × 2).**
 Leitura das 70 questões do CNU 2024, Bloco 7 (Cesgranrio, manhã 20 + tarde 50), feita em 13/12/2026:
@@ -199,7 +245,8 @@ order by 1;
   gabarito, descarte a questão** — é melhor cadastrar menos do que cadastrar errado.
 - Normas estaduais (Bahia, Rio Grande do Norte) e decretos recentes citados no edital: só escreva sobre o
   que você conhece com segurança. Se o tópico depende de norma que você não domina, escolha outro tópico.
-- Na DPE, prefira itens em forma de situação hipotética e jurisprudência; no SAEB, itens com a cara de uma
+- Na DPE, prefira itens em forma de situação hipotética e jurisprudência (e siga a seção "Jurisprudência
+  recente" quando o tópico pedir); no SAEB, itens com a cara de uma
   alternativa da Cesgranrio (literalidade, número trocado, ator trocado, conceito de autor).
 - Até 90 palavras. Sem "assinale", sem alternativas.
 
@@ -309,6 +356,9 @@ Para cada uma, analise a questão e o motivo e decida:
 Depois: `update estudo_reverso.contestacoes set resolvida_em = now(), decisao = '…' where id = …;`
 
 ## Passo 7 — Relato final
+
+Na DPE, inclua quantas questões de jurisprudência recente entraram (e quantas foram descartadas por falta de
+conferência).
 
 Termine com um resumo curto: quantas questões foram cadastradas por grupo, quais tópicos, quantas foram
 descartadas por dúvida no gabarito, e as contestações resolvidas (com a decisão). Se `pode_cadastrar` era 0,
