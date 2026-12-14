@@ -69,6 +69,42 @@ iframe {display: block; width: 100% !important; border: 0;}
 .st-key-pagina_relatorios [data-testid="stVerticalBlock"] {gap: 10px !important;}
 .st-key-pagina_usuarios {max-width: 880px; margin: 0 auto; padding: 24px 20px 48px;}
 .st-key-pagina_usuarios [data-testid="stVerticalBlock"] {gap: 14px !important;}
+/* ---------- Celular (só telas estreitas; no computador nada muda) ----------
+   Barra do topo em duas linhas arrumadas: "← Concursos" à esquerda e Usuários/Sair à direita;
+   embaixo, o concurso e as abas (Painel, Resolver, Revisar, Relatórios), com área de toque maior. */
+@media (max-width: 640px) {
+  .st-key-barra {flex-wrap: wrap !important; gap: 0 18px !important; padding: 2px 16px 4px !important;
+                 justify-content: flex-start !important;}
+  .st-key-barra > * {flex: 0 0 auto !important; width: auto !important; order: 4;}
+  .st-key-barra > :first-child:has([data-testid="stPageLink"]) {order: 0;}
+  .st-key-barra > :has(> [data-testid="stSpace"]) {order: 1; flex: 1 1 0 !important; min-width: 0 !important;}
+  .st-key-barra > :has(a[href="usuarios"]), .st-key-barra > .st-key-sair,
+  .st-key-barra > :has(.st-key-sair) {order: 2;}
+  /* o nome/e-mail já fica escondido no celular; aqui ele vira a quebra de linha entre as duas fileiras */
+  .st-key-barra > :has(.er-quem) {order: 3; flex: 0 0 100% !important; height: 0; overflow: hidden;}
+  .st-key-barra a, .st-key-barra [data-testid="stHtml"] span, .st-key-barra button {min-height: 40px;
+    display: inline-flex !important; align-items: center;}
+  .st-key-barra p, .st-key-barra a, .st-key-barra a span, .st-key-barra button p,
+  .st-key-barra [data-testid="stHtml"] span {font-size: 14px !important;}
+  /* Relatórios no mesmo estilo do resto do app, com títulos de tamanho de celular */
+  .st-key-pagina_relatorios {padding: 16px 16px 40px;}
+  .st-key-pagina_relatorios h1, .st-key-pagina_relatorios h2, .st-key-pagina_relatorios h3 {
+    font-family: Archivo, system-ui, sans-serif !important; font-weight: 800 !important; letter-spacing: -.01em;}
+  .st-key-pagina_relatorios h1 {font-size: 26px !important;}
+  .st-key-pagina_relatorios h2 {font-size: 22px !important; padding-top: 12px !important;}
+  .st-key-pagina_relatorios h3 {font-size: 18px !important;}
+  .st-key-pagina_relatorios p, .st-key-pagina_relatorios li, .st-key-pagina_relatorios td,
+  .st-key-pagina_relatorios th {font-family: Archivo, system-ui, sans-serif !important; font-size: 15px !important;}
+  .st-key-pagina_relatorios table {display: block; overflow-x: auto;}
+  .st-key-pagina_usuarios {padding: 16px 16px 40px;}
+}
+/* Telas de toque: o cartão do concurso não fica preto "grudado" depois do toque */
+@media (hover: none) {
+  [class*="st-key-abrir_"] button:hover {background: #fff; color: #0b0b0b;}
+  [class*="st-key-abrir_"] button:hover p {color: #0b0b0b;}
+  [class*="st-key-abrir_"] button:active {background: #0b0b0b;}
+  [class*="st-key-abrir_"] button:active p {color: #fff;}
+}
 </style>
 """, unsafe_allow_html=True)
 
