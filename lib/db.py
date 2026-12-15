@@ -164,7 +164,8 @@ def concursos_do_usuario(usuario_id: int) -> pd.DataFrame:
 
 def config_concurso(c: dict) -> dict:
     """Estrutura da prova que o painel usa nas contas (itens, pesos e mínimos de cada prova)."""
-    provas = consulta("select codigo, nome, itens, peso::float as peso, minimo::float as minimo "
+    provas = consulta("select codigo, nome, itens, peso::float as peso, minimo::float as minimo, "
+                      "bloco, minimo_bloco::float as minimo_bloco "
                       "from provas where concurso_id = %s order by ordem, codigo", (int(c["id"]),))
     num = lambda v: None if v is None or v != v else float(v)
     return {

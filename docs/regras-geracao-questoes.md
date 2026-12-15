@@ -13,6 +13,8 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
   **Exceção: cada concurso pode ter a sua própria tarefa agendada.** Se o prompt da tarefa disser quais
   concursos ela gera (ex.: "só `dpe-rn-2026`" ou "só `saeb-2026`"), gere apenas esses. Hoje o SAEB 26 tem
   tarefa própria (projeto EPPGG_Estudo_reverso) e a tarefa "Gerar questões DPE RN-26" cuida só da DPE.
+- **PMPE Médico (`pmpe-medico-2026`)** também tem tarefa própria, que gera só para ele. Siga o perfil "PMPE Médico — Instituto
+  AOCP" e a seção "Conferência clínica": nesse concurso, elas valem mais que as regras gerais.
 - Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
 ## O método (por que as questões existem)
@@ -124,6 +126,33 @@ Padrões gerais da Cesgranrio:
   palavras absolutas ("sempre", "apenas", "independentemente").
 - Enunciados objetivos e curtos; pouca jurisprudência; Português centrado em interpretação de texto.
 
+**PMPE Médico — Instituto AOCP, múltipla escolha (5 opções, erro não desconta; 70 questões de 1 ponto).**
+Base: prova da PM-GO 2022, 2º Tenente Médico Clínica Geral (Instituto AOCP, 40 questões de Medicina). É uma prova só:
+trate como ponto de partida e atualize este perfil quando outras forem lidas.
+- **Medicina:** conceito direto (18 de 40), caso clínico curto (13), comando negativo "INCORRETA"/"NÃO" (6) e associação (3).
+- Gosta de **escores e critérios** (Glasgow, SOFA, CRB-65, Child-Pugh, CHA2DS2-VASc), conduta e primeira escolha de
+  tratamento, contraindicações e intoxicações com o antídoto.
+- **Distratores:** fármaco ou diagnóstico plausível da mesma área, mas errado para o quadro; alternativa com duas medicações em
+  que só uma serve; critério de um escore trocado por outro parecido; achado de doença vizinha.
+- **Gestão de Saúde e Saúde Pública:** não havia essas disciplinas na PM-GO. Escreva pela letra da norma citada no edital
+  (lei, decreto, portaria), trocando competência, prazo, esfera de governo ou princípio. É estimativa, não medida.
+- **Português:** texto de apoio, relação entre orações, pronomes e o "que", sintaxe, reescrita. Inclua o trecho no enunciado.
+- **História de Pernambuco:** fatos, datas, líderes e causas de cada movimento.
+- **Fique no texto do edital.** O item de pneumologia lista só embolia, abscesso, doença intersticial e hipertensão pulmonar.
+  Pneumonia entra por "Doenças infecciosas"; asma e DPOC não são citadas e ficam de fora.
+
+## Conferência clínica (PMPE Médico) — obrigatória
+
+Vale para toda questão da prova `CM` com diagnóstico, conduta, dose, critério, escore ou contraindicação.
+1. **Confira na web antes de gravar**, em fonte primária e vigente: protocolos (PCDT) e guias do Ministério da Saúde, diretrizes das
+   sociedades médicas brasileiras, bula da Anvisa e, na falta delas, diretriz internacional. Blog, apostila e resumo não valem.
+2. Cite a fonte e o ano no fim da justificativa. Ex.: "(Ministério da Saúde, guia de dengue, ano)".
+3. Se diretrizes vigentes divergem, se a conduta mudou há pouco ou se a fonte não abriu, **descarte** a questão.
+4. Nunca escreva dose, ponto de corte ou prazo de memória.
+5. Normas do SUS: confira o texto vigente. As portarias citadas no edital podem ter sido consolidadas ou alteradas; a
+   legislação cobrada é a vigente em 29/09/2026 (item 1.4.2 do edital).
+6. No relato do Passo 7, diga quantas foram conferidas e quantas descartadas.
+
 ## Passo 1 — Quantas questões posso cadastrar hoje
 
 ```sql
@@ -184,6 +213,9 @@ Critérios, nesta ordem:
    com **menos questões inéditas** em relação à cota (consulte
    `select * from estudo_reverso.disponiveis_por_prova(1, (select id from estudo_reverso.concursos where slug = 'saeb-2026'), 'ce');`),
    começando por LP, que tem cota 2.
+   **Na PMPE Médico o bloco é de 14 questões:** LP 3, HPE 1, GS 3, SP 1, CM 6. Uma execução de 42 tem **2 blocos `ce` e 1
+   bloco `me`**. Gere só blocos completos: arredonde `pode_cadastrar` para baixo até um múltiplo de 14 (com 1 bloco, faça
+   `ce`; com 2, um de cada). Use `assunto_incidencia` como no SAEB, trocando o slug.
 2. **Cobertura**: dentro de cada grupo, escolha primeiro os tópicos com **menos questões no banco** (os que
    têm 0 vêm antes de todos). Em empate, varie as disciplinas do grupo.
 3. **Erros dos usuários**: depois que todos os tópicos do grupo tiverem pelo menos 1 questão, dê preferência
@@ -227,7 +259,7 @@ order by 1;
 ## Passo 4 — Escrever as questões
 
 **Divisão por tipo em cada execução** (concursos de múltipla escolha): cerca de **70% `ce`** e **30% `me`**
-(numa execução de 20: 14 + 6). Na CGU e, por enquanto, no SAEB 26: 100% `ce`.
+(numa execução de 20: 14 + 6). Na PMPE Médico: 2 blocos `ce` + 1 bloco `me` (28 + 14). Na CGU e, por enquanto, no SAEB 26: 100% `ce`.
 
 **Enunciado Certo/Errado (`ce`)** — no estilo da banca do concurso (veja o perfil)
 - Uma afirmação para julgar como certa ou errada. Prefira **situações concretas** (casos práticos de

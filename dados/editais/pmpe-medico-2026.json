@@ -1,0 +1,879 @@
+{
+ "concurso": "pmpe-medico-2026",
+ "fonte": "Edital de Abertura 001/2026 PMPE (Portaria Conjunta SAD/SDS 299, de 29/09/2026, Instituto AOCP), Anexo II, cargo 402",
+ "assuntos": [
+  {
+   "codigo": "1.1",
+   "disciplina": "1",
+   "ordem": 1,
+   "nome": "Compreensão e interpretação de textos",
+   "texto": "Compreensão e interpretação de textos.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.2",
+   "disciplina": "1",
+   "ordem": 2,
+   "nome": "Tipologias e gêneros Textuais",
+   "texto": "Tipologias e gêneros Textuais.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.3",
+   "disciplina": "1",
+   "ordem": 3,
+   "nome": "Figuras de linguagem",
+   "texto": "Figuras de linguagem.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.4",
+   "disciplina": "1",
+   "ordem": 4,
+   "nome": "Relações semânticas estabelecidas entre orações, períodos ou parágrafos",
+   "texto": "Relações semânticas estabelecidas entre orações, períodos ou parágrafos (oposição/contraste, conclusão, concessão, causalidade, adição, alternância etc.).",
+   "subitens": []
+  },
+  {
+   "codigo": "1.5",
+   "disciplina": "1",
+   "ordem": 5,
+   "nome": "Ortografia oficial",
+   "texto": "Ortografia oficial.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.6",
+   "disciplina": "1",
+   "ordem": 6,
+   "nome": "Acentuação gráfica",
+   "texto": "Acentuação gráfica.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.7",
+   "disciplina": "1",
+   "ordem": 7,
+   "nome": "Emprego das classes de palavras",
+   "texto": "Emprego das classes de palavras.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.8",
+   "disciplina": "1",
+   "ordem": 8,
+   "nome": "Emprego do sinal indicativo de crase",
+   "texto": "Emprego do sinal indicativo de crase.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.9",
+   "disciplina": "1",
+   "ordem": 9,
+   "nome": "Sintaxe da oração",
+   "texto": "Sintaxe da oração (termos essenciais, termos integrantes e termos acessórios da oração e suas funções no texto) e do período (período simples e período composto por coordenação e por subordinação).",
+   "subitens": []
+  },
+  {
+   "codigo": "1.10",
+   "disciplina": "1",
+   "ordem": 10,
+   "nome": "Funções do “que” e do “se”",
+   "texto": "Funções do “que” e do “se”.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.11",
+   "disciplina": "1",
+   "ordem": 11,
+   "nome": "Mecanismos de coesão textual",
+   "texto": "Mecanismos de coesão textual.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.12",
+   "disciplina": "1",
+   "ordem": 12,
+   "nome": "Emprego dos sinais de pontuação e suas funções no texto",
+   "texto": "Emprego dos sinais de pontuação e suas funções no texto.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.13",
+   "disciplina": "1",
+   "ordem": 13,
+   "nome": "Concordância nominal e verbal",
+   "texto": "Concordância nominal e verbal.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.14",
+   "disciplina": "1",
+   "ordem": 14,
+   "nome": "Regência nominal e verbal",
+   "texto": "Regência nominal e verbal.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.15",
+   "disciplina": "1",
+   "ordem": 15,
+   "nome": "Colocação pronominal",
+   "texto": "Colocação pronominal.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.16",
+   "disciplina": "1",
+   "ordem": 16,
+   "nome": "Processos de formação de palavras",
+   "texto": "Processos de formação de palavras.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.17",
+   "disciplina": "1",
+   "ordem": 17,
+   "nome": "Significação das palavras",
+   "texto": "Significação das palavras.",
+   "subitens": []
+  },
+  {
+   "codigo": "1.18",
+   "disciplina": "1",
+   "ordem": 18,
+   "nome": "Variação linguística",
+   "texto": "Variação linguística.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.1",
+   "disciplina": "2",
+   "ordem": 1,
+   "nome": "Ocupação e colonização",
+   "texto": "Ocupação e colonização - Contatos iniciais do europeu com o nativo local, Capitanias Hereditárias, Duarte Coelho.",
+   "subitens": [
+    {
+     "codigo": "2.1.1",
+     "texto": "Contatos iniciais do europeu com o nativo local."
+    },
+    {
+     "codigo": "2.1.2",
+     "texto": "Capitanias Hereditárias."
+    },
+    {
+     "codigo": "2.1.3",
+     "texto": "Duarte Coelho."
+    }
+   ]
+  },
+  {
+   "codigo": "2.2",
+   "disciplina": "2",
+   "ordem": 2,
+   "nome": "A importância do açúcar para a economia local",
+   "texto": "A importância do açúcar para a economia local.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.3",
+   "disciplina": "2",
+   "ordem": 3,
+   "nome": "Formação de Olinda e Recife",
+   "texto": "Formação de Olinda e Recife.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.4",
+   "disciplina": "2",
+   "ordem": 4,
+   "nome": "A presença holandesa e o governo de Maurício de Nassau",
+   "texto": "A presença holandesa e o governo de Maurício de Nassau.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.5",
+   "disciplina": "2",
+   "ordem": 5,
+   "nome": "Movimentos de resistência e emancipacionistas",
+   "texto": "Movimentos de resistência e emancipacionistas - Formação de Quilombos, Insurreição Pernambucana (1654), Guerra dos Mascates (1710), Revolução Pernambucana (1817), Confederação do Equador (1824), Guerra dos Cabanos (1835), Revolução Praieira (1848).",
+   "subitens": [
+    {
+     "codigo": "2.5.1",
+     "texto": "Formação de Quilombos."
+    },
+    {
+     "codigo": "2.5.2",
+     "texto": "Insurreição Pernambucana (1654)."
+    },
+    {
+     "codigo": "2.5.3",
+     "texto": "Guerra dos Mascates (1710)."
+    },
+    {
+     "codigo": "2.5.4",
+     "texto": "Revolução Pernambucana (1817)."
+    },
+    {
+     "codigo": "2.5.5",
+     "texto": "Confederação do Equador (1824)."
+    },
+    {
+     "codigo": "2.5.6",
+     "texto": "Guerra dos Cabanos (1835)."
+    },
+    {
+     "codigo": "2.5.7",
+     "texto": "Revolução Praieira (1848)."
+    }
+   ]
+  },
+  {
+   "codigo": "2.6",
+   "disciplina": "2",
+   "ordem": 6,
+   "nome": "Pernambuco durante o período republicano",
+   "texto": "Pernambuco durante o período republicano.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.7",
+   "disciplina": "2",
+   "ordem": 7,
+   "nome": "Manifestações da cultura popular pernambucana – Frevo, Maracatu, culinária, festas…",
+   "texto": "Manifestações da cultura popular pernambucana – Frevo, Maracatu, culinária, festas populares.",
+   "subitens": []
+  },
+  {
+   "codigo": "2.8",
+   "disciplina": "2",
+   "ordem": 8,
+   "nome": "Aspectos afro-brasileiros em Pernambuco",
+   "texto": "Aspectos afro-brasileiros em Pernambuco.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.1",
+   "disciplina": "3",
+   "ordem": 1,
+   "nome": "Constituição da República Federativa do Brasil",
+   "texto": "Constituição da República Federativa do Brasil - Saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.2",
+   "disciplina": "3",
+   "ordem": 2,
+   "nome": "Evolução das políticas de saúde no Brasil",
+   "texto": "Evolução das políticas de saúde no Brasil.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.3",
+   "disciplina": "3",
+   "ordem": 3,
+   "nome": "Sistema Único de Saúde",
+   "texto": "Sistema Único de Saúde - SUS (Lei nº 8.080/90 e Lei nº 8.142/90), princípios, diretrizes, organização e competências das esferas de governo.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.4",
+   "disciplina": "3",
+   "ordem": 4,
+   "nome": "Decreto nº 7.508 de 28 de junho de 2011, organização do SUS, planejamento da saúde,…",
+   "texto": "Decreto nº 7.508 de 28 de junho de 2011, organização do SUS, planejamento da saúde, assistência à saúde, regionalização e articulação interfederativa.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.5",
+   "disciplina": "3",
+   "ordem": 5,
+   "nome": "Contrato Organizativo da Ação Pública da Saúde – COAP, Regiões de Saúde, portas de…",
+   "texto": "Contrato Organizativo da Ação Pública da Saúde – COAP, Regiões de Saúde, portas de entrada, RENASES, RENAME e Comissões Intergestores.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.6",
+   "disciplina": "3",
+   "ordem": 6,
+   "nome": "História natural, níveis e medidas de prevenção das doenças",
+   "texto": "História natural, níveis e medidas de prevenção das doenças.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.7",
+   "disciplina": "3",
+   "ordem": 7,
+   "nome": "Epidemiologia, conceitos fundamentais",
+   "texto": "Epidemiologia, conceitos fundamentais; medidas de frequência, associação e impacto; principais desenhos de estudos epidemiológicos.",
+   "subitens": [
+    {
+     "codigo": "3.7.1",
+     "texto": "Epidemiologia, conceitos fundamentais."
+    },
+    {
+     "codigo": "3.7.2",
+     "texto": "Medidas de frequência, associação e impacto."
+    },
+    {
+     "codigo": "3.7.3",
+     "texto": "Principais desenhos de estudos epidemiológicos."
+    }
+   ]
+  },
+  {
+   "codigo": "3.8",
+   "disciplina": "3",
+   "ordem": 8,
+   "nome": "Vigilância em Saúde e doenças de notificação compulsória, vigilância epidemiológica,…",
+   "texto": "Vigilância em Saúde e doenças de notificação compulsória, vigilância epidemiológica, sanitária, ambiental e saúde do trabalhador; doenças, agravos e eventos de saúde pública de notificação compulsória, conforme regulamentação vigente.",
+   "subitens": [
+    {
+     "codigo": "3.8.1",
+     "texto": "Vigilância em Saúde e doenças de notificação compulsória, vigilância epidemiológica, sanitária, ambiental e saúde do trabalhador."
+    },
+    {
+     "codigo": "3.8.2",
+     "texto": "Doenças, agravos e eventos de saúde pública de notificação compulsória, conforme regulamentação vigente."
+    }
+   ]
+  },
+  {
+   "codigo": "3.9",
+   "disciplina": "3",
+   "ordem": 9,
+   "nome": "Indicadores de saúde",
+   "texto": "Indicadores de saúde: construção, interpretação e utilização no planejamento, monitoramento e avaliação em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.10",
+   "disciplina": "3",
+   "ordem": 10,
+   "nome": "Sistemas de Informação em Saúde, principais sistemas nacionais e utilização das…",
+   "texto": "Sistemas de Informação em Saúde, principais sistemas nacionais e utilização das informações para planejamento, gestão e tomada de decisão.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.12",
+   "disciplina": "3",
+   "ordem": 11,
+   "nome": "Participação popular e controle social, Conselhos e Conferências de Saúde",
+   "texto": "Participação popular e controle social, Conselhos e Conferências de Saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.13",
+   "disciplina": "3",
+   "ordem": 12,
+   "nome": "Gestão de pessoas em saúde",
+   "texto": "Gestão de pessoas em saúde: dimensionamento e organização da força de trabalho, liderança, trabalho em equipe, educação permanente e gestão de conflitos.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.14",
+   "disciplina": "3",
+   "ordem": 13,
+   "nome": "Planejamento, programação, monitoramento e avaliação em saúde",
+   "texto": "Planejamento, programação, monitoramento e avaliação em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.15",
+   "disciplina": "3",
+   "ordem": 14,
+   "nome": "Os direitos dos usuários",
+   "texto": "Os direitos dos usuários.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.16",
+   "disciplina": "3",
+   "ordem": 15,
+   "nome": "Humanização no SUS, Política Nacional de Humanização",
+   "texto": "Humanização no SUS, Política Nacional de Humanização: princípios, diretrizes e dispositivos aplicados à atenção e à gestão.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.17",
+   "disciplina": "3",
+   "ordem": 16,
+   "nome": "Políticas e Programas em Saúde Pública, Licitações e Contratos Administrativos…",
+   "texto": "Políticas e Programas em Saúde Pública, Licitações e Contratos Administrativos aplicados à gestão em saúde (Lei nº 14.133, de 1º de abril de 2021, e alterações posteriores).",
+   "subitens": []
+  },
+  {
+   "codigo": "3.18",
+   "disciplina": "3",
+   "ordem": 17,
+   "nome": "Gestão de materiais, suprimentos, estoques e logística aplicada aos serviços de saúde",
+   "texto": "Gestão de materiais, suprimentos, estoques e logística aplicada aos serviços de saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.19",
+   "disciplina": "3",
+   "ordem": 18,
+   "nome": "Gestão da informação e da tecnologia em saúde, transformação digital, segurança da…",
+   "texto": "Gestão da informação e da tecnologia em saúde, transformação digital, segurança da informação e proteção de dados em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.20",
+   "disciplina": "3",
+   "ordem": 19,
+   "nome": "Gestão de projetos em saúde",
+   "texto": "Gestão de projetos em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.21",
+   "disciplina": "3",
+   "ordem": 20,
+   "nome": "Gestão de custos em saúde",
+   "texto": "Gestão de custos em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "3.22",
+   "disciplina": "3",
+   "ordem": 21,
+   "nome": "Planejamento Estratégico e análise de investimentos e tomada de decisão em saúde",
+   "texto": "Planejamento Estratégico e análise de investimentos e tomada de decisão em saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.1",
+   "disciplina": "4",
+   "ordem": 1,
+   "nome": "Abordagem Multidisciplinar para a Atenção Psicossocial e Saúde Mental",
+   "texto": "Abordagem Multidisciplinar para a Atenção Psicossocial e Saúde Mental (Guia de Primeiros Cuidados Psicológicos para Trabalhadores de Campo, OMS, 2011 e Proteção da Saúde Mental em Situações de Epidemias, OPAS/OMS, 2006, abordagem multiprofissional e interdisciplinar do cuidado e colaboração interprofissional em saúde) e Marco para Ação e Educação Interprofissional em Saúde (OMS, 2010).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.2",
+   "disciplina": "4",
+   "ordem": 2,
+   "nome": "Gestão Participativa do SUS",
+   "texto": "Gestão Participativa do SUS (Lei 8142 de 28 de dezembro de 1990).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.3",
+   "disciplina": "4",
+   "ordem": 3,
+   "nome": "Redes de Atenção à Saúde e Linhas de Cuidado",
+   "texto": "Redes de Atenção à Saúde e Linhas de Cuidado (Portaria no 4279 de 30 de dezembro de 2010).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.4",
+   "disciplina": "4",
+   "ordem": 4,
+   "nome": "Política Nacional de Promoção à Saúde Portaria nº 2.446, de 11 de novembro de 2014,…",
+   "texto": "Política Nacional de Promoção à Saúde Portaria nº 2.446, de 11 de novembro de 2014, consolidada na Portaria de Consolidação GM/MS nº 2, de 28 de setembro de 2017, e alterações posteriores), Política Nacional de Práticas Integrativas e Complementares em Saúde (Portaria nº 971 de 2006, Portaria nº 849 de 2017, Portaria nº 702 de 2018 do Ministério da Saúde, e alterações posteriores).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.5",
+   "disciplina": "4",
+   "ordem": 5,
+   "nome": "Programa Nacional de Segurança do Paciente",
+   "texto": "Programa Nacional de Segurança do Paciente (Portaria no 529, de 1o de abril de 2013).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.6",
+   "disciplina": "4",
+   "ordem": 6,
+   "nome": "Gestão da Qualidade e Acreditação em Serviços de Saúde",
+   "texto": "Gestão da Qualidade e Acreditação em Serviços de Saúde.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.7",
+   "disciplina": "4",
+   "ordem": 7,
+   "nome": "Política Nacional de Atenção Básica",
+   "texto": "Política Nacional de Atenção Básica (Portaria no 2.436, de 21 de setembro de 2017), Atenção Primária à Saúde; Estratégia Saúde da Família; territorialização; coordenação e continuidade do cuidado; trabalho multiprofissional e saúde bucal na Atenção Primária à Saúde.",
+   "subitens": [
+    {
+     "codigo": "4.7.1",
+     "texto": "Política Nacional de Atenção Básica (Portaria no 2.436, de 21 de setembro de 2017), Atenção Primária à Saúde."
+    },
+    {
+     "codigo": "4.7.2",
+     "texto": "Estratégia Saúde da Família."
+    },
+    {
+     "codigo": "4.7.3",
+     "texto": "Territorialização."
+    },
+    {
+     "codigo": "4.7.4",
+     "texto": "Coordenação e continuidade do cuidado."
+    },
+    {
+     "codigo": "4.7.5",
+     "texto": "Trabalho multiprofissional e saúde bucal na Atenção Primária à Saúde."
+    }
+   ]
+  },
+  {
+   "codigo": "4.8",
+   "disciplina": "4",
+   "ordem": 8,
+   "nome": "Política Nacional de Atenção Hospitalar",
+   "texto": "Política Nacional de Atenção Hospitalar (Portaria no 3.390, de 30 de dezembro de 2013).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.9",
+   "disciplina": "4",
+   "ordem": 9,
+   "nome": "Diretrizes para Contratualização Hospitalar",
+   "texto": "Diretrizes para Contratualização Hospitalar (Portaria no 3.410, de 30 de dezembro de 2013).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.10",
+   "disciplina": "4",
+   "ordem": 10,
+   "nome": "Atenção Domiciliar no âmbito do SUS e equipes habilitadas Portaria GM/MS nº 3.005, de 2…",
+   "texto": "Atenção Domiciliar no âmbito do SUS e equipes habilitadas Portaria GM/MS nº 3.005, de 2 de janeiro de 2024, e alterações posteriores).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.11",
+   "disciplina": "4",
+   "ordem": 11,
+   "nome": "Política Nacional de Regulação do SUS",
+   "texto": "Política Nacional de Regulação do SUS (Portaria no 1.559, de 1 de agosto de 2008), regulação dos sistemas de saúde, regulação da atenção à saúde e regulação do acesso à assistência.",
+   "subitens": []
+  },
+  {
+   "codigo": "4.12",
+   "disciplina": "4",
+   "ordem": 12,
+   "nome": "Política Nacional de Vigilância em Saúde",
+   "texto": "Política Nacional de Vigilância em Saúde (Resolução no 588 de 12 de julho de 2018 do Conselho Nacional de Saúde).",
+   "subitens": []
+  },
+  {
+   "codigo": "4.13",
+   "disciplina": "4",
+   "ordem": 13,
+   "nome": "Política Nacional de Saúde do Trabalhador e da Trabalhadora",
+   "texto": "Política Nacional de Saúde do Trabalhador e da Trabalhadora (Portaria no 1.823, de 23 de agosto de 2012).",
+   "subitens": []
+  },
+  {
+   "codigo": "5.1",
+   "disciplina": "5",
+   "ordem": 1,
+   "nome": "Cuidados gerais com o paciente em medicina interna",
+   "texto": "Cuidados gerais com o paciente em medicina interna.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.2",
+   "disciplina": "5",
+   "ordem": 2,
+   "nome": "Doenças cardiovasculares",
+   "texto": "Doenças cardiovasculares: hipertensão arterial; cardiopatia isquêmica; miocardiopatias e valvulopatias; arritmias cardíacas.",
+   "subitens": [
+    {
+     "codigo": "5.2.1",
+     "texto": "Hipertensão arterial."
+    },
+    {
+     "codigo": "5.2.2",
+     "texto": "Cardiopatia isquêmica."
+    },
+    {
+     "codigo": "5.2.3",
+     "texto": "Miocardiopatias e valvulopatias."
+    },
+    {
+     "codigo": "5.2.4",
+     "texto": "Arritmias cardíacas."
+    }
+   ]
+  },
+  {
+   "codigo": "5.3",
+   "disciplina": "5",
+   "ordem": 3,
+   "nome": "Doenças pulmonares",
+   "texto": "Doenças pulmonares: embolia pulmonar; abscessos pulmonares; doença pulmonar intersticial; hipertensão pulmonar.",
+   "subitens": [
+    {
+     "codigo": "5.3.1",
+     "texto": "Embolia pulmonar."
+    },
+    {
+     "codigo": "5.3.2",
+     "texto": "Abscessos pulmonares."
+    },
+    {
+     "codigo": "5.3.3",
+     "texto": "Doença pulmonar intersticial."
+    },
+    {
+     "codigo": "5.3.4",
+     "texto": "Hipertensão pulmonar."
+    }
+   ]
+  },
+  {
+   "codigo": "5.4",
+   "disciplina": "5",
+   "ordem": 4,
+   "nome": "Doenças gastrointestinais e hepáticas",
+   "texto": "Doenças gastrointestinais e hepáticas: úlcera péptica; doenças intestinais inflamatórias e parasitárias; diarréia; colelitíase e colecistite; pancreatite; hepatopatias tóxicas; insuficiência hepática crônica.",
+   "subitens": [
+    {
+     "codigo": "5.4.1",
+     "texto": "Úlcera péptica."
+    },
+    {
+     "codigo": "5.4.2",
+     "texto": "Doenças intestinais inflamatórias e parasitárias."
+    },
+    {
+     "codigo": "5.4.3",
+     "texto": "Diarréia."
+    },
+    {
+     "codigo": "5.4.4",
+     "texto": "Colelitíase e colecistite."
+    },
+    {
+     "codigo": "5.4.5",
+     "texto": "Pancreatite."
+    },
+    {
+     "codigo": "5.4.6",
+     "texto": "Hepatopatias tóxicas."
+    },
+    {
+     "codigo": "5.4.7",
+     "texto": "Insuficiência hepática crônica."
+    }
+   ]
+  },
+  {
+   "codigo": "5.5",
+   "disciplina": "5",
+   "ordem": 5,
+   "nome": "Doenças renais",
+   "texto": "Doenças renais: insuficiência renal aguda e crônica; glomerulonefrites; síndrome nefrótica; litíase renal.",
+   "subitens": [
+    {
+     "codigo": "5.5.1",
+     "texto": "Insuficiência renal aguda e crônica."
+    },
+    {
+     "codigo": "5.5.2",
+     "texto": "Glomerulonefrites."
+    },
+    {
+     "codigo": "5.5.3",
+     "texto": "Síndrome nefrótica."
+    },
+    {
+     "codigo": "5.5.4",
+     "texto": "Litíase renal."
+    }
+   ]
+  },
+  {
+   "codigo": "5.6",
+   "disciplina": "5",
+   "ordem": 6,
+   "nome": "Doenças endócrinas",
+   "texto": "Doenças endócrinas: diabetes mellitus; hipotireoidismo e hipertireoidismo; tireoidite e nódulos tireoidianos; distúrbios das glândulas suprarenais; distúrbios das glândulas paratireóides.",
+   "subitens": [
+    {
+     "codigo": "5.6.1",
+     "texto": "Diabetes mellitus."
+    },
+    {
+     "codigo": "5.6.2",
+     "texto": "Hipotireoidismo e hipertireoidismo."
+    },
+    {
+     "codigo": "5.6.3",
+     "texto": "Tireoidite e nódulos tireoidianos."
+    },
+    {
+     "codigo": "5.6.4",
+     "texto": "Distúrbios das glândulas suprarenais."
+    },
+    {
+     "codigo": "5.6.5",
+     "texto": "Distúrbios das glândulas paratireóides."
+    }
+   ]
+  },
+  {
+   "codigo": "5.7",
+   "disciplina": "5",
+   "ordem": 7,
+   "nome": "Doenças reumáticas",
+   "texto": "Doenças reumáticas: artrite reumatóide; espondiloartropatias; colagenoses; gota.",
+   "subitens": [
+    {
+     "codigo": "5.7.1",
+     "texto": "Artrite reumatóide."
+    },
+    {
+     "codigo": "5.7.2",
+     "texto": "Espondiloartropatias."
+    },
+    {
+     "codigo": "5.7.3",
+     "texto": "Colagenoses."
+    },
+    {
+     "codigo": "5.7.4",
+     "texto": "Gota."
+    }
+   ]
+  },
+  {
+   "codigo": "5.8",
+   "disciplina": "5",
+   "ordem": 8,
+   "nome": "Doenças infecciosas e terapia antibiótica",
+   "texto": "Doenças infecciosas e terapia antibiótica.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.9",
+   "disciplina": "5",
+   "ordem": 9,
+   "nome": "Distúrbios hidroeletrolíticos e acido-básicos",
+   "texto": "Distúrbios hidroeletrolíticos e acido-básicos.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.10",
+   "disciplina": "5",
+   "ordem": 10,
+   "nome": "Exames complementares invasivos e não invasivos de uso corriqueiro na prática clínica…",
+   "texto": "Exames complementares invasivos e não invasivos de uso corriqueiro na prática clínica diária.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.11",
+   "disciplina": "5",
+   "ordem": 11,
+   "nome": "Ética e legislação profissional",
+   "texto": "Ética e legislação profissional.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.12",
+   "disciplina": "5",
+   "ordem": 12,
+   "nome": "Psicologia médica",
+   "texto": "Psicologia médica.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.13",
+   "disciplina": "5",
+   "ordem": 13,
+   "nome": "Farmacologia",
+   "texto": "Farmacologia.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.14",
+   "disciplina": "5",
+   "ordem": 14,
+   "nome": "Controle de infecções hospitalares",
+   "texto": "Controle de infecções hospitalares.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.15",
+   "disciplina": "5",
+   "ordem": 15,
+   "nome": "Medicina baseada em evidências",
+   "texto": "Medicina baseada em evidências.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.16",
+   "disciplina": "5",
+   "ordem": 16,
+   "nome": "Intoxicações exógenas",
+   "texto": "Intoxicações exógenas.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.17",
+   "disciplina": "5",
+   "ordem": 17,
+   "nome": "Doenças neurológicas",
+   "texto": "Doenças neurológicas: AVC, polirradiculoneurites, polineurites, doença neurológicas periféricas.",
+   "subitens": [
+    {
+     "codigo": "5.17.1",
+     "texto": "AVC."
+    },
+    {
+     "codigo": "5.17.2",
+     "texto": "Polirradiculoneurites."
+    },
+    {
+     "codigo": "5.17.3",
+     "texto": "Polineurites."
+    },
+    {
+     "codigo": "5.17.4",
+     "texto": "Doença neurológicas periféricas."
+    }
+   ]
+  },
+  {
+   "codigo": "5.18",
+   "disciplina": "5",
+   "ordem": 18,
+   "nome": "Doenças degenerativas e infecciosas do SNC",
+   "texto": "Doenças degenerativas e infecciosas do SNC.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.19",
+   "disciplina": "5",
+   "ordem": 19,
+   "nome": "Emergências psiquiátricas",
+   "texto": "Emergências psiquiátricas.",
+   "subitens": []
+  },
+  {
+   "codigo": "5.20",
+   "disciplina": "5",
+   "ordem": 20,
+   "nome": "Legislação",
+   "texto": "Legislação: 20.1. Lei Federal nº 8.069/1990 - Estatuto da Criança e do Adolescente (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.). 20.2. Lei Federal nº 12.852/2013 - Estatuto da Juventude (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.). 20.3. Lei Federal nº 11.340/2006 - Lei Maria da Penha (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.).",
+   "subitens": [
+    {
+     "codigo": "5.20.1",
+     "texto": "Lei Federal nº 8.069/1990 - Estatuto da Criança e do Adolescente (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.)."
+    },
+    {
+     "codigo": "5.20.2",
+     "texto": "Lei Federal nº 12.852/2013 - Estatuto da Juventude (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.)."
+    },
+    {
+     "codigo": "5.20.3",
+     "texto": "Lei Federal nº 11.340/2006 - Lei Maria da Penha (Acrescido pelo art. 1° da Lei n° 18.926, de 8 de outubro de 2025.)."
+    }
+   ]
+  }
+ ]
+}

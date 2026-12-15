@@ -362,7 +362,7 @@ function render(){
   const pv=CFG.provas.map(p=>p.codigo).map(p=>{const ss=subs.filter(s=>s.p===p),t=soma(ss.map(s=>s.t)),c=ss.filter(s=>s.n).length,e=ED[p],l=liq(t),proj=l==null?null:l*e.itens*e.peso;return {p,ss,t,c,e,l,proj}});
   const tot=pv.reduce((a,o)=>a+(o.proj??0),0),falta=pv.some(o=>o.proj==null);
   const f1=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
-  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o ${MET} acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span>${o.e.min!=null?` (mín. ${o.e.min})`:''}</span></span><span class="num${o.l!=null&&o.l<LIM.lo?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+
+  $('#provas').innerHTML=`<h2>Por prova</h2><p class="small">Barra = cobertura do edital. À direita, o ${MET} acumulado e a projeção na prova real com esse desempenho.</p>`+pv.map(o=>{const q=o.t[0]+o.t[1]+o.t[2],max=o.e.itens*o.e.peso,abaixo=o.proj!=null&&o.e.min!=null&&o.proj<o.e.min;return `<div class="row"><b>${o.p}</b><span><span class="meter"><i style="width:${o.ss.length?o.c/o.ss.length*100:0}%"></i></span><span class="small">${o.c} de ${o.ss.length} assuntos · ${q} questões · projeção <span class="${abaixo?'neg':''}">${f1(o.proj)} de ${max}</span>${o.e.min!=null?` (mín. ${o.e.min})`:''}</span></span><span class="num${o.l!=null&&o.l<LIM.lo?' neg':''}" style="font-weight:800;font-size:20px">${pct(o.l)}</span></div>`}).join('')+blocosHtml(pv,f1)+
   `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${CFG.minimo_total!=null?' · mínimo '+f1(CFG.minimo_total).replace(',0',''):''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
   prioridade(subs,pv);
   const C=subs.reduce((a,s)=>{for(const k of ['dom','rvd','rev','falta','total'])a[k]+=s.cov[k];a.q+=s.cov.qrev||0;if(s.cov.rev)a.arev++;if(s.cov.falta)a.afal++;return a},{dom:0,rvd:0,rev:0,falta:0,total:0,q:0,arev:0,afal:0});
@@ -375,6 +375,13 @@ function render(){
     `<div><b>${C.falta}</b><span>subitens que nunca caíram, em ${C.afal} ${C.afal===1?'assunto':'assuntos'}</span></div>`+
     `<div><b>${pc}%</b><span>dos ${C.total} subitens já dominados${REV?' ou revisados':''}</span></div>`}
   tabela();
+}
+// Editais com mínimo por bloco de disciplinas (PMPE: 30% em cada bloco). Sem bloco cadastrado, não mostra nada.
+function blocosHtml(pv,f1){
+  const bl={};for(const p of CFG.provas)if(p.bloco){const o=pv.find(x=>x.p===p.codigo),b=bl[p.bloco]??={cods:[],max:0,min:p.minimo_bloco,proj:0,falta:false};
+    b.cods.push(p.codigo);b.max+=p.itens*p.peso;if(!o||o.proj==null)b.falta=true;else b.proj+=o.proj;}
+  return Object.entries(bl).map(([n,b])=>{const ab=!b.falta&&b.min!=null&&b.proj<b.min;
+    return `<div class="row"><b>${esc(n)}</b><span class="small">Bloco ${esc(n)} (${esc(b.cods.join(' + '))})${b.min!=null?' · mínimo '+f1(+b.min).replace(',0',''):''}${b.falta?' — falta dado de alguma disciplina':''}</span><span class="num${ab?' neg':''}" style="font-weight:800;font-size:20px">${b.falta?'—':f1(b.proj)}<span class="small"> / ${b.max}</span></span></div>`}).join('');
 }
 let PTS={};
 let pLim=10;
