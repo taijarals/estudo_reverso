@@ -67,6 +67,9 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .alt.certa{border-color:var(--ink);background:var(--soft)}.alt.certa b::after{content:" ✓"}
 .alt.marcada-errada{border-color:var(--red)}.alt.marcada-errada b{color:var(--red)}.alt.marcada-errada b::after{content:" ✗"}
 .alt .exp{grid-column:2;font-size:14px;color:var(--mute);margin-top:4px}
+/* Correção por questão: risca o texto das alternativas erradas (a certa fica limpa) */
+.alts.riscar .alt:not(.certa)>span:not(.exp){text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.alts.riscar .alt.marcada-errada>span:not(.exp){text-decoration-color:var(--red)}
 div.alt{cursor:default}div.alt:hover{border-color:var(--line)}div.alt.certa:hover{border-color:var(--ink)}div.alt.marcada-errada:hover{border-color:var(--red)}
 .naosei{margin-top:12px}
 /* correção durante a rodada */
@@ -270,8 +273,10 @@ function questao(a) {
 }
 
 // Alternativas com a certa (✓) e a marcada errada (✗); explicação de cada uma, quando houver.
-function altsCorrigidas(q, resp) {
-  return `<div class="alts">${(q.alternativas || []).map(al => {
+// riscar = true (correção logo depois de cada resposta): as alternativas erradas aparecem riscadas e
+// só o texto da certa fica limpo. A explicação de cada alternativa continua sem risco, para dar para ler.
+function altsCorrigidas(q, resp, riscar) {
+  return `<div class="alts${riscar ? ' riscar' : ''}">${(q.alternativas || []).map(al => {
     const cls = al.letra === q.gabarito ? ' certa' : al.letra === resp ? ' marcada-errada' : '';
     return `<div class="alt${cls}"><b>${al.letra}</b><span>${esc(al.texto)}</span>${al.explicacao ? `<span class="exp">${esc(al.explicacao)}</span>` : ''}</div>`;
   }).join('')}</div>`;
@@ -289,7 +294,7 @@ function correcao(a, q, prog, num, total) {
       <div class="fb" role="status">
         <p class="veredito ${res}">${veredito}</p>
         <p class="linha-res">Você marcou ${esc(letraOuNome(q, resp))} · gabarito <b>${esc(q.tipo === 'me' ? q.gabarito : (RESP[q.gabarito] || '—'))}</b></p>
-        ${q.tipo === 'me' ? altsCorrigidas(q, resp) : ''}
+        ${q.tipo === 'me' ? altsCorrigidas(q, resp, true) : ''}
         ${q.justificativa ? `<div class="pq"><b>Por quê</b>${esc(q.justificativa)}</div>` : ''}
         ${q.conceitos && q.conceitos.length ? `<div class="cc"><b>Conceitos-chave</b><dl>${q.conceitos.map(c => `<dt>${esc(c.nome)}</dt><dd>${esc(c.explicacao)}</dd>`).join('')}</dl></div>` : ''}
         <div class="acoes"><button class="cheio" id="proxima">${ultima ? 'Ver o resultado da rodada' : 'Próxima questão'}</button></div>
