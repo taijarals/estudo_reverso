@@ -15,6 +15,8 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
   tarefa própria (projeto EPPGG_Estudo_reverso) e a tarefa "Gerar questões DPE RN-26" cuida só da DPE.
 - **PMPE Médico (`pmpe-medico-2026`)** também tem tarefa própria, que gera só para ele. Siga o perfil "PMPE Médico — Instituto
   AOCP" e a seção "Conferência clínica": nesse concurso, elas valem mais que as regras gerais.
+- **ANPD 2026 (`anpd-2026`)** também tem tarefa própria, que gera só para ele. Siga o perfil "ANPD 2026 — Cebraspe C/E" e a
+  seção "Conferência de normas (ANPD)": nesse concurso, elas valem mais que as regras gerais.
 - Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
 ## O método (por que as questões existem)
@@ -32,7 +34,7 @@ banca", abaixo):
   literalidade, mesmos temas preferidos.
 - **Múltipla escolha (`"tipo": "me"`) — o simulado no formato da prova.** Cinco alternativas (A a E), uma
   correta, no estilo da banca. Serve para treinar leitura, eliminação e ritmo. Só para concursos cuja prova
-  real é de múltipla escolha (hoje: DPE RN-26). Na CGU (Cebraspe C/E), só `ce`. **No SAEB 26, por decisão do
+  real é de múltipla escolha (hoje: DPE RN-26 e PMPE Médico). Na CGU e na ANPD (Cebraspe C/E), só `ce`. **No SAEB 26, por decisão do
   usuário, por enquanto só `ce`**, escritas como alternativas da Cesgranrio.
 
 ## Perfil de cada banca
@@ -141,6 +143,46 @@ trate como ponto de partida e atualize este perfil quando outras forem lidas.
 - **Fique no texto do edital.** O item de pneumologia lista só embolia, abscesso, doença intersticial e hipertensão pulmonar.
   Pneumonia entra por "Doenças infecciosas"; asma e DPOC não são citadas e ficam de fora.
 
+**ANPD 2026 — Cebraspe, Certo/Errado (um erro anula um acerto; P1 básicos 50 itens + P2 específicos 70 itens).**
+Cargo 1, Especialista em Regulação de Proteção de Dados, Formação Dados e Regulação. Prova em 18/04/2027. É o primeiro
+concurso do órgão: o perfil vem do padrão do Cebraspe em agências reguladoras e na CGU 2026 (Ciência de Dados), e os níveis
+de `assunto_incidencia` são estimativa.
+- **Formato:** só `ce`. Itens de uma a três frases, muitas vezes precedidos de um **texto ou situação de apoio** comum a
+  vários itens ("Uma agência reguladora recebeu denúncia de que…", "Considere o código Python a seguir…", "Uma equipe
+  treinou um classificador e obteve a matriz de confusão…"). Escreva o apoio dentro do enunciado de cada item.
+- **Pegadinhas do Cebraspe:** troca de um termo técnico vizinho (pseudonimização × anonimização, controlador × operador,
+  precisão × sensibilidade, captura × agente-principal); regra × exceção; competência trocada (ANPD × CGI.br × Senacon ×
+  Judiciário); prazo ou número trocado; generalização indevida ("somente", "em qualquer hipótese") e também o contrário:
+  item certo com palavra forte. Afirmação certa no começo e conclusão errada no fim.
+- **P1 — proteção de dados, crianças e plataformas:** letra da LGPD, do ECA Digital (Lei 15.211/2025), do Decreto
+  12.880/2026, do Marco Civil e dos Decretos 12.975 e 12.976/2026, das resoluções do CD/ANPD citadas, e casos curtos de
+  aplicação (qual hipótese legal, se há incidente a comunicar, quem responde). Siga "Conferência de normas (ANPD)".
+- **P1 — regulação e Direito Administrativo:** Lei 13.848/2019, Lei 9.986/2000, LINDB arts. 20 a 30, Lei 9.784/1999, LAI,
+  Lei 12.813/2013, Lei 8.112/1990, conceitos de falhas de mercado e de governo, regulação responsiva. Português: inclua o
+  trecho de apoio, escrito por você, e julgue reescrita, correção gramatical, coesão e sentido (estilo Cebraspe).
+- **P2 — dados:** cálculo curto feito de cabeça (média, variância, probabilidade condicional, Bayes, métrica a partir de
+  matriz de confusão), interpretação de saída (p-valor, IC, coeficiente de regressão), leitura de trechos curtos de
+  **Python** e de **SQL** (diga o que o código imprime ou se a consulta retorna o pedido), conceitos de ML, validação,
+  vazamento, LLM, RAG, agentes. **Confira cada conta e cada saída de código executando-a no shell** antes de gravar.
+- **P2 — Economia e Regulação:** conceitos de manual (falhas de mercado, estruturas de mercado, teorias da captura, econômica
+  e do agente-principal, regulação por incentivos, price cap × taxa de retorno, AIR e ARR do Decreto 10.411/2020).
+- **Contexto ANPD:** sempre que couber, ambiente o item na atuação da ANPD (fiscalização de um controlador, análise de dados
+  de denúncias, priorização de fiscalização por escore, sandbox regulatório de IA). Isso é o que a banca faz em agências.
+
+## Conferência de normas (ANPD) — obrigatória
+
+Muitas normas do edital da ANPD são de 2025 e 2026 e podem não estar no seu conhecimento.
+1. Antes de escrever item sobre **Lei 15.211/2025 (ECA Digital), Decreto 12.880/2026, Decretos 12.975/2026 e 12.976/2026,
+   Lei 15.352/2026, Resolução CD/ANPD 36/2026 (Regimento Interno)** ou qualquer alteração recente da LGPD e do Marco Civil,
+   abra o texto oficial na web (planalto.gov.br, in.gov.br, gov.br/anpd) e escreva a partir dele.
+2. Resoluções CD/ANPD citadas (1/2021, 2/2022, 4/2023, 15/2024, 18/2024, 19/2024) e o Enunciado CD/ANPD 1/2023: confira prazo,
+   número e requisito em gov.br/anpd antes de gravar.
+3. Regime de responsabilidade dos provedores (art. 19 do Marco Civil): confira a tese vigente do STF na fonte oficial.
+4. Vale a legislação em vigor até a publicação do edital (18/12/2026, DOU de 21/12/2026), item 16.32.
+5. Se a fonte não abrir ou o texto deixar dúvida, **descarte** e escreva outro item da mesma prova e do mesmo nível.
+6. Cite na justificativa o artigo e a norma conferidos. No relato do Passo 7, diga quantos itens de norma nova foram
+   conferidos e quantos descartados.
+
 ## Conferência clínica (PMPE Médico) — obrigatória
 
 Vale para toda questão da prova `CM` com diagnóstico, conduta, dose, critério, escore ou contraindicação.
@@ -216,6 +258,11 @@ Critérios, nesta ordem:
    **Na PMPE Médico o bloco é de 14 questões:** LP 3, HPE 1, GS 3, SP 1, CM 6. Uma execução de 42 tem **2 blocos `ce` e 1
    bloco `me`**. Gere só blocos completos: arredonde `pode_cadastrar` para baixo até um múltiplo de 14 (com 1 bloco, faça
    `ce`; com 2, um de cada). Use `assunto_incidencia` como no SAEB, trocando o slug.
+   **Na ANPD 2026 o bloco é de 12 questões, todas `ce`:** P1 5 e P2 7 (mdc de 50 e 70 = 10 → 1/10 da prova). Uma
+   execução de 60 tem 5 blocos: **P1 25 e P2 35**. Arredonde `pode_cadastrar` para baixo até um múltiplo de 12. Dentro de
+   cada prova, divida pela proporção de `estudo_reverso.disciplinas` (P1: LP 20%, Ética 10%, Regulação 20%, Dir. Adm.
+   20%, Proteção de dados 30%; P2: Estatística/Python 25%, ML/IA 25%, Ciência de Dados 20%, Economia 15%, Regulação
+   15%) e use `assunto_incidencia` como no SAEB (60/30/10), trocando o slug.
 2. **Cobertura**: dentro de cada grupo, escolha primeiro os tópicos com **menos questões no banco** (os que
    têm 0 vêm antes de todos). Em empate, varie as disciplinas do grupo.
 3. **Erros dos usuários**: depois que todos os tópicos do grupo tiverem pelo menos 1 questão, dê preferência
@@ -259,7 +306,7 @@ order by 1;
 ## Passo 4 — Escrever as questões
 
 **Divisão por tipo em cada execução** (concursos de múltipla escolha): cerca de **70% `ce`** e **30% `me`**
-(numa execução de 20: 14 + 6). Na PMPE Médico: 2 blocos `ce` + 1 bloco `me` (28 + 14). Na CGU e, por enquanto, no SAEB 26: 100% `ce`.
+(numa execução de 20: 14 + 6). Na PMPE Médico: 2 blocos `ce` + 1 bloco `me` (28 + 14). Na CGU, na ANPD e, por enquanto, no SAEB 26: 100% `ce`.
 
 **Enunciado Certo/Errado (`ce`)** — no estilo da banca do concurso (veja o perfil)
 - Uma afirmação para julgar como certa ou errada. Prefira **situações concretas** (casos práticos de

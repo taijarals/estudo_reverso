@@ -1,0 +1,1223 @@
+{
+ "concurso": "anpd-2026",
+ "fonte": "Edital nº 1 - ANPD, de 18/12/2026 (DOU de 21/12/2026, Cebraspe), item 17: conhecimentos básicos e conhecimentos específicos do Cargo 1 (Formação: Dados e Regulação)",
+ "assuntos": [
+  {
+   "codigo": "P1.1.1",
+   "disciplina": "P1.1",
+   "ordem": 1,
+   "nome": "Compreensão e interpretação de textos de gêneros variados",
+   "texto": "Compreensão e interpretação de textos de gêneros variados.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.1.2",
+   "disciplina": "P1.1",
+   "ordem": 2,
+   "nome": "Reconhecimento de tipos e gêneros textuais",
+   "texto": "Reconhecimento de tipos e gêneros textuais.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.1.3",
+   "disciplina": "P1.1",
+   "ordem": 3,
+   "nome": "Domínio da ortografia oficial",
+   "texto": "Domínio da ortografia oficial.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.1.4",
+   "disciplina": "P1.1",
+   "ordem": 4,
+   "nome": "Domínio dos mecanismos de coesão textual",
+   "texto": "Domínio dos mecanismos de coesão textual. 4.1 Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. 4.2 Emprego de tempos e modos verbais.",
+   "subitens": [
+    {
+     "codigo": "P1.1.4.1",
+     "texto": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual."
+    },
+    {
+     "codigo": "P1.1.4.2",
+     "texto": "Emprego de tempos e modos verbais."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.1.5",
+   "disciplina": "P1.1",
+   "ordem": 5,
+   "nome": "Domínio da estrutura morfossintática do período",
+   "texto": "Domínio da estrutura morfossintática do período. 5.1 Emprego das classes de palavras. 5.2 Relações de coordenação entre orações e entre termos da oração. 5.3 Relações de subordinação entre orações e entre termos da oração. 5.4 Emprego dos sinais de pontuação. 5.5 Concordância verbal e nominal. 5.6 Regência verbal e nominal. 5.7 Emprego do sinal indicativo de crase. 5.8 Colocação dos pronomes átonos.",
+   "subitens": [
+    {
+     "codigo": "P1.1.5.1",
+     "texto": "Emprego das classes de palavras."
+    },
+    {
+     "codigo": "P1.1.5.2",
+     "texto": "Relações de coordenação entre orações e entre termos da oração."
+    },
+    {
+     "codigo": "P1.1.5.3",
+     "texto": "Relações de subordinação entre orações e entre termos da oração."
+    },
+    {
+     "codigo": "P1.1.5.4",
+     "texto": "Emprego dos sinais de pontuação."
+    },
+    {
+     "codigo": "P1.1.5.5",
+     "texto": "Concordância verbal e nominal."
+    },
+    {
+     "codigo": "P1.1.5.6",
+     "texto": "Regência verbal e nominal."
+    },
+    {
+     "codigo": "P1.1.5.7",
+     "texto": "Emprego do sinal indicativo de crase."
+    },
+    {
+     "codigo": "P1.1.5.8",
+     "texto": "Colocação dos pronomes átonos."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.1.6",
+   "disciplina": "P1.1",
+   "ordem": 6,
+   "nome": "Reescrita de frases e parágrafos do texto",
+   "texto": "Reescrita de frases e parágrafos do texto. 6.1 Significação das palavras. 6.2 Substituição de palavras ou de trechos de texto. 6.3 Reorganização da estrutura de orações e de períodos do texto. 6.4 Reescrita de textos de diferentes gêneros e níveis de formalidade.",
+   "subitens": [
+    {
+     "codigo": "P1.1.6.1",
+     "texto": "Significação das palavras."
+    },
+    {
+     "codigo": "P1.1.6.2",
+     "texto": "Substituição de palavras ou de trechos de texto."
+    },
+    {
+     "codigo": "P1.1.6.3",
+     "texto": "Reorganização da estrutura de orações e de períodos do texto."
+    },
+    {
+     "codigo": "P1.1.6.4",
+     "texto": "Reescrita de textos de diferentes gêneros e níveis de formalidade."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.1.7",
+   "disciplina": "P1.1",
+   "ordem": 7,
+   "nome": "Correspondência oficial (conforme Manual de Redação da Presidência da República)",
+   "texto": "Correspondência oficial (conforme Manual de Redação da Presidência da República). 7.1 Aspectos gerais da redação oficial. 7.2 Finalidade dos expedientes oficiais. 7.3 Adequação da linguagem ao tipo de documento. 7.4 Adequação do formato do texto ao gênero.",
+   "subitens": [
+    {
+     "codigo": "P1.1.7.1",
+     "texto": "Aspectos gerais da redação oficial."
+    },
+    {
+     "codigo": "P1.1.7.2",
+     "texto": "Finalidade dos expedientes oficiais."
+    },
+    {
+     "codigo": "P1.1.7.3",
+     "texto": "Adequação da linguagem ao tipo de documento."
+    },
+    {
+     "codigo": "P1.1.7.4",
+     "texto": "Adequação do formato do texto ao gênero."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.2.1",
+   "disciplina": "P1.2",
+   "ordem": 1,
+   "nome": "Decreto 1.171/1994: fundamentos da ética pública",
+   "texto": "Decreto 1.171/1994: Fundamentos da ética pública. 1.1 Interesse público, dignidade, justiça e responsabilidade; relações entre deveres, consequências e virtudes profissionais; conflitos entre valores em decisões públicas.",
+   "subitens": [
+    {
+     "codigo": "P1.2.1.1",
+     "texto": "Interesse público, dignidade, justiça e responsabilidade; relações entre deveres, consequências e virtudes profissionais; conflitos entre valores em decisões públicas."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.2.2",
+   "disciplina": "P1.2",
+   "ordem": 2,
+   "nome": "Lei 8.112/1990: deveres profissionais",
+   "texto": "Lei 8.112/1990: Deveres profissionais. 2.1 Imparcialidade, probidade, diligência e respeito; autonomia técnica e responsabilidade; limites da obediência hierárquica; uso adequado de informação e recursos públicos.",
+   "subitens": [
+    {
+     "codigo": "P1.2.2.1",
+     "texto": "Imparcialidade, probidade, diligência e respeito; autonomia técnica e responsabilidade; limites da obediência hierárquica; uso adequado de informação e recursos públicos."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.2.3",
+   "disciplina": "P1.2",
+   "ordem": 3,
+   "nome": "Conflitos de interesses e imparcialidade",
+   "texto": "Conflitos de interesses e imparcialidade. 3.1 Identificação de interesses privados em conflito com a função pública e medidas de prevenção, consulta e encaminhamento, nos termos dos arts. 3º a 5º, 8º e 10 da Lei nº 12.813/2013. 3.2 Impedimento e suspeição no processo administrativo federal, nos termos dos arts. 18 a 21 da Lei nº 9.784/1999; comunicação e abstenção quando exigidas. Este documento pode ser verificado no endereço eletrônico http://www.in.gov.br/autenticidade.html, pelo código 05302026122100171 Nº 239, segunda-feira, 21 de dezembro de 2026.",
+   "subitens": [
+    {
+     "codigo": "P1.2.3.1",
+     "texto": "Identificação de interesses privados em conflito com a função pública e medidas de prevenção, consulta e encaminhamento, nos termos dos arts. 3º a 5º, 8º e 10 da Lei nº 12.813/2013."
+    },
+    {
+     "codigo": "P1.2.3.2",
+     "texto": "Impedimento e suspeição no processo administrativo federal, nos termos dos arts. 18 a 21 da Lei nº 9.784/1999; comunicação e abstenção quando exigidas. Este documento pode ser verificado no endereço eletrônico http://www.in.gov.br/autenticidade.html, pelo código 05302026122100171 Nº 239, segunda-feira, 21 de dezembro de 2026."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.3.1",
+   "disciplina": "P1.3",
+   "ordem": 1,
+   "nome": "O papel regulador do Estado",
+   "texto": "O papel regulador do Estado. 1.1 pressupostos, objetivos e instrumentos. 1.2 conceitos básicos: regulação econômica e social; externalidades, bens públicos e bens comuns, assimetria de informação (seleção adversa e perigo moral); falhas de mercado (barreiras de entrada). 1.3 Estado e regulação; falhas de governo; conceitos de regulação, desregulação e reregulação.",
+   "subitens": [
+    {
+     "codigo": "P1.3.1.1",
+     "texto": "Pressupostos, objetivos e instrumentos."
+    },
+    {
+     "codigo": "P1.3.1.2",
+     "texto": "Conceitos básicos: regulação econômica e social; externalidades, bens públicos e bens comuns, assimetria de informação (seleção adversa e perigo moral); falhas de mercado (barreiras de entrada)."
+    },
+    {
+     "codigo": "P1.3.1.3",
+     "texto": "Estado e regulação; falhas de governo; conceitos de regulação, desregulação e reregulação."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.3.2",
+   "disciplina": "P1.3",
+   "ordem": 2,
+   "nome": "Lei nº 13.848/2019 (Lei das Agências Reguladoras)",
+   "texto": "Lei nº 13.848/2019 (Lei das Agências Reguladoras).",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.3",
+   "disciplina": "P1.3",
+   "ordem": 3,
+   "nome": "Governança regulatória",
+   "texto": "Governança regulatória.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.4",
+   "disciplina": "P1.3",
+   "ordem": 4,
+   "nome": "Intervenções e estratégias regulatórias",
+   "texto": "Intervenções e estratégias regulatórias.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.5",
+   "disciplina": "P1.3",
+   "ordem": 5,
+   "nome": "Agenda Regulatória e o processo de participação e controle social",
+   "texto": "Agenda Regulatória e o processo de participação e controle social.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.6",
+   "disciplina": "P1.3",
+   "ordem": 6,
+   "nome": "Ferramentas de planejamento regulatório",
+   "texto": "Ferramentas de planejamento regulatório.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.7",
+   "disciplina": "P1.3",
+   "ordem": 7,
+   "nome": "Monitoramento e revisões da Agenda Regulatória",
+   "texto": "Monitoramento e revisões da Agenda Regulatória.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.8",
+   "disciplina": "P1.3",
+   "ordem": 8,
+   "nome": "Métodos de avaliação de resultado regulatório",
+   "texto": "Métodos de avaliação de resultado regulatório.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.9",
+   "disciplina": "P1.3",
+   "ordem": 9,
+   "nome": "Regulação Responsiva",
+   "texto": "Regulação Responsiva.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.10",
+   "disciplina": "P1.3",
+   "ordem": 10,
+   "nome": "Agências Reguladoras",
+   "texto": "Agências Reguladoras: Histórico, conceito, características e controle.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.11",
+   "disciplina": "P1.3",
+   "ordem": 11,
+   "nome": "Entidades reguladoras federais no Brasil",
+   "texto": "Entidades reguladoras federais no Brasil. 11.1 Estrutura jurídica e funções. 11.2 Autonomia administrativa e poder normativo.",
+   "subitens": [
+    {
+     "codigo": "P1.3.11.1",
+     "texto": "Estrutura jurídica e funções."
+    },
+    {
+     "codigo": "P1.3.11.2",
+     "texto": "Autonomia administrativa e poder normativo."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.3.12",
+   "disciplina": "P1.3",
+   "ordem": 12,
+   "nome": "Transformação digital e regulação",
+   "texto": "Transformação digital e regulação. 12.1 Uso de dados, tecnologias digitais e inteligência artificial na atuação regulatória e fiscalizatória. 12.2 Limitações, riscos e problemas associados ao uso de novas tecnologias no setor público.",
+   "subitens": [
+    {
+     "codigo": "P1.3.12.1",
+     "texto": "Uso de dados, tecnologias digitais e inteligência artificial na atuação regulatória e fiscalizatória."
+    },
+    {
+     "codigo": "P1.3.12.2",
+     "texto": "Limitações, riscos e problemas associados ao uso de novas tecnologias no setor público."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.3.13",
+   "disciplina": "P1.3",
+   "ordem": 13,
+   "nome": "LINDB (Decreto-Lei nº 4.657/1942, arts. 20 a 30)",
+   "texto": "LINDB (Decreto-Lei nº 4.657/1942, arts. 20 a 30).",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.3.14",
+   "disciplina": "P1.3",
+   "ordem": 14,
+   "nome": "Lei nº 13.874/2019 (Lei da Liberdade Econômica)",
+   "texto": "Lei nº 13.874/2019 (Lei da Liberdade Econômica).",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.4.1",
+   "disciplina": "P1.4",
+   "ordem": 1,
+   "nome": "Conceito e fontes do direito administrativo",
+   "texto": "Conceito e fontes do direito administrativo. 1.1 Regime jurídico administrativo: princípios do direito administrativo. 1.2 Princípios da administração pública.",
+   "subitens": [
+    {
+     "codigo": "P1.4.1.1",
+     "texto": "Regime jurídico administrativo: princípios do direito administrativo."
+    },
+    {
+     "codigo": "P1.4.1.2",
+     "texto": "Princípios da administração pública."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.2",
+   "disciplina": "P1.4",
+   "ordem": 2,
+   "nome": "Ato administrativo",
+   "texto": "Ato administrativo. 2.1 Conceito, requisitos, atributos, classificação e espécies. 2.2 Extinção do ato administrativo: cassação, anulação, revogação e convalidação. 2.3 Decadência administrativa.",
+   "subitens": [
+    {
+     "codigo": "P1.4.2.1",
+     "texto": "Conceito, requisitos, atributos, classificação e espécies."
+    },
+    {
+     "codigo": "P1.4.2.2",
+     "texto": "Extinção do ato administrativo: cassação, anulação, revogação e convalidação."
+    },
+    {
+     "codigo": "P1.4.2.3",
+     "texto": "Decadência administrativa."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.3",
+   "disciplina": "P1.4",
+   "ordem": 3,
+   "nome": "Agentes públicos",
+   "texto": "Agentes públicos. 3.1 Lei nº 8.112/1990. 3.2 Disposições constitucionais aplicáveis.",
+   "subitens": [
+    {
+     "codigo": "P1.4.3.1",
+     "texto": "Lei nº 8.112/1990."
+    },
+    {
+     "codigo": "P1.4.3.2",
+     "texto": "Disposições constitucionais aplicáveis."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.4",
+   "disciplina": "P1.4",
+   "ordem": 4,
+   "nome": "Poderes da administração pública",
+   "texto": "Poderes da administração pública. 4.1 Hierárquico, disciplinar, regulamentar e de polícia. 4.2 Uso e abuso do poder.",
+   "subitens": [
+    {
+     "codigo": "P1.4.4.1",
+     "texto": "Hierárquico, disciplinar, regulamentar e de polícia."
+    },
+    {
+     "codigo": "P1.4.4.2",
+     "texto": "Uso e abuso do poder."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.5",
+   "disciplina": "P1.4",
+   "ordem": 5,
+   "nome": "Regime jurídico-administrativo",
+   "texto": "Regime jurídico-administrativo. 5.1 Conceito. 5.2 Princípios expressos e implícitos da administração pública.",
+   "subitens": [
+    {
+     "codigo": "P1.4.5.1",
+     "texto": "Conceito."
+    },
+    {
+     "codigo": "P1.4.5.2",
+     "texto": "Princípios expressos e implícitos da administração pública."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.6",
+   "disciplina": "P1.4",
+   "ordem": 6,
+   "nome": "Organização administrativa",
+   "texto": "Organização administrativa. 6.1 Centralização, descentralização, concentração e desconcentração. 6.2 Administração direta e indireta. 6.3 Autarquias, fundações, empresas públicas e sociedades de economia mista.",
+   "subitens": [
+    {
+     "codigo": "P1.4.6.1",
+     "texto": "Centralização, descentralização, concentração e desconcentração."
+    },
+    {
+     "codigo": "P1.4.6.2",
+     "texto": "Administração direta e indireta."
+    },
+    {
+     "codigo": "P1.4.6.3",
+     "texto": "Autarquias, fundações, empresas públicas e sociedades de economia mista."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.7",
+   "disciplina": "P1.4",
+   "ordem": 7,
+   "nome": "Controle da administração pública",
+   "texto": "Controle da administração pública. 7.1 Controle exercido pela administração pública. 7.2 Controle judicial. 7.3 Controle legislativo. 7.4 Improbidade administrativa: Lei nº 8.429/1992 e suas alterações.",
+   "subitens": [
+    {
+     "codigo": "P1.4.7.1",
+     "texto": "Controle exercido pela administração pública."
+    },
+    {
+     "codigo": "P1.4.7.2",
+     "texto": "Controle judicial."
+    },
+    {
+     "codigo": "P1.4.7.3",
+     "texto": "Controle legislativo."
+    },
+    {
+     "codigo": "P1.4.7.4",
+     "texto": "Improbidade administrativa: Lei nº 8.429/1992 e suas alterações."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.8",
+   "disciplina": "P1.4",
+   "ordem": 8,
+   "nome": "Processo administrativo",
+   "texto": "Processo administrativo. 8.1 Lei nº 9.784/1999 e suas alterações.",
+   "subitens": [
+    {
+     "codigo": "P1.4.8.1",
+     "texto": "Lei nº 9.784/1999 e suas alterações."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.9",
+   "disciplina": "P1.4",
+   "ordem": 9,
+   "nome": "Competência administrativa",
+   "texto": "Competência administrativa. 9.1 Conceito e exercício da competência. 9.2 Delegação e avocação.",
+   "subitens": [
+    {
+     "codigo": "P1.4.9.1",
+     "texto": "Conceito e exercício da competência."
+    },
+    {
+     "codigo": "P1.4.9.2",
+     "texto": "Delegação e avocação."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.4.10",
+   "disciplina": "P1.4",
+   "ordem": 10,
+   "nome": "Lei de Acesso à Informação (Lei 12.527/2011, Decretos 7.724 e 7.845/2012)",
+   "texto": "Lei de Acesso à Informação - Lei nº 12.527, de 18 de novembro de 2011, e suas alterações; Decreto nº 7.724/2012 e alterações; Decreto nº 7.845/2012 e alterações.",
+   "subitens": []
+  },
+  {
+   "codigo": "P1.4.11",
+   "disciplina": "P1.4",
+   "ordem": 11,
+   "nome": "Lei nº 9.986/2000",
+   "texto": "Lei nº 9.986/2000. 11.1 Requisitos para investidura dos dirigentes, mandatos não coincidentes, vedações, perda do mandato e período de quarentena.",
+   "subitens": [
+    {
+     "codigo": "P1.4.11.1",
+     "texto": "Requisitos para investidura dos dirigentes, mandatos não coincidentes, vedações, perda do mandato e período de quarentena."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.5.1",
+   "disciplina": "P1.5",
+   "ordem": 1,
+   "nome": "Direitos fundamentais e ambiente digital",
+   "texto": "Direitos fundamentais e ambiente digital. 1.1 Privacidade e proteção de dados pessoais. 1.2 Proteção de dados pessoais como direito fundamental.",
+   "subitens": [
+    {
+     "codigo": "P1.5.1.1",
+     "texto": "Privacidade e proteção de dados pessoais."
+    },
+    {
+     "codigo": "P1.5.1.2",
+     "texto": "Proteção de dados pessoais como direito fundamental."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.5.2",
+   "disciplina": "P1.5",
+   "ordem": 2,
+   "nome": "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 e alterações)",
+   "texto": "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 e alterações). 2.1 Conceitos fundamentais, âmbito de aplicação e hipóteses de não aplicação. 2.2 Dados pessoais, dados pessoais sensíveis, dados anonimizados e pseudonimização. 2.3 Princípios da proteção de dados pessoais. 2.4 Hipóteses legais para o tratamento de dados pessoais. 2.5 Direitos dos titulares. 2.6 Agentes de tratamento e suas responsabilidades. 2.7 Encarregado pelo tratamento de dados pessoais. 2.8. Resolução CD/ANPD nº 18, de 16 de julho de 2024. 2.9 Segurança, boas práticas e comunicação de incidentes de segurança. 2.10 Noções de transferência internacional de dados pessoais. 2.11 Noções de fiscalização e sanções administrativas. 2.12 Proteção de dados pessoais no setor público.",
+   "subitens": [
+    {
+     "codigo": "P1.5.2.1",
+     "texto": "Conceitos fundamentais, âmbito de aplicação e hipóteses de não aplicação."
+    },
+    {
+     "codigo": "P1.5.2.2",
+     "texto": "Dados pessoais, dados pessoais sensíveis, dados anonimizados e pseudonimização."
+    },
+    {
+     "codigo": "P1.5.2.3",
+     "texto": "Princípios da proteção de dados pessoais."
+    },
+    {
+     "codigo": "P1.5.2.4",
+     "texto": "Hipóteses legais para o tratamento de dados pessoais."
+    },
+    {
+     "codigo": "P1.5.2.5",
+     "texto": "Direitos dos titulares."
+    },
+    {
+     "codigo": "P1.5.2.6",
+     "texto": "Agentes de tratamento e suas responsabilidades."
+    },
+    {
+     "codigo": "P1.5.2.7",
+     "texto": "Encarregado pelo tratamento de dados pessoais."
+    },
+    {
+     "codigo": "P1.5.2.8",
+     "texto": "Resolução CD/ANPD nº 18, de 16 de julho de 2024."
+    },
+    {
+     "codigo": "P1.5.2.9",
+     "texto": "Segurança, boas práticas e comunicação de incidentes de segurança."
+    },
+    {
+     "codigo": "P1.5.2.10",
+     "texto": "Noções de transferência internacional de dados pessoais."
+    },
+    {
+     "codigo": "P1.5.2.11",
+     "texto": "Noções de fiscalização e sanções administrativas."
+    },
+    {
+     "codigo": "P1.5.2.12",
+     "texto": "Proteção de dados pessoais no setor público."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.5.3",
+   "disciplina": "P1.5",
+   "ordem": 3,
+   "nome": "Proteção de crianças e adolescentes em ambientes digitais (ECA Digital, Decreto 12.880/2026)",
+   "texto": "Proteção de crianças e adolescentes em ambientes Digitais - Lei nº 15.211/2025 (e alterações) e Decreto nº 12.880/2026. 3.1 Doutrina da proteção integral. 3.2 Princípio do melhor interesse da criança e do adolescente. 3.3 Direitos de crianças e adolescentes no ambiente digital. 3.4 Tratamento de dados pessoais de crianças e adolescentes. 3.5 Âmbito de aplicação e conceitos: produtos e serviços direcionados a crianças e adolescentes ou de acesso provável por eles; perfilamento; caixas de recompensa; lojas de aplicações. 3.6 Deveres de prevenção: configurações padrão mais protetivas, gestão de riscos e uso compulsivo. 3.7 Mecanismos de aferição de idade. 3.8 Supervisão parental. 3.9 Jogos eletrônicos, publicidade digital e redes sociais. 3.10 Prevenção de violações graves, canais de notificação e remoção de conteúdo. 3.11 Transparência e prestação de contas. 3.12 Governança e sanções.",
+   "subitens": [
+    {
+     "codigo": "P1.5.3.1",
+     "texto": "Doutrina da proteção integral."
+    },
+    {
+     "codigo": "P1.5.3.2",
+     "texto": "Princípio do melhor interesse da criança e do adolescente."
+    },
+    {
+     "codigo": "P1.5.3.3",
+     "texto": "Direitos de crianças e adolescentes no ambiente digital."
+    },
+    {
+     "codigo": "P1.5.3.4",
+     "texto": "Tratamento de dados pessoais de crianças e adolescentes."
+    },
+    {
+     "codigo": "P1.5.3.5",
+     "texto": "Âmbito de aplicação e conceitos: produtos e serviços direcionados a crianças e adolescentes ou de acesso provável por eles; perfilamento; caixas de recompensa; lojas de aplicações."
+    },
+    {
+     "codigo": "P1.5.3.6",
+     "texto": "Deveres de prevenção: configurações padrão mais protetivas, gestão de riscos e uso compulsivo."
+    },
+    {
+     "codigo": "P1.5.3.7",
+     "texto": "Mecanismos de aferição de idade."
+    },
+    {
+     "codigo": "P1.5.3.8",
+     "texto": "Supervisão parental."
+    },
+    {
+     "codigo": "P1.5.3.9",
+     "texto": "Jogos eletrônicos, publicidade digital e redes sociais."
+    },
+    {
+     "codigo": "P1.5.3.10",
+     "texto": "Prevenção de violações graves, canais de notificação e remoção de conteúdo."
+    },
+    {
+     "codigo": "P1.5.3.11",
+     "texto": "Transparência e prestação de contas."
+    },
+    {
+     "codigo": "P1.5.3.12",
+     "texto": "Governança e sanções."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.5.4",
+   "disciplina": "P1.5",
+   "ordem": 4,
+   "nome": "Marco Civil da Internet e Decretos 12.975/2026 e 12.976/2026",
+   "texto": "Marco Civil da Internet (Lei nº 12.965/2014), Decreto nº 12.975/2026 e Decreto nº 12.976/2026. 4.1. Competências da ANPD na implementação do Marco Civil da Internet; proteção de mulheres no ambiente digital; regulação de plataformas digitais. 4.2 Regime de responsabilidade dos provedores de aplicação por conteúdo gerado por terceiros e interpretação do Supremo Tribunal Federal. 4.3 Obrigações de transparência, prestação de contas, canais de denúncia e gestão de riscos sistêmicos dos provedores.",
+   "subitens": [
+    {
+     "codigo": "P1.5.4.1",
+     "texto": "Competências da ANPD na implementação do Marco Civil da Internet; proteção de mulheres no ambiente digital; regulação de plataformas digitais."
+    },
+    {
+     "codigo": "P1.5.4.2",
+     "texto": "Regime de responsabilidade dos provedores de aplicação por conteúdo gerado por terceiros e interpretação do Supremo Tribunal Federal."
+    },
+    {
+     "codigo": "P1.5.4.3",
+     "texto": "Obrigações de transparência, prestação de contas, canais de denúncia e gestão de riscos sistêmicos dos provedores."
+    }
+   ]
+  },
+  {
+   "codigo": "P1.5.5",
+   "disciplina": "P1.5",
+   "ordem": 5,
+   "nome": "Agência Nacional de Proteção de Dados",
+   "texto": "Agência Nacional de Proteção de Dados. 5.1 Competências e atribuições institucionais. 5.2 Atuação regulatória e fiscalizatória em matéria de proteção de dados pessoais, de proteção de crianças e adolescentes no ambiente digital e de obrigações de plataformas digitais. 5.3 Regimento interno da ANPD (Resolução CD/ANPD nº 36/2026).",
+   "subitens": [
+    {
+     "codigo": "P1.5.5.1",
+     "texto": "Competências e atribuições institucionais."
+    },
+    {
+     "codigo": "P1.5.5.2",
+     "texto": "Atuação regulatória e fiscalizatória em matéria de proteção de dados pessoais, de proteção de crianças e adolescentes no ambiente digital e de obrigações de plataformas digitais."
+    },
+    {
+     "codigo": "P1.5.5.3",
+     "texto": "Regimento interno da ANPD (Resolução CD/ANPD nº 36/2026)."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.1.1",
+   "disciplina": "P2.1",
+   "ordem": 1,
+   "nome": "Exploração e descrição",
+   "texto": "Exploração e descrição. Tipos de dados e variáveis; distribuições de frequências, medidas de posição e dispersão; exploração e visualização; comparação de grupos e períodos; identificação de padrões, anomalias e limites das fontes.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.1.2",
+   "disciplina": "P2.1",
+   "ordem": 2,
+   "nome": "Probabilidade e inferência",
+   "texto": "Probabilidade e inferência. 2.1 Probabilidade e distribuições em aplicações; amostragem, estimação, intervalos de confiança e testes de hipóteses. 2.2 Pressupostos, incerteza e erros de inferência; significância estatística e relevância prática.",
+   "subitens": [
+    {
+     "codigo": "P2.1.2.1",
+     "texto": "Probabilidade e distribuições em aplicações; amostragem, estimação, intervalos de confiança e testes de hipóteses."
+    },
+    {
+     "codigo": "P2.1.2.2",
+     "texto": "Pressupostos, incerteza e erros de inferência; significância estatística e relevância prática."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.1.3",
+   "disciplina": "P2.1",
+   "ordem": 3,
+   "nome": "Relações entre variáveis",
+   "texto": "Relações entre variáveis. 3.1 Correlação, regressão e análise de variância; pressupostos, tamanho de efeito e interpretação de resultados. 3.2 Associação, predição e causalidade; seleção, representatividade e explicações alternativas em dados administrativos.",
+   "subitens": [
+    {
+     "codigo": "P2.1.3.1",
+     "texto": "Correlação, regressão e análise de variância; pressupostos, tamanho de efeito e interpretação de resultados."
+    },
+    {
+     "codigo": "P2.1.3.2",
+     "texto": "Associação, predição e causalidade; seleção, representatividade e explicações alternativas em dados administrativos."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.1.4",
+   "disciplina": "P2.1",
+   "ordem": 4,
+   "nome": "Programação para análise",
+   "texto": "Programação para análise. 4.1 Python 3: estruturas de dados, controle de fluxo, funções, módulos, arquivos e exceções; leitura, análise e depuração de rotinas de manipulação de dados; organização modular, testes e reprodutibilidade de análises.",
+   "subitens": [
+    {
+     "codigo": "P2.1.4.1",
+     "texto": "Python 3: estruturas de dados, controle de fluxo, funções, módulos, arquivos e exceções; leitura, análise e depuração de rotinas de manipulação de dados; organização modular, testes e reprodutibilidade de análises."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.1.5",
+   "disciplina": "P2.1",
+   "ordem": 5,
+   "nome": "Preparação e transformação",
+   "texto": "Preparação e transformação. 5.1 Valores ausentes, inconsistências, duplicações, outliers e desbalanceamento; transformação, codificação, normalização e padronização; engenharia e seleção de atributos; prevenção de vazamento de informação na preparação dos dados.",
+   "subitens": [
+    {
+     "codigo": "P2.1.5.1",
+     "texto": "Valores ausentes, inconsistências, duplicações, outliers e desbalanceamento; transformação, codificação, normalização e padronização; engenharia e seleção de atributos; prevenção de vazamento de informação na preparação dos dados."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.1",
+   "disciplina": "P2.2",
+   "ordem": 1,
+   "nome": "Seleção e construção de modelos",
+   "texto": "Seleção e construção de modelos. 1.1 Aprendizado supervisionado e não supervisionado; noções e limites de abordagens semi-supervisionadas e por reforço. 1.2 Regressão, classificação, agrupamento, redução de dimensionalidade e detecção de anomalias; regularização, ensembles, sobreajuste e subajuste; comparação com soluções simples.",
+   "subitens": [
+    {
+     "codigo": "P2.2.1.1",
+     "texto": "Aprendizado supervisionado e não supervisionado; noções e limites de abordagens semi-supervisionadas e por reforço."
+    },
+    {
+     "codigo": "P2.2.1.2",
+     "texto": "Regressão, classificação, agrupamento, redução de dimensionalidade e detecção de anomalias; regularização, ensembles, sobreajuste e subajuste; comparação com soluções simples."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.2",
+   "disciplina": "P2.2",
+   "ordem": 2,
+   "nome": "Validação e generalização",
+   "texto": "Validação e generalização. 2.1 Separação de treino, validação e teste. 2.2 Validação cruzada e temporal. 2.3 Vazamento de informação. 2.4 Viés e variância. 2.5 Generalização e estabilidade dos resultados. 2.6 Comparação de modelos e adequação ao uso pretendido.",
+   "subitens": [
+    {
+     "codigo": "P2.2.2.1",
+     "texto": "Separação de treino, validação e teste."
+    },
+    {
+     "codigo": "P2.2.2.2",
+     "texto": "Validação cruzada e temporal."
+    },
+    {
+     "codigo": "P2.2.2.3",
+     "texto": "Vazamento de informação."
+    },
+    {
+     "codigo": "P2.2.2.4",
+     "texto": "Viés e variância."
+    },
+    {
+     "codigo": "P2.2.2.5",
+     "texto": "Generalização e estabilidade dos resultados."
+    },
+    {
+     "codigo": "P2.2.2.6",
+     "texto": "Comparação de modelos e adequação ao uso pretendido."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.3",
+   "disciplina": "P2.2",
+   "ordem": 3,
+   "nome": "Métricas e efeitos das decisões",
+   "texto": "Métricas e efeitos das decisões. 3.1 Precisão, sensibilidade, especificidade, calibração e métricas de regressão. 3.2 Custos dos falsos positivos e falsos negativos. 3.3 Desempenho por grupos, discriminação e incerteza. 3.4 Explicabilidade e interpretabilidade. 3.5 Limites do uso de escores para priorização e tomada de decisão.",
+   "subitens": [
+    {
+     "codigo": "P2.2.3.1",
+     "texto": "Precisão, sensibilidade, especificidade, calibração e métricas de regressão."
+    },
+    {
+     "codigo": "P2.2.3.2",
+     "texto": "Custos dos falsos positivos e falsos negativos."
+    },
+    {
+     "codigo": "P2.2.3.3",
+     "texto": "Desempenho por grupos, discriminação e incerteza."
+    },
+    {
+     "codigo": "P2.2.3.4",
+     "texto": "Explicabilidade e interpretabilidade."
+    },
+    {
+     "codigo": "P2.2.3.5",
+     "texto": "Limites do uso de escores para priorização e tomada de decisão."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.4",
+   "disciplina": "P2.2",
+   "ordem": 4,
+   "nome": "Redes neurais",
+   "texto": "Redes neurais. 4.1 Perceptron e redes multicamadas. 4.2 Funções de ativação e perda, otimização, retropropagação e regularização em nível conceitual e de interpretação de resultados. 4.3 Redes convolucionais, recorrentes e transformers. 4.4 Adequação ao tipo de dado, custo, limitações e alternativas. 4.5 Transferência de aprendizado e ajuste de modelos.",
+   "subitens": [
+    {
+     "codigo": "P2.2.4.1",
+     "texto": "Perceptron e redes multicamadas."
+    },
+    {
+     "codigo": "P2.2.4.2",
+     "texto": "Funções de ativação e perda, otimização, retropropagação e regularização em nível conceitual e de interpretação de resultados."
+    },
+    {
+     "codigo": "P2.2.4.3",
+     "texto": "Redes convolucionais, recorrentes e transformers."
+    },
+    {
+     "codigo": "P2.2.4.4",
+     "texto": "Adequação ao tipo de dado, custo, limitações e alternativas."
+    },
+    {
+     "codigo": "P2.2.4.5",
+     "texto": "Transferência de aprendizado e ajuste de modelos."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.5",
+   "disciplina": "P2.2",
+   "ordem": 5,
+   "nome": "Linguagem natural e modelos generativos",
+   "texto": "Linguagem natural e modelos generativos. 5.1 Pré-processamento e classificação de textos. 5.2 Representações vetoriais, embeddings e similaridade semântica. 5.3 Modelos de linguagem e LLMs. 5.4 Prompts, recuperação de informação para geração de respostas e ajuste de modelos. 5.5 Avaliação de respostas, fontes, alucinações e limitações.",
+   "subitens": [
+    {
+     "codigo": "P2.2.5.1",
+     "texto": "Pré-processamento e classificação de textos."
+    },
+    {
+     "codigo": "P2.2.5.2",
+     "texto": "Representações vetoriais, embeddings e similaridade semântica."
+    },
+    {
+     "codigo": "P2.2.5.3",
+     "texto": "Modelos de linguagem e LLMs."
+    },
+    {
+     "codigo": "P2.2.5.4",
+     "texto": "Prompts, recuperação de informação para geração de respostas e ajuste de modelos."
+    },
+    {
+     "codigo": "P2.2.5.5",
+     "texto": "Avaliação de respostas, fontes, alucinações e limitações."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.2.6",
+   "disciplina": "P2.2",
+   "ordem": 6,
+   "nome": "Agentes e uso seguro de ferramentas",
+   "texto": "Agentes e uso seguro de ferramentas. 6.1 Agentes de IA e integração com ferramentas e fontes. 6.2 Autorização, rastreabilidade e supervisão. 6.3 Proteção contra instruções maliciosas em conteúdo externo, exposição de dados e uso indevido de ferramentas. 6.4 Avaliação dos resultados e limites de autonomia.",
+   "subitens": [
+    {
+     "codigo": "P2.2.6.1",
+     "texto": "Agentes de IA e integração com ferramentas e fontes."
+    },
+    {
+     "codigo": "P2.2.6.2",
+     "texto": "Autorização, rastreabilidade e supervisão."
+    },
+    {
+     "codigo": "P2.2.6.3",
+     "texto": "Proteção contra instruções maliciosas em conteúdo externo, exposição de dados e uso indevido de ferramentas."
+    },
+    {
+     "codigo": "P2.2.6.4",
+     "texto": "Avaliação dos resultados e limites de autonomia."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.3.1",
+   "disciplina": "P2.3",
+   "ordem": 1,
+   "nome": "Dado, informação, conhecimento e inteligência",
+   "texto": "Dado, informação, conhecimento e inteligência. 1.1 Dados estruturados e não estruturados. 1.2 Dados abertos.",
+   "subitens": [
+    {
+     "codigo": "P2.3.1.1",
+     "texto": "Dados estruturados e não estruturados."
+    },
+    {
+     "codigo": "P2.3.1.2",
+     "texto": "Dados abertos."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.3.2",
+   "disciplina": "P2.3",
+   "ordem": 2,
+   "nome": "Coleta, tratamento, armazenamento, integração e recuperação de dados",
+   "texto": "Coleta, tratamento, armazenamento, integração e recuperação de dados.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.3",
+   "disciplina": "P2.3",
+   "ordem": 3,
+   "nome": "Bancos de dados relacionais",
+   "texto": "Bancos de dados relacionais. 3.1 Conceitos e características. 3.2 Metadados, tabelas, visões, índices, chaves e relacionamentos.",
+   "subitens": [
+    {
+     "codigo": "P2.3.3.1",
+     "texto": "Conceitos e características."
+    },
+    {
+     "codigo": "P2.3.3.2",
+     "texto": "Metadados, tabelas, visões, índices, chaves e relacionamentos."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.3.4",
+   "disciplina": "P2.3",
+   "ordem": 4,
+   "nome": "Modelagem relacional, dimensional e multidimensional",
+   "texto": "Modelagem relacional, dimensional e multidimensional.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.5",
+   "disciplina": "P2.3",
+   "ordem": 5,
+   "nome": "Planilhas e SQL",
+   "texto": "Planilhas e SQL.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.6",
+   "disciplina": "P2.3",
+   "ordem": 6,
+   "nome": "Processo de ciência de dados",
+   "texto": "Processo de ciência de dados. 6.1 Modelo de referência CRISP-DM. 6.2 Técnicas de pré-processamento de dados.",
+   "subitens": [
+    {
+     "codigo": "P2.3.6.1",
+     "texto": "Modelo de referência CRISP-DM."
+    },
+    {
+     "codigo": "P2.3.6.2",
+     "texto": "Técnicas de pré-processamento de dados."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.3.7",
+   "disciplina": "P2.3",
+   "ordem": 7,
+   "nome": "Visualização e análise exploratória de dados",
+   "texto": "Visualização e análise exploratória de dados.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.8",
+   "disciplina": "P2.3",
+   "ordem": 8,
+   "nome": "Mineração de dados",
+   "texto": "Mineração de dados. 8.1 Classificação. 8.2 Regras de associação. 8.3 Regressão. 8.4 Análise de agrupamentos (clusterização). 8.5 Detecção de anomalias. 8.6 Modelagem preditiva.",
+   "subitens": [
+    {
+     "codigo": "P2.3.8.1",
+     "texto": "Classificação."
+    },
+    {
+     "codigo": "P2.3.8.2",
+     "texto": "Regras de associação."
+    },
+    {
+     "codigo": "P2.3.8.3",
+     "texto": "Regressão."
+    },
+    {
+     "codigo": "P2.3.8.4",
+     "texto": "Análise de agrupamentos (clusterização)."
+    },
+    {
+     "codigo": "P2.3.8.5",
+     "texto": "Detecção de anomalias."
+    },
+    {
+     "codigo": "P2.3.8.6",
+     "texto": "Modelagem preditiva."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.3.9",
+   "disciplina": "P2.3",
+   "ordem": 9,
+   "nome": "Aprendizado de máquina",
+   "texto": "Aprendizado de máquina: fundamentos, principais algoritmos e métricas de desempenho.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.10",
+   "disciplina": "P2.3",
+   "ordem": 10,
+   "nome": "Big Data",
+   "texto": "Big Data: conceitos, premissas e aplicações; soluções de big data.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.3.11",
+   "disciplina": "P2.3",
+   "ordem": 11,
+   "nome": "Business Intelligence e engenharia de dados",
+   "texto": "Business Intelligence e engenharia de dados. 11.1 Arquitetura de Inteligência de Negócio. DataWarehouse, DataMart, DataLake, DataMesh. 11.2. Técnicas de modelagem dimensional e otimização de bases de dados para BI. 11.3 Tratamento e Qualidade dos dados. 11.4 Visualização e análise exploratória de dados. 11.5 Elaboração de painéis, dashboard e relatórios analíticos. 11.6 Noções de geoprocessamento. 11.7 Governança de Dados. 11.8 Conectores e integração com fontes de dados.",
+   "subitens": [
+    {
+     "codigo": "P2.3.11.1",
+     "texto": "Arquitetura de Inteligência de Negócio. DataWarehouse, DataMart, DataLake, DataMesh."
+    },
+    {
+     "codigo": "P2.3.11.2",
+     "texto": "Técnicas de modelagem dimensional e otimização de bases de dados para BI."
+    },
+    {
+     "codigo": "P2.3.11.3",
+     "texto": "Tratamento e Qualidade dos dados."
+    },
+    {
+     "codigo": "P2.3.11.4",
+     "texto": "Visualização e análise exploratória de dados."
+    },
+    {
+     "codigo": "P2.3.11.5",
+     "texto": "Elaboração de painéis, dashboard e relatórios analíticos."
+    },
+    {
+     "codigo": "P2.3.11.6",
+     "texto": "Noções de geoprocessamento."
+    },
+    {
+     "codigo": "P2.3.11.7",
+     "texto": "Governança de Dados."
+    },
+    {
+     "codigo": "P2.3.11.8",
+     "texto": "Conectores e integração com fontes de dados."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.4.1",
+   "disciplina": "P2.4",
+   "ordem": 1,
+   "nome": "Fundamentos de microeconomia",
+   "texto": "Fundamentos de microeconomia. 1.1 Escassez, eficiência produtiva e alocativa, curva de possibilidades de produção, custos de oportunidade. 1.2 Estrutura dos mercados de bens: concorrencial, oligopolista e monopolista. 1.3 Falhas de Mercado: poder de mercado, bens públicos, semipúblicos, bens privados, externalidades, informação assimétrica.",
+   "subitens": [
+    {
+     "codigo": "P2.4.1.1",
+     "texto": "Escassez, eficiência produtiva e alocativa, curva de possibilidades de produção, custos de oportunidade."
+    },
+    {
+     "codigo": "P2.4.1.2",
+     "texto": "Estrutura dos mercados de bens: concorrencial, oligopolista e monopolista."
+    },
+    {
+     "codigo": "P2.4.1.3",
+     "texto": "Falhas de Mercado: poder de mercado, bens públicos, semipúblicos, bens privados, externalidades, informação assimétrica."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.4.2",
+   "disciplina": "P2.4",
+   "ordem": 2,
+   "nome": "Economia do Setor Público",
+   "texto": "Economia do Setor Público. 2.1 Evolução das Funções do Governo. 2.2 Papel do Governo na economia: estabilização econômica, promoção do desenvolvimento.",
+   "subitens": [
+    {
+     "codigo": "P2.4.2.1",
+     "texto": "Evolução das Funções do Governo."
+    },
+    {
+     "codigo": "P2.4.2.2",
+     "texto": "Papel do Governo na economia: estabilização econômica, promoção do desenvolvimento."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.4.3",
+   "disciplina": "P2.4",
+   "ordem": 3,
+   "nome": "Regulação",
+   "texto": "Regulação. 3.1 O Estado Regulador. 3.2 A criação das Agências Reguladoras. 3.3 Teoria econômica da regulação, teoria da captura, teoria do agente principal e condicionamentos políticos da regulação. 3.4 Modelos regulatórios.",
+   "subitens": [
+    {
+     "codigo": "P2.4.3.1",
+     "texto": "O Estado Regulador."
+    },
+    {
+     "codigo": "P2.4.3.2",
+     "texto": "A criação das Agências Reguladoras."
+    },
+    {
+     "codigo": "P2.4.3.3",
+     "texto": "Teoria econômica da regulação, teoria da captura, teoria do agente principal e condicionamentos políticos da regulação."
+    },
+    {
+     "codigo": "P2.4.3.4",
+     "texto": "Modelos regulatórios."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.5.1",
+   "disciplina": "P2.5",
+   "ordem": 1,
+   "nome": "Modelos regulatórios",
+   "texto": "Modelos regulatórios. 1.1 Abordagens: teoria econômica da regulação, teoria da captura, teoria do agente principal.",
+   "subitens": [
+    {
+     "codigo": "P2.5.1.1",
+     "texto": "Abordagens: teoria econômica da regulação, teoria da captura, teoria do agente principal."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.5.2",
+   "disciplina": "P2.5",
+   "ordem": 2,
+   "nome": "Regulação e Agências Reguladoras",
+   "texto": "Regulação e Agências Reguladoras.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.5.3",
+   "disciplina": "P2.5",
+   "ordem": 3,
+   "nome": "Regulação e formação de preços para estruturas de mercado de concorrência imperfeita",
+   "texto": "Regulação e formação de preços para estruturas de mercado de concorrência imperfeita.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.5.4",
+   "disciplina": "P2.5",
+   "ordem": 4,
+   "nome": "Regulamentação versus desregulamentação",
+   "texto": "Regulamentação versus desregulamentação: tendências nacionais e internacionais.",
+   "subitens": []
+  },
+  {
+   "codigo": "P2.5.5",
+   "disciplina": "P2.5",
+   "ordem": 5,
+   "nome": "Governança Regulatória",
+   "texto": "Governança Regulatória. 5.1 Fiscalização Responsiva. 5.2 Regulação por incentivos. 5.3 Regulação para competição. 5.4 Intervenções e estratégias regulatórias. 5.5 Ambiente regulatório experimental (Sandbox Regulatório).",
+   "subitens": [
+    {
+     "codigo": "P2.5.5.1",
+     "texto": "Fiscalização Responsiva."
+    },
+    {
+     "codigo": "P2.5.5.2",
+     "texto": "Regulação por incentivos."
+    },
+    {
+     "codigo": "P2.5.5.3",
+     "texto": "Regulação para competição."
+    },
+    {
+     "codigo": "P2.5.5.4",
+     "texto": "Intervenções e estratégias regulatórias."
+    },
+    {
+     "codigo": "P2.5.5.5",
+     "texto": "Ambiente regulatório experimental (Sandbox Regulatório)."
+    }
+   ]
+  },
+  {
+   "codigo": "P2.5.6",
+   "disciplina": "P2.5",
+   "ordem": 6,
+   "nome": "Agenda regulatória, planejamento, AIR e ARR (Decreto 10.411/2020)",
+   "texto": "Agenda Regulatória, ferramentas de planejamento regulatório, Análise do Impacto Regulatório e Avaliação de Resultado Regulatório. Decreto nº 10.411/2020.",
+   "subitens": []
+  }
+ ]
+}
