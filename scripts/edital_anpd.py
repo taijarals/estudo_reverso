@@ -1,7 +1,8 @@
 """Gera dados/editais/anpd-2026.json a partir do item 17 do Edital nº 1 - ANPD, de 18/12/2026 (Cebraspe),
-Especialista em Regulação de Proteção de Dados - Cargo 1: Formação Dados e Regulação.
+Especialista em Regulação de Proteção de Dados - Cargo 1 (Formação Dados e Regulação, slug anpd-2026) ou
+Cargo 3 (Qualquer Formação, slug anpd-2026-c3). Os dois têm a mesma P1 (conhecimentos básicos).
 
-Uso: pdftotext -f 11 -l 12 edital.pdf objetos.txt && python scripts/edital_anpd.py objetos.txt
+Uso: pdftotext -f 11 -l 13 edital.pdf objetos.txt && python scripts/edital_anpd.py objetos.txt [c1|c3]
 
 - P1 (Conhecimentos básicos, 50 itens) e P2 (Conhecimentos específicos do Cargo 1, 70 itens), como na CGU.
 - Cada item numerado do edital ("1 ", "2 ") é um assunto (código P1.d.n); os subitens "1.1", "1.2" viram subitens.
@@ -16,6 +17,7 @@ t = Path(sys.argv[1]).read_text(encoding="utf-8")
 t = re.sub(r"\n\d{3}\n\nDocumento assinado digitalmente.*?ISSN 1677-7069\n", "\n", t, flags=re.S)
 t = re.sub(r"\s+", " ", t)
 
+CARGO = sys.argv[2] if len(sys.argv) > 2 else "c1"
 SECOES = [
     ("P1.1", "Língua Portuguesa", "LÍNGUA PORTUGUESA:", "ÉTICA PÚBLICA E RESPONSABILIDADE PROFISSIONAL:"),
     ("P1.2", "Ética Pública e Responsabilidade Profissional", "ÉTICA PÚBLICA E RESPONSABILIDADE PROFISSIONAL:",
@@ -25,6 +27,8 @@ SECOES = [
     ("P1.4", "Noções de Direito Administrativo", "NOÇÕES DE DIREITO ADMINISTRATIVO:", "NOÇÕES DE PROTEÇÃO DE DADOS PESSOAIS,"),
     ("P1.5", "Proteção de Dados Pessoais, Crianças e Adolescentes no Ambiente Digital e Plataformas Digitais",
      "OBRIGAÇÕES DAS PLATAFORMAS DIGITAIS:", "17.2.3 CONHECIMENTOS ESPECÍFICOS"),
+]
+P2_C1 = [
     ("P2.1", "Estatística, Programação e Análise de Dados", "ESTATÍSTICA, PROGRAMAÇÃO E ANÁLISE DE DADOS:",
      "APRENDIZADO DE MÁQUINA E INTELIGÊNCIA ARTIFICIAL:"),
     ("P2.2", "Aprendizado de Máquina e Inteligência Artificial", "APRENDIZADO DE MÁQUINA E INTELIGÊNCIA ARTIFICIAL:",
@@ -33,6 +37,17 @@ SECOES = [
     ("P2.4", "Economia", "ECONOMIA:", "REGULAÇÃO: 1 Modelos"),
     ("P2.5", "Regulação", "REGULAÇÃO: 1 Modelos", "CARGO 2:"),
 ]
+P2_C3 = [
+    ("P2.1", "Gestão de Riscos, Governança e Conformidade", "GESTÃO DE RISCOS, GOVERNANÇA E CONFORMIDADE:",
+     "METODOLOGIA DE PESQUISA E PRODUÇÃO DE CONHECIMENTO:"),
+    ("P2.2", "Metodologia de Pesquisa e Produção de Conhecimento", "METODOLOGIA DE PESQUISA E PRODUÇÃO DE CONHECIMENTO:",
+     "POLÍTICAS PÚBLICAS DIGITAIS:"),
+    ("P2.3", "Políticas Públicas Digitais", "POLÍTICAS PÚBLICAS DIGITAIS:", "GESTÃO PÚBLICA:"),
+    ("P2.4", "Gestão Pública", "GESTÃO PÚBLICA:", "DIREITO CONSTITUCIONAL E ADMINISTRATIVO:"),
+    ("P2.5", "Direito Constitucional e Administrativo", "DIREITO CONSTITUCIONAL E ADMINISTRATIVO:", "CARGO 4:"),
+]
+SECOES += P2_C1 if CARGO == "c1" else P2_C3
+SLUG = "anpd-2026" if CARGO == "c1" else "anpd-2026-c3"
 MAI = "A-ZÁÉÍÓÚÂÊÔÃÕÇ"
 
 
@@ -96,12 +111,15 @@ for cod_d, nome_d, ini, fim in SECOES:
 
 qtd = {d["codigo"]: sum(a["disciplina"] == d["codigo"] for a in assuntos) for d in disciplinas}
 print(qtd)
-assert qtd == {"P1.1": 7, "P1.2": 3, "P1.3": 14, "P1.4": 11, "P1.5": 5,
-               "P2.1": 5, "P2.2": 6, "P2.3": 11, "P2.4": 3, "P2.5": 6}, qtd
-destino = Path(__file__).resolve().parent.parent / "dados" / "editais" / "anpd-2026.json"
+esperado = {"P1.1": 7, "P1.2": 3, "P1.3": 14, "P1.4": 11, "P1.5": 5}
+esperado |= ({"P2.1": 5, "P2.2": 6, "P2.3": 11, "P2.4": 3, "P2.5": 6} if CARGO == "c1"
+             else {"P2.1": 4, "P2.2": 7, "P2.3": 7, "P2.4": 6, "P2.5": 5})
+assert qtd == esperado, qtd
+destino = Path(__file__).resolve().parent.parent / "dados" / "editais" / f"{SLUG}.json"
 destino.write_text(json.dumps({
-    "concurso": "anpd-2026",
+    "concurso": SLUG,
     "fonte": "Edital nº 1 - ANPD, de 18/12/2026 (DOU de 21/12/2026, Cebraspe), item 17: conhecimentos básicos e "
-             "conhecimentos específicos do Cargo 1 (Formação: Dados e Regulação)",
+             "conhecimentos específicos do " + ("Cargo 1 (Formação: Dados e Regulação)" if CARGO == "c1"
+                                                else "Cargo 3 (Formação: Qualquer Formação)"),
     "assuntos": assuntos}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(assuntos), "assuntos,", sum(len(a["subitens"]) for a in assuntos), "subitens ->", destino)

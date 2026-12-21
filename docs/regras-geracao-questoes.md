@@ -17,7 +17,7 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
   AOCP" e a seção "Conferência clínica": nesse concurso, elas valem mais que as regras gerais.
 - **ANPD 2026 (`anpd-2026`)** também tem tarefa própria, que gera só para ele. Siga o perfil "ANPD 2026 — Cebraspe C/E" e a
   seção "Conferência de normas (ANPD)": nesse concurso, elas valem mais que as regras gerais.
-- **ANPD 2026 — Cargo 3 (`anpd-2026-c3`)**, quando for cadastrado, terá tarefa própria e cota de **40 por dia** (o Cargo 1,
+- **ANPD 2026 — Cargo 3 (`anpd-2026-c3`)** tem tarefa própria e cota de **40 por dia** (o Cargo 1,
   `anpd-2026`, segue com 60). Os dois são concursos irmãos: siga também a seção "Concursos irmãos (ANPD C1 e C3)".
 - Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
@@ -168,6 +168,15 @@ de `assunto_incidencia` são estimativa.
   vazamento, LLM, RAG, agentes. **Confira cada conta e cada saída de código executando-a no shell** antes de gravar.
 - **P2 — Economia e Regulação:** conceitos de manual (falhas de mercado, estruturas de mercado, teorias da captura, econômica
   e do agente-principal, regulação por incentivos, price cap × taxa de retorno, AIR e ARR do Decreto 10.411/2020).
+- **Cargo 3 (`anpd-2026-c3`, Qualquer Formação) — P2:** gestão de riscos, governança e conformidade (ciclo de riscos,
+  inerente × residual, apetite × tolerância, controles preventivos/detectivos/corretivos, respostas ao risco); metodologia de
+  pesquisa (problema, hipótese, variáveis, desenhos quantitativo/qualitativo/misto, validade, correlação × causalidade,
+  avaliação de implementação × resultado × impacto, cenários e prospecção); políticas públicas digitais (ciclo de políticas,
+  Lei 14.129/2021, governança multissetorial da internet, GDPR, DSA, AI Act, Online Safety Act); gestão pública (planejamento
+  estratégico, BSC, OKR, KPIs na cadeia de valor, BPM/BPMN/Lean/RPA, Lei 14.133/2021, controles, inovação e governo digital);
+  Direito Constitucional e Administrativo (princípios, organização administrativa, Lei 13.848/2019 e Lei 15.352/2026,
+  organização do Estado, servidores). Mesmas pegadinhas do Cebraspe; Lei 15.352/2026 entra na "Conferência de normas".
+  **Bloco de 12 (P1 5 + P2 7), como no Cargo 1. Com a cota de 40, gere/importe 3 blocos (36): P1 15 e P2 21.**
 - **Contexto ANPD:** sempre que couber, ambiente o item na atuação da ANPD (fiscalização de um controlador, análise de dados
   de denúncias, priorização de fiscalização por escore, sandbox regulatório de IA). Isso é o que a banca faz em agências.
 
