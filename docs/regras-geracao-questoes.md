@@ -17,6 +17,8 @@ Cada execução começa do zero: leia este documento inteiro antes de qualquer p
   AOCP" e a seção "Conferência clínica": nesse concurso, elas valem mais que as regras gerais.
 - **ANPD 2026 (`anpd-2026`)** também tem tarefa própria, que gera só para ele. Siga o perfil "ANPD 2026 — Cebraspe C/E" e a
   seção "Conferência de normas (ANPD)": nesse concurso, elas valem mais que as regras gerais.
+- **ANPD 2026 — Cargo 3 (`anpd-2026-c3`)**, quando for cadastrado, terá tarefa própria e cota de **40 por dia** (o Cargo 1,
+  `anpd-2026`, segue com 60). Os dois são concursos irmãos: siga também a seção "Concursos irmãos (ANPD C1 e C3)".
 - Cada concurso tem a sua própria cota diária (`pode_cadastrar`): uma não interfere na outra.
 
 ## O método (por que as questões existem)
@@ -182,6 +184,44 @@ Muitas normas do edital da ANPD são de 2025 e 2026 e podem não estar no seu co
 5. Se a fonte não abrir ou o texto deixar dúvida, **descarte** e escreva outro item da mesma prova e do mesmo nível.
 6. Cite na justificativa o artigo e a norma conferidos. No relato do Passo 7, diga quantos itens de norma nova foram
    conferidos e quantos descartados.
+
+## Concursos irmãos (ANPD C1 e C3)
+
+`anpd-2026` (Cargo 1, Dados e Regulação, 60 por dia) e `anpd-2026-c3` (Cargo 3, 40 por dia) têm a mesma P1 e podem ter
+assuntos de P2 com o mesmo texto no edital. Cada um tem gerador próprio e não depende do outro, mas **antes de escrever
+questões novas, a tarefa importa do irmão o que já existe**. Importar é **ligar** a mesma questão ao concurso da vez (nova
+linha em `questao_edital`), não copiar: o app considera "resolvida" por concurso e controla o que cada usuário já respondeu,
+então a questão ligada aparece como inédita para quem estuda o outro cargo. Contestação ou correção vale para os dois.
+
+1. Depois do Passo 1, liste o que dá para importar (troque os slugs: `alvo` = concurso da vez, `irmao` = o outro). Só entram
+   assuntos com **nome e descrição idênticos** nos dois editais (aderência de 100%), e subitens com texto idêntico:
+   ```sql
+   with alvo as (select va.assunto_id, va.prova, va.codigo, a.nome, coalesce(a.descricao, '') descr
+                 from estudo_reverso.v_assuntos va join estudo_reverso.assuntos a on a.id = va.assunto_id
+                 where va.concurso_id = (select id from estudo_reverso.concursos where slug = 'anpd-2026-c3')),
+        irmao as (select va.assunto_id, a.nome, coalesce(a.descricao, '') descr
+                  from estudo_reverso.v_assuntos va join estudo_reverso.assuntos a on a.id = va.assunto_id
+                  where va.concurso_id = (select id from estudo_reverso.concursos where slug = 'anpd-2026'))
+   select q.id as questao_id, al.assunto_id as assunto_alvo, al.prova, al.codigo,
+          (select s2.id from estudo_reverso.subitens s1 join estudo_reverso.subitens s2
+             on s2.assunto_id = al.assunto_id and lower(trim(s2.texto)) = lower(trim(s1.texto))
+           where s1.id = qe.subitem_id) as subitem_alvo
+   from irmao ir
+   join alvo al on lower(trim(al.nome)) = lower(trim(ir.nome)) and lower(trim(al.descr)) = lower(trim(ir.descr))
+   join estudo_reverso.questao_edital qe on qe.assunto_id = ir.assunto_id
+   join estudo_reverso.questoes q on q.id = qe.questao_id and q.status = 'ativa'
+   where not exists (select 1 from estudo_reverso.questao_edital x where x.questao_id = q.id and x.assunto_id = al.assunto_id)
+   order by q.criada_em;
+   ```
+2. **A cota do dia vale para importadas + novas.** As importadas preenchem primeiro as cotas de disciplina dos blocos (mesma
+   proporção do Passo 2). Escreva do zero só o que faltar para fechar blocos completos. Se houver mais importáveis do que
+   cabe hoje, ligue as mais antigas e deixe o resto para o dia seguinte. Atenção: `status_banco` não conta as importadas em
+   `criadas_hoje`, então desconte-as você mesmo do `pode_cadastrar` antes de cadastrar as novas.
+3. Ligue as escolhidas numa única chamada:
+   `insert into estudo_reverso.questao_edital (questao_id, assunto_id, subitem_id) values (…), (…) on conflict do nothing;`
+4. Não importe questões `contestada` ou `retirada`. Ao resolver uma contestação de questão ligada aos dois concursos,
+   lembre que a decisão vale para os dois.
+5. No relato do Passo 7, diga quantas foram importadas do irmão (por prova) e quantas foram escritas do zero.
 
 ## Conferência clínica (PMPE Médico) — obrigatória
 
