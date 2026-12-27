@@ -83,6 +83,10 @@ div.alt{cursor:default}div.alt:hover{border-color:var(--line)}div.alt.certa:hove
 .fb .veredito.ok{color:var(--ink)}.fb .veredito.erro{color:var(--red)}.fb .veredito.branco{color:var(--mute)}
 .fb .linha-res{margin-top:4px}
 /* revisar */
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0 0}.filtros select{width:100%;text-overflow:ellipsis}
+.andam{margin:16px 0 22px;font-size:15px}.andam p{margin:0}.andam .pilha{height:8px;margin-top:8px}
+.limpar{all:unset;cursor:pointer;text-decoration:underline;margin-left:10px;padding:6px 0}.limpar:focus-visible{outline:3px solid var(--red)}
+.gdisc{margin:34px 0 10px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}.gdisc span{font-size:14px;font-weight:400;font-variation-settings:normal;letter-spacing:0;color:var(--mute)}
 .qr{border-top:2px solid var(--ink);padding:16px 0 20px}
 .qr+.qr{margin-top:14px}
 .qr.feita{opacity:.6}
@@ -331,18 +335,48 @@ function resultado(a) {
 }
 
 // ---------------- Revisar ----------------
-const marcas = {}, contestacoes = []; let modo = 'pend', filtro = '';
+const marcas = {}, contestacoes = []; let modo = 'pend', ordem = 'cobrados';
+const filtro = {grupo: '', disc: '', ass: ''};
+
+// Grupo da prova. Quando cada disciplina é uma "prova" no app (SAEB, PMPE), o grupo do edital vem entre
+// parênteses no nome e se repete: "Economia (Conhecimentos Gerais)". Sem repetição (CGU, DPE, ANPD), o grupo é a própria prova.
+function gruposDaProva(provas) {
+  const par = provas.map(p => (String(p.nome || '').match(/\(([^()]+)\)\s*$/) || [])[1] || '');
+  const repete = par.some((x, i) => x && par.indexOf(x) !== i);
+  return Object.fromEntries(provas.map((p, i) => [p.codigo, repete && par[i] ? par[i] : p.nome ? `${p.codigo} · ${p.nome}` : p.codigo]));
+}
 
 function sincronizar() { ER.enviar({acao: 'sync', marcas, contestacoes}); }
 
 function revisar(a) {
   const revisada = it => it.qid in marcas ? marcas[it.qid] : it.revisada;
   const contestada = it => it.status === 'contestada' || contestacoes.some(c => c.qid === it.qid);
+  const provas = a.provas || [], nomeGrupo = gruposDaProva(provas), posProva = Object.fromEntries(provas.map((p, i) => [p.codigo, i]));
+  const campo = {grupo: it => nomeGrupo[it.prova] || it.prova, disc: it => it.disciplina, ass: it => it.codigo};
+  const noEdital = (x, y) => (posProva[x.prova] ?? 99) - (posProva[y.prova] ?? 99) || x.codigo.localeCompare(y.codigo, 'pt-BR', {numeric: true});
+  const edital = [...a.itens].sort(noEdital);
+  // Filtros em cascata: cada um só oferece o que existe dentro da escolha anterior, com o quanto falta revisar.
+  const NIVEIS = [['grupo', 'Toda a prova', it => campo.grupo(it)], ['disc', 'Todas as disciplinas', it => it.disciplina], ['ass', 'Todos os assuntos', it => `${it.codigo} · ${it.assunto}`]];
+  let base = edital, selects = '';
+  for (const [k, todos, nome] of NIVEIS) {
+    const ops = new Map();
+    for (const it of base) { const v = campo[k](it), o = ops.get(v) || {nome: nome(it), pend: 0}; if (!revisada(it)) o.pend++; ops.set(v, o); }
+    if (filtro[k] && !ops.has(filtro[k])) filtro[k] = '';
+    selects += `<select data-filtro="${k}" aria-label="${{grupo: 'Filtrar por grupo da prova', disc: 'Filtrar por disciplina', ass: 'Filtrar por assunto'}[k]}"><option value="">${todos}</option>${[...ops].map(([v, o]) =>
+      `<option value="${esc(v)}"${v === filtro[k] ? ' selected' : ''}>${esc(o.nome)} (${o.pend ? o.pend + ' para revisar' : '✓ em dia'})</option>`).join('')}</select>`;
+    if (filtro[k]) base = base.filter(it => campo[k](it) === filtro[k]);
+  }
+  const noFiltro = new Set(base), feitasF = base.filter(revisada).length;
   // na lista de pendentes, o que foi marcado agora continua visível (riscado) até sair da tela
-  const visiveis = a.itens.filter(it => (modo === 'todas' || !it.revisada || it.qid in marcas) && (!filtro || it.codigo === filtro));
+  const visiveis = (ordem === 'edital' ? edital : a.itens).filter(it => noFiltro.has(it) && (modo === 'todas' || !it.revisada || it.qid in marcas));
   const pend = a.itens.filter(it => !revisada(it)).length;
-  const assuntos = [...new Map(a.itens.map(it => [it.codigo, it.assunto])).entries()].sort((x, y) => x[0].localeCompare(y[0], 'pt-BR', {numeric: true}));
-  if (filtro && !assuntos.some(([c]) => c === filtro)) filtro = '';
+  const rotuloF = filtro.ass ? base[0].assunto : filtro.disc || filtro.grupo || 'Toda a prova';
+  // Na ordem do edital, a lista vem separada por disciplina, com o andamento de cada uma.
+  const tituloDisc = (it, i, l) => {
+    if (ordem !== 'edital' || (i && l[i - 1].disciplina === it.disciplina)) return '';
+    const d = base.filter(x => x.disciplina === it.disciplina);
+    return `<h2 class="gdisc">${esc(it.disciplina)}<span>${d.filter(revisada).length} de ${d.length} revisadas</span></h2>`;
+  };
   const card = it => `<article class="qr${revisada(it) ? ' feita' : ''}" data-q="${it.qid}">
       <p class="meta"><span>${esc(it.rodada)} · questão ${it.numero}</span><span>${esc(it.codigo)} · ${esc(it.assunto)}</span>${it.subitem ? `<span>subitem ${esc(it.subitem)}</span>` : ''}</p>
       <p class="enun">${esc(it.enunciado)}</p>
@@ -359,12 +393,20 @@ function revisar(a) {
     `<section class="band cont">
       <div class="bar">
         <div class="seg-btn" role="group" aria-label="O que mostrar"><button type="button" data-modo="pend" aria-pressed="${modo === 'pend'}">Para revisar</button><button type="button" data-modo="todas" aria-pressed="${modo === 'todas'}">Todas</button></div>
-        <select id="fAss" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option>${assuntos.map(([c, n]) => `<option value="${esc(c)}"${c === filtro ? ' selected' : ''}>${esc(c)} · ${esc(n)}</option>`).join('')}</select>
+        <select id="fOrdem" aria-label="Ordem da lista"><option value="cobrados">Mais cobrados primeiro</option><option value="edital"${ordem === 'edital' ? ' selected' : ''}>Separar por disciplina</option></select>
       </div>
-      ${visiveis.length ? visiveis.map(card).join('') : `<p class="vazio">${a.itens.length ? 'Nada pendente aqui. Escolha “Todas” para rever as que você já revisou.' : 'Nenhuma questão errada ou em branco ainda. Quando houver, elas aparecem aqui.'}</p>`}
+      <div class="filtros">${selects}</div>
+      ${a.itens.length ? `<div class="andam" role="status"><p><b>${esc(rotuloF)}</b> · ${feitasF} de ${base.length} revisadas${Object.values(filtro).some(Boolean) ? ' <button type="button" class="limpar" id="limpar">Limpar filtros</button>' : ''}</p><div class="pilha" aria-hidden="true"><i class="c" style="width:${feitasF / Math.max(base.length, 1) * 100}%"></i></div></div>` : ''}
+      ${visiveis.length ? visiveis.map((it, i, l) => tituloDisc(it, i, l) + card(it)).join('') : `<p class="vazio">${a.itens.length ? 'Nada pendente aqui. Escolha “Todas” para rever as que você já revisou.' : 'Nenhuma questão errada ou em branco ainda. Quando houver, elas aparecem aqui.'}</p>`}
     </section>`;
   app.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { modo = b.dataset.modo; revisar(a); });
-  $('#fAss').onchange = e => { filtro = e.target.value; revisar(a); };
+  $('#fOrdem').onchange = e => { ordem = e.target.value; revisar(a); };
+  app.querySelectorAll('[data-filtro]').forEach(s => s.onchange = () => {
+    const k = s.dataset.filtro; filtro[k] = s.value;
+    if (k === 'grupo') filtro.disc = filtro.ass = ''; else if (k === 'disc') filtro.ass = '';
+    revisar(a); $(`[data-filtro=${k}]`).focus({preventScroll: true});
+  });
+  const lp = $('#limpar'); if (lp) lp.onclick = () => { filtro.grupo = filtro.disc = filtro.ass = ''; revisar(a); };
   app.querySelectorAll('[data-marca]').forEach(b => b.onclick = () => {
     const it = a.itens.find(x => x.qid === +b.dataset.marca);
     marcas[it.qid] = !revisada(it);
