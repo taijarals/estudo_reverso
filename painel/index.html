@@ -172,7 +172,7 @@ tr.si td:first-child{padding-left:40px}
 <section class="band" id="edital">
   <h2>Todos os assuntos do edital</h2>
   <div class="falta" id="falta" hidden></div>
-  <p class="sub">Clique em um assunto para ver as questões que você já fez dele; a setinha abre os subitens do edital. Os quadradinhos são as rodadas em ordem: <span id="txtFaixas">preto = líquido ≥ 60%, cinza = entre 25% e 60%, vermelho = abaixo de 25%</span><span hidden> </span>, vazio = não caiu. A barrinha sob cada assunto conta os subitens: preto = dominado (acertou a última questão do subitem), <span id="lgrev">cinza = revisado (errou ou deixou em branco a última, e você já marcou essas questões como revisadas), </span>vermelho = a revisar (errou ou deixou em branco a última<span id="lgrev2"> e ainda não marcou como revisada</span>), vazio = falta ver (nunca caiu). Clique na linha de uma disciplina para abrir ou fechar seus assuntos.</p>
+  <p class="sub">Clique em um assunto para ver as questões que você já fez dele; a setinha abre os subitens do edital. Os quadradinhos são as rodadas em ordem: <span id="txtFaixas">preto = líquido ≥ 60%, cinza = entre 25% e 60%, vermelho = abaixo de 25%</span><span hidden> </span>, vazio = não caiu. A barrinha sob cada assunto conta <span id="txtItens">os subitens</span>: preto = dominado (acertou a última questão do <span class="un1">subitem</span>), <span id="lgrev">cinza = revisado (errou ou deixou em branco a última, e você já marcou essas questões como revisadas), </span>vermelho = a revisar (errou ou deixou em branco a última<span id="lgrev2"> e ainda não marcou como revisada</span>), vazio = falta ver (nunca caiu). Clique na linha de uma disciplina para abrir ou fechar seus assuntos.</p>
   <p class="sub" id="covtot"></p>
   <div class="bar">
     <div class="seg-btn" id="fProva" role="group" aria-label="Filtrar por prova">
@@ -212,7 +212,7 @@ tr.si td:first-child{padding-left:40px}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=x=>x==null?'—':Math.round(x*100)+'%';
-let D=null;
+let D=null,UN='subitens';
 const msg=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};
 function csv(t){
   t=t.replace(/^\uFEFF/,'');const rows=[];let row=[],f='',q=false;
@@ -298,8 +298,10 @@ const rkey=(r,n)=>(r+'-'+n).replace(/[^A-Za-z0-9_.~:@+-]/g,'_');
 const revisada=q=>!!REV&&REV.has(rkey(q.r,q.n));
 window.addEventListener('revisoes',e=>{const novo=new Set(e.detail||[]);if(REV&&novo.size===REV.size&&[...novo].every(k=>REV.has(k)))return;REV=novo;if(D)render()});
 function subitens(lista,qs,ids){
+  // Assunto que o edital não divide em subitens (quase todos no SAEB e na DPE) conta como um item só, com todas as suas questões.
+  if(!lista.length)lista=[{id:null,num:'',txt:''}];
   const sis=lista.map(x=>{
-    const q=qs.filter(h=>h.sub===x.id).sort(ordQ),per=ids.map(id=>{const r=q.filter(h=>h.r===id);return r.length?[r.filter(h=>h.res==='Certo').length,r.filter(h=>h.res==='Errado').length,r.filter(h=>h.res==='Em branco').length]:null});
+    const q=qs.filter(h=>x.id===null||h.sub===x.id).sort(ordQ),per=ids.map(id=>{const r=q.filter(h=>h.r===id);return r.length?[r.filter(h=>h.res==='Certo').length,r.filter(h=>h.res==='Errado').length,r.filter(h=>h.res==='Em branco').length]:null});
     const t=soma(per),u=q[q.length-1];
     let est=!u?'falta':u.res==='Certo'?'dom':'rev';
     const lc=q.map(h=>h.res).lastIndexOf('Certo'),pend=q.slice(lc+1);
@@ -337,6 +339,10 @@ function lqHtml(v){if(v==null)return '<span class="small">—</span>';const w=Ma
 let M;
 function render(){
   M=modelo(D);const {rounds,subs}=M;
+  UN=subs.some(s=>s.sis[0]?.id===null)?'itens':'subitens';
+  $('#txtItens').textContent=UN==='itens'?'os itens do assunto (os subitens do edital ou, se o edital não o divide, o próprio assunto)':'os subitens';
+  for(const x of document.querySelectorAll('.un1'))x.textContent=UN==='itens'?'item':'subitem';
+  $('#fStatus option[value=srev]').textContent=`Com ${UN} a revisar`;$('#fStatus option[value=sfal]').textContent=`Com ${UN} que faltam ver`;
   const N=subs.length,tr=subs.filter(s=>s.n>0).length;
   const T=soma(subs.map(s=>s.t)),n=T[0]+T[1]+T[2],net=liq(T);
   const perR=rounds.map((r,i)=>soma(subs.map(s=>s.per[i])));
@@ -366,14 +372,14 @@ function render(){
   `<div class="row"><b>Σ</b><span class="small">Projeção na objetiva${CFG.pesos_txt?', com pesos ('+esc(CFG.pesos_txt)+')':''}${CFG.minimo_total!=null?' · mínimo '+f1(CFG.minimo_total).replace(',0',''):''}${falta?' — falta dado de alguma prova':''}</span><span class="num${CFG.minimo_total!=null&&tot<CFG.minimo_total?' neg':''}" style="font-weight:800;font-size:20px">${f1(tot)}<span class="small"> / ${f1(CFG.pontos_total).replace(',0','')}</span></span></div>`;
   prioridade(subs,pv);
   const C=subs.reduce((a,s)=>{for(const k of ['dom','rvd','rev','falta','total'])a[k]+=s.cov[k];a.q+=s.cov.qrev||0;if(s.cov.rev)a.arev++;if(s.cov.falta)a.afal++;return a},{dom:0,rvd:0,rev:0,falta:0,total:0,q:0,arev:0,afal:0});
-  $('#covtot').textContent=C.total?`Subitens do edital: ${C.dom} dominados${REV?` · ${C.rvd} revisados`:''} · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
+  $('#covtot').textContent=C.total?`${UN==='itens'?'Itens':'Subitens'} do edital: ${C.dom} dominados${REV?` · ${C.rvd} revisados`:''} · ${C.rev} a revisar · ${C.falta} faltam ver, de ${C.total}.`:'';
   $('#lgrev').hidden=$('#lgrev2').hidden=!REV;
   const F=$('#falta');F.hidden=!C.total;
   if(C.total){const pc=Math.round((C.dom+C.rvd)/C.total*100);
-    F.innerHTML=`<div><b class="${C.rev?'neg':''}">${C.rev}</b><span>subitens a revisar, em ${C.arev} ${C.arev===1?'assunto':'assuntos'} (filtro “Com subitens a revisar”)</span></div>`+
+    F.innerHTML=`<div><b class="${C.rev?'neg':''}">${C.rev}</b><span>${UN} a revisar, em ${C.arev} ${C.arev===1?'assunto':'assuntos'} (filtro “Com ${UN} a revisar”)</span></div>`+
     (REV?`<div><b class="${C.q?'neg':''}">${C.q}</b><span>${C.q===1?'questão errada ou em branco ainda sem marcar':'questões erradas ou em branco ainda sem marcar'} como revisada${C.q===1?'':'s'}</span></div>`:'')+
-    `<div><b>${C.falta}</b><span>subitens que nunca caíram, em ${C.afal} ${C.afal===1?'assunto':'assuntos'}</span></div>`+
-    `<div><b>${pc}%</b><span>dos ${C.total} subitens já dominados${REV?' ou revisados':''}</span></div>`}
+    `<div><b>${C.falta}</b><span>${UN} que nunca caíram, em ${C.afal} ${C.afal===1?'assunto':'assuntos'}</span></div>`+
+    `<div><b>${pc}%</b><span>dos ${C.total} ${UN} já dominados${REV?' ou revisados':''}</span></div>`}
   tabela();
 }
 // Editais com mínimo por bloco de disciplinas (PMPE: 30% em cada bloco). Sem bloco cadastrado, não mostra nada.
@@ -429,7 +435,7 @@ function tabela(){
     const g=[];for(const s of ls){const k=s.p+' · '+s.disc;let x=g.find(y=>y.k===k);if(!x)g.push(x={k,l:[]});x.l.push(s)}
     html=g.map(x=>{const t=soma(x.l.map(s=>s.t)),c=x.l.filter(s=>s.n).length,ab=forca||gAbertos.has(x.k);
       const rv=x.l.reduce((a,s)=>a+s.cov.rev,0),fv=x.l.reduce((a,s)=>a+s.cov.falta,0),tot=x.l.reduce((a,s)=>a+s.cov.total,0),dm=x.l.reduce((a,s)=>a+s.cov.dom+(s.cov.rvd||0),0);
-      const res=tot?`<span class="dres">${dm} de ${tot} subitens ${REV?'dominados ou revisados':'dominados'}${rv?` · <span class="neg">${rv} a revisar</span>`:''}${fv?` · ${fv} ${fv===1?'falta':'faltam'} ver`:''}</span>`:'';
+      const res=tot?`<span class="dres">${dm} de ${tot} ${UN} ${REV?'dominados ou revisados':'dominados'}${rv?` · <span class="neg">${rv} a revisar</span>`:''}${fv?` · ${fv} ${fv===1?'falta':'faltam'} ver`:''}</span>`:'';
       return `<tr class="disc" data-g="${esc(x.k)}"><td colspan="3" class="dc">${forca?'':`<button type="button" class="tgg" data-g="${esc(x.k)}" aria-expanded="${ab}" aria-label="${ab?'Fechar':'Abrir'} ${esc(x.k)}"></button>`}${esc(x.k)}<span class="few">${c} de ${x.l.length} assuntos treinados</span>${res}</td><td colspan="4">${lqHtml(liq(t))}</td></tr>`+(ab?x.l.map(row).join(''):'')}).join('');
   }else{
     ls=[...ls].sort(st.ord==='prio'?(a,b)=>b.risco-a.risco:st.ord==='pior'?(a,b)=>(a.net??9)-(b.net??9)||b.n-a.n:(a,b)=>b.n-a.n);
