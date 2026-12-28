@@ -125,6 +125,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <main id="app"><header class="band top"><p class="kicker">Estudo Reverso</p><h1>Carregando…</h1></header></main>
 <dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
 <script src="ponte.js"></script>
+<script src="prompt.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -396,7 +397,8 @@ function revisar(a) {
         <select id="fOrdem" aria-label="Ordem da lista"><option value="cobrados">Mais cobrados primeiro</option><option value="edital"${ordem === 'edital' ? ' selected' : ''}>Separar por disciplina</option></select>
       </div>
       <div class="filtros">${selects}</div>
-      ${a.itens.length ? `<div class="andam" role="status"><p><b>${esc(rotuloF)}</b> · ${feitasF} de ${base.length} revisadas${Object.values(filtro).some(Boolean) ? ' <button type="button" class="limpar" id="limpar">Limpar filtros</button>' : ''}</p><div class="pilha" aria-hidden="true"><i class="c" style="width:${feitasF / Math.max(base.length, 1) * 100}%"></i></div></div>` : ''}
+      ${a.itens.length ? `<div class="andam" role="status"><p><b>${esc(rotuloF)}</b> · ${feitasF} de ${base.length} revisadas${Object.values(filtro).some(Boolean) ? ' <button type="button" class="limpar" id="limpar">Limpar filtros</button>' : ''}</p><div class="pilha" aria-hidden="true"><i class="c" style="width:${feitasF / Math.max(base.length, 1) * 100}%"></i></div>
+        <div class="acoes"><button type="button" class="ghost" id="promptIA">↓ Prompt para revisar com IA</button></div></div>` : ''}
       ${visiveis.length ? visiveis.map((it, i, l) => tituloDisc(it, i, l) + card(it)).join('') : `<p class="vazio">${a.itens.length ? 'Nada pendente aqui. Escolha “Todas” para rever as que você já revisou.' : 'Nenhuma questão errada ou em branco ainda. Quando houver, elas aparecem aqui.'}</p>`}
     </section>`;
   app.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => { modo = b.dataset.modo; revisar(a); });
@@ -406,6 +408,10 @@ function revisar(a) {
     if (k === 'grupo') filtro.disc = filtro.ass = ''; else if (k === 'disc') filtro.ass = '';
     revisar(a); $(`[data-filtro=${k}]`).focus({preventScroll: true});
   });
+  // Na lista "Para revisar", o que acabou de ser marcado como revisado não entra no prompt.
+  $('#promptIA')?.addEventListener('click', () => promptIA(a, {
+    filtradas: visiveis.filter(it => modo === 'todas' || !revisada(it)), pendentes: a.itens.filter(it => !revisada(it)),
+    rotulo: rotuloF + (modo === 'todas' ? ', incluindo as já revisadas' : ''), contestada}));
   const lp = $('#limpar'); if (lp) lp.onclick = () => { filtro.grupo = filtro.disc = filtro.ass = ''; revisar(a); };
   app.querySelectorAll('[data-marca]').forEach(b => b.onclick = () => {
     const it = a.itens.find(x => x.qid === +b.dataset.marca);
@@ -413,6 +419,47 @@ function revisar(a) {
     sincronizar(); revisar(a);
   });
   app.querySelectorAll('[data-contestar]').forEach(b => b.onclick = () => contestar(a, +b.dataset.contestar));
+}
+
+// Prompt com as questões, para revisar uma a uma em qualquer IA (texto montado em prompt.js).
+function promptIA(a, {filtradas, pendentes, rotulo, contestada}) {
+  const d = $('#dlg');
+  let quais = filtradas.length ? 'filtradas' : 'pendentes', parte = 0;
+  const desenhar = () => {
+    const itens = quais === 'filtradas' ? filtradas : pendentes, partes = PromptIA.dividir(itens), P = PromptIA.POR_PARTE;
+    const op = (v, t, l, e) => `<label class="opcao"><input type="radio" name="quais" value="${v}"${v === quais ? ' checked' : ''}${l.length ? '' : ' disabled'}><span><b>${t} · ${plural(l.length, 'questão', 'questões')}</b><span>${esc(e)}</span></span></label>`;
+    $('#dlgc').innerHTML = `<p class="kicker">Revisar com IA</p><h2>Quais questões vão no prompt?</h2>
+      <p class="sub">Cole ou anexe o prompt na IA que você preferir. Ela manda uma questão por vez, espera a sua resposta e só passa para a próxima quando você pedir. Depois, marque aqui as que revisou.</p>
+      <div class="opcoes" role="radiogroup" aria-label="Quais questões">${op('filtradas', 'Só as filtradas', filtradas, rotulo)}${op('pendentes', 'Todas as pendentes', pendentes, 'Tudo o que falta revisar neste concurso, sem filtro.')}</div>
+      ${partes.length > 1 ? `<p class="small">São muitas para uma conversa só, então o prompt sai em partes de até ${P}. Use uma conversa para cada parte.</p>
+        <select id="parteIA" aria-label="Parte do prompt">${partes.map((l, i) => `<option value="${i}"${i === parte ? ' selected' : ''}>Parte ${i + 1} de ${partes.length} · questões ${i * P + 1} a ${i * P + l.length}</option>`).join('')}</select>` : ''}
+      <div class="acoes"><button class="cheio" id="copiarIA"${itens.length ? '' : ' disabled'}>Copiar prompt</button><button class="ghost" id="baixarIA"${itens.length ? '' : ' disabled'}>Baixar .txt</button><button class="ghost" id="fecharIA">Fechar</button></div>
+      <p class="small" id="avisoIA" role="status"></p>`;
+    const texto = () => PromptIA.montar(partes[parte], {concurso: a.nome || a.rotulo, cargo: a.cargo, banca: a.banca, parte: parte + 1, partes: partes.length, contestada});
+    const aviso = t => { const e = $('#avisoIA'); if (e) e.textContent = t; };
+    d.querySelectorAll('input[name=quais]').forEach(r => r.onchange = () => { quais = r.value; parte = 0; desenhar(); d.querySelector('input[name=quais]:checked').focus(); });
+    const s = $('#parteIA'); if (s) s.onchange = () => { parte = +s.value; aviso(''); };
+    $('#fecharIA').onclick = () => d.close();
+    $('#copiarIA').onclick = async () => aviso(await copiar(texto(), d) ? 'Prompt copiado. Agora é só colar na IA.' : 'O navegador não deixou copiar. Use “Baixar .txt”.');
+    $('#baixarIA').onclick = () => {
+      // o \uFEFF no início garante os acentos em leitores de texto antigos
+      const url = URL.createObjectURL(new Blob(['\uFEFF' + texto()], {type: 'text/plain;charset=utf-8'}));
+      const l = Object.assign(document.createElement('a'), {href: url, download: PromptIA.nomeArquivo(a.rotulo, parte + 1, partes.length)});
+      d.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      aviso('Arquivo gerado. Anexe na IA e peça para seguir as instruções dele.');
+    };
+  };
+  desenhar();
+  d.showModal();
+}
+async function copiar(t, dentro) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  // alternativa para navegadores que bloqueiam a área de transferência dentro do iframe
+  const c = Object.assign(document.createElement('textarea'), {value: t, readOnly: true});
+  c.style.cssText = 'position:fixed;top:0;opacity:0';
+  dentro.append(c); c.select(); c.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  c.remove(); return ok;
 }
 
 function contestar(a, qid) {
