@@ -50,7 +50,8 @@ def _conceitos(v):
 
 
 dados = {
-    "modo": "revisar", "rotulo": c["rotulo"], "penaliza": bool(c.get("penaliza_erro", True)), "trava": sit["trava"] if sit else None,
+    "modo": "revisar", "rotulo": c["rotulo"], "nome": c.get("nome") or "", "cargo": c.get("cargo") or "",
+    "banca": c.get("banca") or "", "penaliza": bool(c.get("penaliza_erro", True)), "trava": sit["trava"] if sit else None,
     "provas": [{"codigo": p["codigo"], "nome": p["nome"]} for p in db.config_concurso(c)["provas"]],
     "itens": [{
         "qid": int(r.questao_id), "rodada": r.rodada, "numero": int(r.numero), "codigo": r.codigo,

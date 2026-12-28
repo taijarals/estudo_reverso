@@ -13,6 +13,8 @@ O que mudou é a origem dos dados:
 - O Streamlit (`app.py`) lê o banco e entrega ao painel os assuntos, o histórico, os subitens e as marcações de revisão.
 - A caixinha **revisada** grava direto no banco (tabela `revisoes`), então vale em qualquer aparelho.
 - A ponte entre o painel e o Streamlit está em `painel/ponte.js`.
+- Em **Revisar**, o botão **Prompt para revisar com IA** copia ou baixa um texto com as questões filtradas (ou todas as
+  pendentes), em partes de até 30, para estudar uma a uma em qualquer IA. O texto do prompt está em `questoes/prompt.js`.
 - Ao abrir, o app busca no GitHub as rodadas novas do `cgu_questoes` (no máximo uma vez por hora). O botão
   **Recarregar dados** do painel força essa busca na hora.
 
